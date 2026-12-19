@@ -1415,7 +1415,7 @@ def build_talar_analytics_html(output_path: Path | None = None) -> Path:
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Volpilytics · Plataforma de Inteligencia en Básquet</title>
+  <title>Talar Analytics · Plataforma de Inteligencia en Básquet</title>
   <link rel="icon" type="image/svg+xml" href="{favicon_svg}" />
   <style>{css_text}</style>
 </head>
@@ -1428,7 +1428,7 @@ def build_talar_analytics_html(output_path: Path | None = None) -> Path:
           <img class="brand-crest-img lg" src="{logo_talar_uri}" alt="Escudo Club El Talar" />
           <div class="landing-brand-meta">
             <span class="landing-eyebrow">CLUB ATLÉTICO EL TALAR · DEPARTAMENTO DE ANÁLISIS</span>
-            <h1 class="landing-title">Volpilytics</h1>
+            <h1 class="landing-title">Talar Analytics</h1>
           </div>
         </div>
         <p class="landing-subtitle">Inteligencia deportiva, evaluación de rivales, mapas de tiro FIBA y scouting de mercado sobre las tres categorías del básquet argentino.</p>
@@ -1454,7 +1454,7 @@ def build_talar_analytics_html(output_path: Path | None = None) -> Path:
         <button class="brand-home-btn" onclick="goToLanding()" title="Volver a la selección de competencia">
           <img class="brand-crest-img sm" src="{logo_talar_uri}" alt="Escudo El Talar" />
           <div class="brand-wordmark">
-            <strong>VOLPILYTICS</strong>
+            <strong>TALAR ANALYTICS</strong>
             <span id="navLeagueSub">Inteligencia Deportiva</span>
           </div>
         </button>
@@ -1683,6 +1683,7 @@ def build_talar_analytics_html(output_path: Path | None = None) -> Path:
             </div>
 
             <div class="kpi-grid-6" id="shotKpis"></div>
+            <div id="shotSplitCards" style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px"></div>
 
             <div class="grid-shots">
               <div class="card">
@@ -2156,7 +2157,7 @@ def build_talar_analytics_html(output_path: Path | None = None) -> Path:
     </main>
 
     <footer class="app-footer no-print">
-      <span><strong>Volpilytics</strong> · Club Atlético El Talar</span>
+      <span><strong>Talar Analytics</strong> · Club Atlético El Talar</span>
       <span>Atajo rápido: <kbd class="qs-kbd">Ctrl K</kbd> o <kbd class="qs-kbd">/</kbd> para buscar cualquier club o jugador · Clic en cualquier métrica subrayada para ver su fórmula</span>
     </footer>
   </div>
@@ -2244,4 +2245,4 @@ def build_talar_analytics_html(output_path: Path | None = None) -> Path:
 if __name__ == "__main__":
     path = build_talar_analytics_html()
     size_mb = path.stat().st_size / (1024 * 1024)
-    print(f"Volpilytics generada en: {path} ({size_mb:.2f} MB)")
+    print(f"Talar Analytics generada en: {path} ({size_mb:.2f} MB)")
