@@ -33,6 +33,7 @@ from src.analytics import (  # noqa: E402
     find_similar_players,
     infer_position_group,
     map_zone_family,
+    predict_position_ml,
 )
 from src.config import DATA_DIR  # noqa: E402
 
@@ -661,6 +662,7 @@ def _aggregate_players(
     assist_links: list[dict[str, Any]] | None = None,
     teams_summary: list[dict[str, Any]] | None = None,
     skip_sim_map: bool = False,
+    players_meta: dict[int, dict[str, Any]] | None = None,
 ) -> tuple[list[dict[str, Any]], dict[str, list[dict[str, Any]]]]:
     grouped: dict[int, list[dict[str, Any]]] = defaultdict(list)
     for row in player_stats:
@@ -741,12 +743,36 @@ def _aggregate_players(
         ast_40_val = round((tot_ast * 2400.0) / tot_sec, 1)
         reb_40_val = round((sum(r["trb"] for r in rows) * 2400.0) / tot_sec, 1)
         fg3_share = (fg3_a / fga * 100.0) if fga > 0 else 0.0
-        pos_group = infer_position_group(apg_val, ast_pct_val, reb_40_val, fg3_share, ast_40_val)
+        zc = zone_counts.get(int(pid), {"rim": 0, "paint": 0, "mid": 0, "c3": 0, "perim": 0, "tot": 0})
+        real_pos = (players_meta or {}).get(int(pid), {}).get("position_group")
+        if real_pos in ("Base", "Exterior", "Interior"):
+            pos_group = real_pos
+        else:
+            ztot_p = max(1, zc["tot"])
+            k_z = 10.0
+            ml_feat = {
+                "ast_pct": ast_pct_val,
+                "ast_per_40": ast_40_val,
+                "reb_per_40": reb_40_val,
+                "orb_pct": w_avg("orb_pct", 100.0),
+                "drb_pct": w_avg("drb_pct", 100.0),
+                "blk_40": (sum(r.get("blk", 0) for r in rows) * 2400.0) / tot_sec,
+                "stl_40": (sum(r.get("stl", 0) for r in rows) * 2400.0) / tot_sec,
+                "tov_pct": w_avg("tov_pct", 100.0),
+                "usg_pct": w_avg("usg_pct", 100.0),
+                "fg3_rate": fg3_share,
+                "ftr": (sum(r.get("ft_att", 0) for r in rows) / fga * 100.0) if fga > 0 else 0.0,
+                "shot_freq_rim": (zc["rim"] / (ztot_p + k_z)) * 100.0,
+                "shot_freq_paint": (zc["paint"] / (ztot_p + k_z)) * 100.0,
+                "shot_freq_mid": (zc["mid"] / (ztot_p + k_z)) * 100.0,
+                "shot_freq_c3": (zc["c3"] / (ztot_p + k_z)) * 100.0,
+                "shot_freq_perim": (zc["perim"] / (ztot_p + k_z)) * 100.0,
+            }
+            pos_group = predict_position_ml(ml_feat) or infer_position_group(apg_val, ast_pct_val, reb_40_val, fg3_share, ast_40_val)
         ppg_val = round(sum(r["pts"] for r in rows) / n, 1)
         usg_val = w_avg("usg_pct", 100.0)
         ppt3_val = round((3.0 * fg3_m / fg3_a), 2) if fg3_a > 0 else 0.0
         archetype = classify_player_archetype(pos_group, usg_val, ast_pct_val, ppt3_val, fg3_share, reb_40_val, ppg_val)
-        zc = zone_counts.get(int(pid), {"rim": 0, "paint": 0, "mid": 0, "c3": 0, "perim": 0, "tot": 0})
         tctx = team_ctx.get(rows[0]["team_id"], {"team_pace": 72.0, "team_ast_fg_pct": 55.0})
 
         top_rows = [r for r in rows if r.get("opponent_id") in top_team_ids]
@@ -933,6 +959,7 @@ def _build_phase_bundle(
         assist_links=pbp_insights.get("assist_links"),
         teams_summary=teams_summary,
         skip_sim_map=skip_sim_map,
+        players_meta=players_meta,
     )
     for p in players_summary:
         p["conference"] = team_confs.get(p["team_id"], "Sin Zona")
@@ -1228,6 +1255,13 @@ def _build_league_payload(data_dir: Path, league_key: str, league_label: str, le
         team_confs.setdefault(g["away_team_id"], "Sin Zona")
 
     players_meta = {p["id"]: p for p in _lj("players.json")}
+    matched_pos_path = data_dir / "positions_matched.json"
+    if matched_pos_path.exists():
+        for k, v in json.loads(matched_pos_path.read_text(encoding="utf-8")).items():
+            pid = int(k)
+            prev = players_meta.get(pid, {"id": pid})
+            prev["position_group"] = v
+            players_meta[pid] = prev
     pbp_names_path = data_dir / "pbp_player_names.json"
     if pbp_names_path.exists():
         for k, v in json.loads(pbp_names_path.read_text(encoding="utf-8")).items():
