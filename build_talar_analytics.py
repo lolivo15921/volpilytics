@@ -1390,7 +1390,7 @@ def _build_league_payload(data_dir: Path, league_key: str, league_label: str, le
     }
 
 
-def build_talar_analytics_html(output_path: Path | None = None) -> Path:
+def build_talar_analytics_html(output_path: Path | None = None, ui_only: bool = False) -> Path:
     out = output_path or (TALAR_DIR / "talar_analytics.html")
     out.parent.mkdir(parents=True, exist_ok=True)
 
@@ -1410,38 +1410,54 @@ def build_talar_analytics_html(output_path: Path | None = None) -> Path:
     )
 
     datasets: dict[str, Any] = {}
-    lnb_dir = BASE_DIR / "data_lnb"
-    if (lnb_dir / "teams.json").exists():
-        datasets["lnb"] = _build_league_payload(
-            lnb_dir,
-            "lnb",
-            "La Liga Nacional",
-            "Asociación de Clubes (AdC) · Temporada 2026",
-            logo_lnb_uri,
-        )
-    la_dir = BASE_DIR / "data_la"
-    if (la_dir / "teams.json").exists():
-        datasets["argentina"] = _build_league_payload(
-            la_dir,
-            "argentina",
-            "La Liga Argentina",
-            "Asociación de Clubes (AdC) · Temporada 2026",
-            logo_arg_uri,
-        )
-    datasets["federal"] = _build_league_payload(
-        DATA_DIR,
-        "federal",
-        "La Liga Federal",
-        "Confederación Argentina de Básquetbol (CAB) · Temporada 2026",
-        logo_fed_uri,
-    )
+    datasets_json = None
+    if ui_only and out.exists():
+        prev_html = out.read_text(encoding="utf-8")
+        s_mark = "const DATASETS = "
+        e_mark = ";\n    let DATA = DATASETS.federal || DATASETS.argentina;"
+        s_idx = prev_html.find(s_mark)
+        e_idx = prev_html.find(e_mark, s_idx + len(s_mark)) if s_idx != -1 else -1
+        if s_idx != -1 and e_idx != -1:
+            candidate = prev_html[s_idx + len(s_mark):e_idx]
+            if candidate.startswith("{") and candidate.endswith("}"):
+                datasets_json = candidate
+                for key in ("lnb", "argentina", "federal"):
+                    if f'"{key}":' in candidate:
+                        datasets[key] = True
 
-    datasets_json = json.dumps(
-        _sanitize_for_json(datasets),
-        ensure_ascii=False,
-        allow_nan=False,
-        separators=(",", ":"),
-    )
+    if datasets_json is None:
+        lnb_dir = BASE_DIR / "data_lnb"
+        if (lnb_dir / "teams.json").exists():
+            datasets["lnb"] = _build_league_payload(
+                lnb_dir,
+                "lnb",
+                "La Liga Nacional",
+                "Asociación de Clubes (AdC) · Temporada 2026",
+                logo_lnb_uri,
+            )
+        la_dir = BASE_DIR / "data_la"
+        if (la_dir / "teams.json").exists():
+            datasets["argentina"] = _build_league_payload(
+                la_dir,
+                "argentina",
+                "La Liga Argentina",
+                "Asociación de Clubes (AdC) · Temporada 2026",
+                logo_arg_uri,
+            )
+        datasets["federal"] = _build_league_payload(
+            DATA_DIR,
+            "federal",
+            "La Liga Federal",
+            "Confederación Argentina de Básquetbol (CAB) · Temporada 2026",
+            logo_fed_uri,
+        )
+
+        datasets_json = json.dumps(
+            _sanitize_for_json(datasets),
+            ensure_ascii=False,
+            allow_nan=False,
+            separators=(",", ":"),
+        )
 
     css_text = (WEB_DIR / "styles.css").read_text(encoding="utf-8")
     js_text = (WEB_DIR / "app.js").read_text(encoding="utf-8")
@@ -2325,6 +2341,7 @@ def build_talar_analytics_html(output_path: Path | None = None) -> Path:
 
 
 if __name__ == "__main__":
-    path = build_talar_analytics_html()
+    ui_only = "--ui-only" in sys.argv
+    path = build_talar_analytics_html(ui_only=ui_only)
     size_mb = path.stat().st_size / (1024 * 1024)
     print(f"Talar Analytics generada en: {path} ({size_mb:.2f} MB)")
