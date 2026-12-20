@@ -850,21 +850,156 @@ function computeRankInfo(pool, teamObj, field, higherIsBetter = true) {
   return { rank, total: valid.length, pct, avg, tier };
 }
 
+/* ========== CARGA BAJO DEMANDA DE LIGAS Y FASES (MOBILE + DESKTOP) ========== */
+const _leagueFetchMap = {};
+const _phaseFetchMap = {};
+let _searchIndexCache = null;
+let _searchIndexPromise = null;
+let _loadingCounter = 0;
+
+function showDataLoading(msg = 'Cargando datos del torneo…') {
+  _loadingCounter++;
+  const ov = document.getElementById('dataLoadingOverlay');
+  const txt = document.getElementById('dataLoadingMsg');
+  if (txt) txt.textContent = msg;
+  if (ov) ov.style.display = 'flex';
+}
+
+function hideDataLoading() {
+  _loadingCounter = Math.max(0, _loadingCounter - 1);
+  if (_loadingCounter === 0) {
+    const ov = document.getElementById('dataLoadingOverlay');
+    if (ov) ov.style.display = 'none';
+  }
+}
+
+function getManifestKeys() {
+  const m = typeof LEAGUE_MANIFEST !== 'undefined' ? LEAGUE_MANIFEST : {};
+  const keys = Object.keys(m);
+  if (keys.length) return ['lnb', 'argentina', 'federal'].filter(k => m[k]);
+  return ['lnb', 'argentina', 'federal'].filter(k => typeof DATASETS !== 'undefined' && DATASETS[k]);
+}
+
+function getMissingLeagueKeys() {
+  return getManifestKeys().filter(k => !DATASETS[k]);
+}
+
+async function ensureLeagueLoaded(key, showUi = true) {
+  if (!key) return null;
+  if (DATASETS[key]) return DATASETS[key];
+  const info = typeof LEAGUE_MANIFEST !== 'undefined' ? LEAGUE_MANIFEST[key] : null;
+  if (!info || !info.dataUrl) return null;
+  if (_leagueFetchMap[key]) return _leagueFetchMap[key];
+
+  const label = (info.meta && info.meta.league_name) || key;
+  if (showUi) showDataLoading(`Cargando ${label}…`);
+
+  _leagueFetchMap[key] = fetch(info.dataUrl)
+    .then(res => {
+      if (!res.ok) throw new Error(`HTTP ${res.status} al cargar ${info.dataUrl}`);
+      return res.json();
+    })
+    .then(ds => {
+      if (!ds.phases) ds.phases = {};
+      DATASETS[key] = ds;
+      return ds;
+    })
+    .catch(err => {
+      console.error('Error cargando liga:', key, err);
+      return null;
+    })
+    .finally(() => {
+      delete _leagueFetchMap[key];
+      if (showUi) hideDataLoading();
+    });
+
+  return _leagueFetchMap[key];
+}
+
+async function ensurePhaseLoaded(leagueKey, phase, showUi = true) {
+  if (!leagueKey || !phase || phase === 'ALL') return DATASETS[leagueKey] || null;
+  const base = await ensureLeagueLoaded(leagueKey, showUi);
+  if (!base) return null;
+  if (!base.phases) base.phases = {};
+  if (base.phases[phase]) {
+    ensureShotsDecoded(base.phases[phase]);
+    return base.phases[phase];
+  }
+  const info = typeof LEAGUE_MANIFEST !== 'undefined' ? LEAGUE_MANIFEST[leagueKey] : null;
+  const url = info && info.phaseUrls && info.phaseUrls[phase];
+  if (!url) return base;
+
+  const cacheKey = `${leagueKey}:${phase}`;
+  if (_phaseFetchMap[cacheKey]) return _phaseFetchMap[cacheKey];
+
+  const phaseNames = { REGULAR: 'Fase Regular', PLAYOFF: 'Playoffs', TOP25: 'Rivales Top 25%' };
+  if (showUi) showDataLoading(`Cargando ${phaseNames[phase] || phase}…`);
+
+  _phaseFetchMap[cacheKey] = fetch(url)
+    .then(res => {
+      if (!res.ok) throw new Error(`HTTP ${res.status} al cargar ${url}`);
+      return res.json();
+    })
+    .then(phData => {
+      base.phases[phase] = phData;
+      ensureShotsDecoded(phData);
+      return phData;
+    })
+    .catch(err => {
+      console.error('Error cargando fase:', cacheKey, err);
+      return base;
+    })
+    .finally(() => {
+      delete _phaseFetchMap[cacheKey];
+      if (showUi) hideDataLoading();
+    });
+
+  return _phaseFetchMap[cacheKey];
+}
+
+async function ensureAllLeaguesLoaded(reasonMsg = 'Cargando las 3 ligas…') {
+  const missing = getMissingLeagueKeys();
+  if (!missing.length) return true;
+  showDataLoading(reasonMsg);
+  try {
+    await Promise.all(missing.map(k => ensureLeagueLoaded(k, false)));
+    return true;
+  } finally {
+    hideDataLoading();
+  }
+}
+
+async function ensureSearchIndexLoaded() {
+  if (_searchIndexCache) return _searchIndexCache;
+  if (!getMissingLeagueKeys().length) return null;
+  if (_searchIndexPromise) return _searchIndexPromise;
+  _searchIndexPromise = fetch('data/search_index.json')
+    .then(r => (r.ok ? r.json() : null))
+    .then(idx => {
+      _searchIndexCache = idx;
+      return idx;
+    })
+    .catch(() => null)
+    .finally(() => { _searchIndexPromise = null; });
+  return _searchIndexPromise;
+}
+
 /* ========== PANTALLA 0: LANDING EDITORIAL ========== */
 function renderLanding() {
   const box = document.getElementById('landingLeagueCards');
   if (!box) return;
-  const order = ['lnb', 'argentina', 'federal'].filter(k => DATASETS[k]);
+  const order = getManifestKeys();
   const tierMeta = {
     lnb: { tag: '1ª División · AdC', scope: 'Nacional' },
     argentina: { tag: '2ª División · AdC', scope: 'Nacional' },
     federal: { tag: '3ª División · CAB', scope: null }
   };
   box.innerHTML = order.map(key => {
-    const ds = DATASETS[key];
+    const info = (typeof LEAGUE_MANIFEST !== 'undefined' && LEAGUE_MANIFEST[key]) || DATASETS[key] || {};
+    const ds = DATASETS[key] || info;
     const m = ds.meta || {};
     const tm = tierMeta[key] || { tag: 'Torneo Oficial', scope: 'Nacional' };
-    const playersCnt = (ds.players_summary || []).length;
+    const playersCnt = info.players_count !== undefined ? info.players_count : (ds.players_summary || []).length;
     const thirdVal = m.has_zones ? m.zones_count : playersCnt;
     const thirdLbl = m.has_zones ? 'Zonas' : 'Jugadores';
     return `
@@ -900,10 +1035,11 @@ function goToLanding() {
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
-function enterLeague(key) {
-  if (!DATASETS[key]) return;
+async function enterLeague(key) {
+  const ds = await ensureLeagueLoaded(key, true);
+  if (!ds) return;
   state.leagueKey = key;
-  DATA = DATASETS[key];
+  DATA = ds;
   ensureShotsDecoded(DATA);
   recomputeLeagueZoneAvg();
 
@@ -938,7 +1074,7 @@ function enterLeague(key) {
 
 function onGlobalLeagueChange() {
   const key = document.getElementById('globalLeagueSelect')?.value;
-  if (key && DATASETS[key]) enterLeague(key);
+  if (key && getManifestKeys().includes(key)) enterLeague(key);
 }
 
 function switchMainView(viewId) {
@@ -1145,12 +1281,14 @@ function closeTeamProfile() {
   renderTeamDirectory();
 }
 
-function setProfilePhase(phase, btn) {
+async function setProfilePhase(phase, btn) {
   state.profilePhase = phase;
   if (btn && btn.parentElement) {
     btn.parentElement.querySelectorAll('.seg-btn').forEach(b => b.classList.remove('active'));
     btn.classList.add('active');
   }
+  await ensurePhaseLoaded(state.leagueKey, phase, true);
+  if (state.profilePhase !== phase) return;
   populateTeamShotPlayers();
   renderActiveTeamProfile();
 }
@@ -3002,12 +3140,14 @@ function renderShotSynergy(team) {
 }
 
 /* ========== GLOBAL VIEW 2: PANORAMA DE LIGA ========== */
-function setSectionPhase(sec, phase, btn) {
+async function setSectionPhase(sec, phase, btn) {
   state.sectionPhase[sec] = phase;
   if (btn && btn.parentElement) {
     btn.parentElement.querySelectorAll('.seg-btn').forEach(b => b.classList.remove('active'));
     btn.classList.add('active');
   }
+  await ensurePhaseLoaded(state.leagueKey, phase, true);
+  if (state.sectionPhase[sec] !== phase) return;
   if (sec === 'overview') renderOverview();
   else if (sec === 'players') {
     renderPlayers();
@@ -3832,6 +3972,10 @@ function renderSimExplorer() {
   const samePos = document.getElementById('simSamePos')?.checked ?? true;
   const sameRole = document.getElementById('simSameRole')?.checked ?? true;
   const crossLeague = document.getElementById('simCrossLeague')?.checked ?? false;
+  if (crossLeague && getMissingLeagueKeys().length) {
+    ensureAllLeaguesLoaded('Cargando las 3 ligas para Jugadores Similares…').then(() => renderSimExplorer());
+    return;
+  }
   const strictMode = document.getElementById('simStrictMode')?.checked ?? false;
   const target = (DATA.players_summary || []).find(p => p.player_id === pid) || findPlayerAnyLeague(pid).player;
   if (!target) return;
@@ -4805,6 +4949,17 @@ function exportShortlistCsv() {
 function renderShortlist() {
   const box = document.getElementById('shortlistContainer');
   if (!box) return;
+  const rawList = loadShortlist();
+  const missingLeagues = [...new Set(rawList.map(it => it.leagueKey).filter(k => k && !DATASETS[k] && getManifestKeys().includes(k)))];
+  if (missingLeagues.length) {
+    showDataLoading('Cargando datos de tu Shortlist…');
+    Promise.all(missingLeagues.map(k => ensureLeagueLoaded(k, false)))
+      .finally(() => {
+        hideDataLoading();
+        renderShortlist();
+      });
+    return;
+  }
   const items = resolveShortlistPlayers();
   if (!items.length) {
     box.innerHTML = `<div class="upcoming-empty" style="padding:36px 20px">
@@ -4916,6 +5071,11 @@ function onFitCandidateInput(openList = true) {
   const box = document.getElementById('fitPlayerSugg');
   if (!input || !box) return;
   if (!openList) { box.classList.remove('open'); return; }
+  const cross = document.getElementById('fitCrossLeague')?.checked ?? true;
+  if (cross && getMissingLeagueKeys().length) {
+    ensureAllLeaguesLoaded('Cargando las 3 ligas para Encaje en Plantel…').then(() => onFitCandidateInput(true));
+    return;
+  }
   const q = normText(input.value.trim());
   const teamDest = document.getElementById('fitTeamSelect')?.value || '';
   const matches = getFitCandidatePool()
@@ -4989,6 +5149,11 @@ function renderFitAnalyzer() {
   const out = document.getElementById('fitAnalyzerOutput');
   const teamName = document.getElementById('fitTeamSelect')?.value;
   if (!out || !teamName) return;
+  const cross = document.getElementById('fitCrossLeague')?.checked ?? true;
+  if (cross && getMissingLeagueKeys().length) {
+    ensureAllLeaguesLoaded('Cargando las 3 ligas para Encaje en Plantel…').then(() => renderFitAnalyzer());
+    return;
+  }
   const teamObj = (DATA.teams_summary || []).find(t => t.team_name === teamName);
   if (!teamObj) return;
 
@@ -5189,6 +5354,11 @@ function openQuickSearch() {
   inp.value = '';
   _qsActiveIdx = 0;
   renderQuickSearchResults();
+  if (!_searchIndexCache && getMissingLeagueKeys().length) {
+    ensureSearchIndexLoaded().then(() => {
+      if (modal.classList.contains('open')) renderQuickSearchResults();
+    });
+  }
   setTimeout(() => inp.focus(), 20);
 }
 
@@ -5202,30 +5372,54 @@ function renderQuickSearchResults() {
   if (!box || !inp) return;
   const q = normText(inp.value.trim());
 
-  const leagueOrder = [state.leagueKey, 'lnb', 'argentina', 'federal']
-    .filter((k, i, arr) => k && DATASETS[k] && arr.indexOf(k) === i);
   const shortLeague = { lnb: 'LNB', argentina: 'Liga Arg.', federal: 'Federal' };
-
   const teamHits = [];
   const playerHits = [];
 
-  for (const lk of leagueOrder) {
-    const ds = DATASETS[lk];
-    const teams = ds.teams_summary || [];
-    for (const t of teams) {
+  if (_searchIndexCache && getMissingLeagueKeys().length) {
+    const rankOrder = [state.leagueKey, 'lnb', 'argentina', 'federal'].filter((k, i, a) => k && a.indexOf(k) === i);
+    const byOrder = (a, b) => {
+      const ia = rankOrder.indexOf(a.leagueKey);
+      const ib = rankOrder.indexOf(b.leagueKey);
+      return (ia === -1 ? 9 : ia) - (ib === -1 ? 9 : ib);
+    };
+    const allTeams = [...(_searchIndexCache.teams || [])].sort(byOrder);
+    for (const t of allTeams) {
       if (!q || normText(t.team_name).includes(q) || normText(t.conference).includes(q)) {
-        teamHits.push({ type: 'team', leagueKey: lk, leagueTag: shortLeague[lk] || lk, obj: t });
+        teamHits.push({ type: 'team', leagueKey: t.leagueKey, leagueTag: shortLeague[t.leagueKey] || t.leagueKey, obj: t });
         if (!q && teamHits.length >= 6) break;
       }
       if (teamHits.length >= 8) break;
     }
-    const players = ds.players_summary || [];
-    for (const p of players) {
+    const allPlayers = [...(_searchIndexCache.players || [])].sort(byOrder);
+    for (const p of allPlayers) {
       if (!q || normText(p.full_name).includes(q) || normText(p.team_name).includes(q) || normText(p.player_archetype).includes(q)) {
-        playerHits.push({ type: 'player', leagueKey: lk, leagueTag: shortLeague[lk] || lk, obj: p });
+        playerHits.push({ type: 'player', leagueKey: p.leagueKey, leagueTag: shortLeague[p.leagueKey] || p.leagueKey, obj: p });
         if (!q && playerHits.length >= 6) break;
       }
       if (playerHits.length >= 10) break;
+    }
+  } else {
+    const leagueOrder = [state.leagueKey, 'lnb', 'argentina', 'federal']
+      .filter((k, i, arr) => k && DATASETS[k] && arr.indexOf(k) === i);
+    for (const lk of leagueOrder) {
+      const ds = DATASETS[lk];
+      const teams = ds.teams_summary || [];
+      for (const t of teams) {
+        if (!q || normText(t.team_name).includes(q) || normText(t.conference).includes(q)) {
+          teamHits.push({ type: 'team', leagueKey: lk, leagueTag: shortLeague[lk] || lk, obj: t });
+          if (!q && teamHits.length >= 6) break;
+        }
+        if (teamHits.length >= 8) break;
+      }
+      const players = ds.players_summary || [];
+      for (const p of players) {
+        if (!q || normText(p.full_name).includes(q) || normText(p.team_name).includes(q) || normText(p.player_archetype).includes(q)) {
+          playerHits.push({ type: 'player', leagueKey: lk, leagueTag: shortLeague[lk] || lk, obj: p });
+          if (!q && playerHits.length >= 6) break;
+        }
+        if (playerHits.length >= 10) break;
+      }
     }
   }
 
@@ -5250,7 +5444,7 @@ function renderQuickSearchResults() {
       return `
         <div class="qs-item ${i === _qsActiveIdx ? 'active' : ''}" data-qs-idx="${i}" onclick="executeQuickSearchItem(${i})" onmouseenter="setQsActive(${i})">
           <div class="team-inline" style="gap:9px;min-width:0">
-            ${teamLogoHtml(t, 24)}
+            ${teamLogoHtml(t, 24, t.logo_url || '')}
             <div style="min-width:0">
               <div class="entity-name">${t.team_name}</div>
               <span class="entity-sub">${t.wins}-${t.losses} (${t.gp} PJ) · Net ${fs1(t.net_rtg)}</span>
@@ -5313,13 +5507,13 @@ function onQuickSearchKeydown(e) {
   }
 }
 
-function executeQuickSearchItem(i) {
+async function executeQuickSearchItem(i) {
   const it = _qsFlatItems[i];
   if (!it) return;
   closeQuickSearch();
   const inLanding = document.getElementById('landingScreen')?.style.display !== 'none';
-  if (inLanding || state.leagueKey !== it.leagueKey) {
-    enterLeague(it.leagueKey);
+  if (inLanding || state.leagueKey !== it.leagueKey || !DATASETS[it.leagueKey]) {
+    await enterLeague(it.leagueKey);
   }
   if (it.type === 'team') {
     openTeamProfile(it.obj.team_name);
@@ -5363,7 +5557,7 @@ let _gateCleanup = null;
 let _gateGlCtx = null;
 
 function _checkGateKey(val) {
-  const s = String(val || '').trim();
+  const s = String(val || '').trim().toLowerCase();
   const expected = [109, 111, 114, 109, 101, 106].map(c => String.fromCharCode(c)).join('');
   return s === expected;
 }
@@ -5436,7 +5630,9 @@ function lockGate() {
     gate.style.display = 'flex';
   }
   initGateBallsCanvas();
-  setTimeout(() => { if (inp) inp.focus(); }, 60);
+  if (window.innerWidth > 900) {
+    setTimeout(() => { if (inp) inp.focus(); }, 60);
+  }
 }
 
 function stopGateBallsCanvas() {
@@ -5468,7 +5664,11 @@ function initGateBallsCanvas() {
   `;
 
   const fsSrc = `
+    #ifdef GL_FRAGMENT_PRECISION_HIGH
     precision highp float;
+    #else
+    precision mediump float;
+    #endif
     uniform vec2 uRes;
     uniform float uTime;
     uniform vec2 uMouse;
@@ -5576,10 +5776,10 @@ function initGateBallsCanvas() {
 
       // Posición heroica de la pelota: más alejada en el estudio negro para que respire mejor
       vec2 ballCenterPx = isMobile
-        ? vec2(uRes.x * 0.50, uRes.y * 0.70)
+        ? vec2(uRes.x * 0.50, uRes.y * 0.74)
         : vec2(uRes.x * 0.62, uRes.y * 0.50);
 
-      float ballScale = isMobile ? 0.34 : 0.36;
+      float ballScale = isMobile ? 0.30 : 0.36;
       vec2 uv = (frag - ballCenterPx) / (minDim * ballScale);
 
       // Fondo negro puro de estudio (#000000) idéntico al video de referencia
@@ -5736,7 +5936,8 @@ function initGateBallsCanvas() {
   window.addEventListener('mousemove', onMove, { passive: true });
 
   const resize = () => {
-    const dpr = Math.min(2, window.devicePixelRatio || 1);
+    const isMobileDev = window.innerWidth <= 900 || /Mobi|Android|iPhone|iPad/i.test(navigator.userAgent);
+    const dpr = isMobileDev ? Math.min(1.25, window.devicePixelRatio || 1) : Math.min(2, window.devicePixelRatio || 1);
     const w = Math.floor(window.innerWidth * dpr);
     const h = Math.floor(window.innerHeight * dpr);
     if (canvas.width !== w || canvas.height !== h) {
@@ -5745,11 +5946,17 @@ function initGateBallsCanvas() {
     }
     gl.viewport(0, 0, canvas.width, canvas.height);
   };
+  const onCtxLost = ev => {
+    ev.preventDefault();
+    stopGateBallsCanvas();
+  };
+  canvas.addEventListener('webglcontextlost', onCtxLost, false);
   resize();
   window.addEventListener('resize', resize);
   _gateCleanup = () => {
     window.removeEventListener('mousemove', onMove);
     window.removeEventListener('resize', resize);
+    canvas.removeEventListener('webglcontextlost', onCtxLost, false);
   };
 
   let t0 = null;
@@ -5779,6 +5986,9 @@ function init() {
     unlockGate(true);
   } else {
     initGateBallsCanvas();
+    if (window.innerWidth > 900) {
+      setTimeout(() => document.getElementById('authPasswordInput')?.focus(), 80);
+    }
   }
 }
 

@@ -1390,9 +1390,86 @@ def _build_league_payload(data_dir: Path, league_key: str, league_label: str, le
     }
 
 
-def build_talar_analytics_html(output_path: Path | None = None, ui_only: bool = False) -> Path:
+def _write_split_data_bundles(datasets: dict[str, Any], data_dir: Path) -> dict[str, Any]:
+    data_dir.mkdir(parents=True, exist_ok=True)
+    manifest: dict[str, Any] = {}
+    search_teams: list[dict[str, Any]] = []
+    search_players: list[dict[str, Any]] = []
+
+    for key, ds in datasets.items():
+        phases = ds.get("phases") or {}
+        base_payload = {k: v for k, v in ds.items() if k != "phases"}
+        base_file = data_dir / f"{key}.json"
+        base_file.write_text(
+            json.dumps(_sanitize_for_json(base_payload), ensure_ascii=False, allow_nan=False, separators=(",", ":")),
+            encoding="utf-8",
+        )
+
+        phase_urls: dict[str, str] = {}
+        for ph, ph_data in phases.items():
+            ph_file = data_dir / f"{key}_phase_{ph}.json"
+            ph_file.write_text(
+                json.dumps(_sanitize_for_json(ph_data), ensure_ascii=False, allow_nan=False, separators=(",", ":")),
+                encoding="utf-8",
+            )
+            phase_urls[ph] = f"data/{key}_phase_{ph}.json"
+
+        manifest[key] = {
+            "meta": _sanitize_for_json(ds.get("meta") or {}),
+            "players_count": len(ds.get("players_summary") or []),
+            "dataUrl": f"data/{key}.json",
+            "phaseUrls": phase_urls,
+        }
+
+        for t in (ds.get("teams_summary") or []):
+            search_teams.append({
+                "team_name": t.get("team_name"),
+                "conference": t.get("conference") or "",
+                "logo_url": t.get("logo_url") or "",
+                "wins": t.get("wins", 0),
+                "losses": t.get("losses", 0),
+                "gp": t.get("gp", 0),
+                "net_rtg": t.get("net_rtg", 0),
+                "leagueKey": key,
+            })
+        for p in (ds.get("players_summary") or []):
+            search_players.append({
+                "player_id": p.get("player_id"),
+                "full_name": p.get("full_name") or "",
+                "team_name": p.get("team_name") or "",
+                "position_group": p.get("position_group") or "",
+                "player_archetype": p.get("player_archetype") or "",
+                "photo_url": p.get("photo_url") or "",
+                "ppg": p.get("ppg", 0),
+                "avg_ts_pct": p.get("avg_ts_pct", 0),
+                "game_score": p.get("game_score", 0),
+                "leagueKey": key,
+            })
+
+    (data_dir / "search_index.json").write_text(
+        json.dumps(
+            _sanitize_for_json({"teams": search_teams, "players": search_players}),
+            ensure_ascii=False,
+            allow_nan=False,
+            separators=(",", ":"),
+        ),
+        encoding="utf-8",
+    )
+    (data_dir / "manifest.json").write_text(
+        json.dumps(manifest, ensure_ascii=False, allow_nan=False, separators=(",", ":")),
+        encoding="utf-8",
+    )
+    return manifest
+
+
+def build_talar_analytics_html(
+    output_path: Path | None = None,
+    ui_only: bool = False,
+    single_file: bool = False,
+) -> Path:
     out = output_path or (TALAR_DIR / "talar_analytics.html")
     out.parent.mkdir(parents=True, exist_ok=True)
+    data_out_dir = out.parent / "data"
 
     logo_fed_uri = _encode_asset_uri("logo_federal.png")
     logo_arg_uri = _encode_asset_uri("logo_argentina.png")
@@ -1410,22 +1487,35 @@ def build_talar_analytics_html(output_path: Path | None = None, ui_only: bool = 
     )
 
     datasets: dict[str, Any] = {}
-    datasets_json = None
-    if ui_only and out.exists():
+    manifest: dict[str, Any] | None = None
+    datasets_json = "{}"
+
+    manifest_file = data_out_dir / "manifest.json"
+    if ui_only and not single_file and manifest_file.exists():
+        manifest = json.loads(manifest_file.read_text(encoding="utf-8"))
+        for key in manifest.keys():
+            datasets[key] = True
+    elif ui_only and out.exists():
         prev_html = out.read_text(encoding="utf-8")
         s_mark = "const DATASETS = "
-        e_mark = ";\n    let DATA = DATASETS.federal || DATASETS.argentina;"
+        e_mark = ";\n    let DATA ="
         s_idx = prev_html.find(s_mark)
         e_idx = prev_html.find(e_mark, s_idx + len(s_mark)) if s_idx != -1 else -1
         if s_idx != -1 and e_idx != -1:
             candidate = prev_html[s_idx + len(s_mark):e_idx]
-            if candidate.startswith("{") and candidate.endswith("}"):
-                datasets_json = candidate
-                for key in ("lnb", "argentina", "federal"):
-                    if f'"{key}":' in candidate:
+            if candidate.startswith("{") and candidate.endswith("}") and len(candidate) > 1000:
+                if single_file:
+                    datasets_json = candidate
+                    for key in ("lnb", "argentina", "federal"):
+                        if f'"{key}":' in candidate:
+                            datasets[key] = True
+                else:
+                    parsed = json.loads(candidate)
+                    manifest = _write_split_data_bundles(parsed, data_out_dir)
+                    for key in manifest.keys():
                         datasets[key] = True
 
-    if datasets_json is None:
+    if manifest is None and (not single_file or datasets_json == "{}"):
         lnb_dir = BASE_DIR / "data_lnb"
         if (lnb_dir / "teams.json").exists():
             datasets["lnb"] = _build_league_payload(
@@ -1452,12 +1542,29 @@ def build_talar_analytics_html(output_path: Path | None = None, ui_only: bool = 
             logo_fed_uri,
         )
 
-        datasets_json = json.dumps(
-            _sanitize_for_json(datasets),
-            ensure_ascii=False,
-            allow_nan=False,
-            separators=(",", ":"),
-        )
+        if single_file:
+            datasets_json = json.dumps(
+                _sanitize_for_json(datasets),
+                ensure_ascii=False,
+                allow_nan=False,
+                separators=(",", ":"),
+            )
+            manifest = {
+                k: {
+                    "meta": _sanitize_for_json(v.get("meta") or {}),
+                    "players_count": len(v.get("players_summary") or []),
+                    "dataUrl": None,
+                    "phaseUrls": {},
+                }
+                for k, v in datasets.items()
+            }
+        else:
+            manifest = _write_split_data_bundles(datasets, data_out_dir)
+
+    if manifest is None:
+        manifest = {}
+
+    manifest_json = json.dumps(manifest, ensure_ascii=False, allow_nan=False, separators=(",", ":"))
 
     css_text = (WEB_DIR / "styles.css").read_text(encoding="utf-8")
     js_text = (WEB_DIR / "app.js").read_text(encoding="utf-8")
@@ -1492,7 +1599,7 @@ def build_talar_analytics_html(output_path: Path | None = None, ui_only: bool = 
           <label class="auth-label" for="authPasswordInput">Contraseña de acceso</label>
           <div class="auth-input-wrap">
             <svg class="auth-lock-ico" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-            <input id="authPasswordInput" class="auth-input" type="password" placeholder="Ingresá la clave..." autocomplete="current-password" autofocus />
+            <input id="authPasswordInput" class="auth-input" type="password" placeholder="Ingresá la clave..." autocomplete="current-password" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="go" />
             <button type="button" class="auth-eye-btn" onclick="toggleGatePassVisibility()" title="Mostrar / ocultar contraseña" aria-label="Mostrar contraseña">
               <svg id="authEyeIcon" viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
             </button>
@@ -2336,9 +2443,18 @@ def build_talar_analytics_html(output_path: Path | None = None, ui_only: bool = 
     </div>
   </div>
 
+  <!-- DATA LOADING OVERLAY -->
+  <div id="dataLoadingOverlay" class="data-loading-overlay" aria-live="polite" style="display:none">
+    <div class="data-loading-card">
+      <div class="data-loading-spinner"></div>
+      <div id="dataLoadingMsg" class="data-loading-msg">Cargando datos del torneo…</div>
+    </div>
+  </div>
+
   <script>
+    const LEAGUE_MANIFEST = {manifest_json};
     const DATASETS = {datasets_json};
-    let DATA = DATASETS.federal || DATASETS.argentina;
+    let DATA = DATASETS.federal || DATASETS.argentina || DATASETS.lnb || {{}};
     {js_text}
   </script>
 </body>
@@ -2350,6 +2466,7 @@ def build_talar_analytics_html(output_path: Path | None = None, ui_only: bool = 
 
 if __name__ == "__main__":
     ui_only = "--ui-only" in sys.argv
-    path = build_talar_analytics_html(ui_only=ui_only)
+    single_file = "--single-file" in sys.argv
+    path = build_talar_analytics_html(ui_only=ui_only, single_file=single_file)
     size_mb = path.stat().st_size / (1024 * 1024)
     print(f"Talar Analytics generada en: {path} ({size_mb:.2f} MB)")

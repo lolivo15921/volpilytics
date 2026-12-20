@@ -116,11 +116,56 @@ html, body {
 
 @media (max-width: 900px) {
   .auth-gate {
+    height: 100dvh;
+    min-height: 100dvh;
     align-items: flex-end;
     justify-content: center;
-    padding: 24px 18px 34px;
+    padding: 20px 16px max(24px, env(safe-area-inset-bottom));
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
   }
   .auth-stage { justify-content: center; }
+  .auth-input { font-size: 16px; }
+}
+
+.data-loading-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 300;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(15, 23, 42, 0.36);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+.data-loading-card {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 15px 22px;
+  border-radius: 14px;
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  box-shadow: var(--shadow-lg);
+  color: var(--text);
+}
+.data-loading-spinner {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 2.5px solid var(--border-strong);
+  border-top-color: var(--accent);
+  animation: dataSpin 0.72s linear infinite;
+  flex-shrink: 0;
+}
+@keyframes dataSpin {
+  to { transform: rotate(360deg); }
+}
+.data-loading-msg {
+  font-size: 0.86rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
 }
 .auth-card.shake {
   animation: authShake 0.42s cubic-bezier(.36,.07,.19,.97) both;
@@ -344,7 +389,7 @@ html, body {
   border-color: rgba(185, 28, 28, 0.35);
   background: #fef2f2;
 }
-@media (max-width: 720px) {
+@media (max-width: 1520px) {
   .nav-logout-btn span { display: none; }
   .nav-logout-btn { padding: 6px 8px; }
 }
