@@ -210,8 +210,10 @@ def _sanitize_for_json(obj: Any) -> Any:
 def _assign_percentiles(rows: list[dict[str, Any]], specs: list[tuple[str, bool]]) -> None:
     if not rows:
         return
+    qualified = [r for r in rows if (r.get("mpg") or 0) >= 10 and (r.get("gp") or 0) >= 5]
+    ref_rows = qualified if len(qualified) >= 5 else rows
     for col, higher_is_better in specs:
-        vals = sorted(r[col] for r in rows if r.get(col) is not None)
+        vals = sorted(r[col] for r in ref_rows if r.get(col) is not None)
         n = len(vals)
         if n <= 1:
             for r in rows:
@@ -1946,6 +1948,9 @@ def build_talar_analytics_html(output_path: Path | None = None) -> Path:
             <div class="control-group">
               <select id="playerTeamSelect" class="pro-select" onchange="renderPlayers()"></select>
               <input id="playerSearchInput" class="pro-input" type="text" placeholder="Buscar jugador o club..." oninput="renderPlayers()" />
+              <label style="font-size:0.77rem;display:inline-flex;align-items:center;gap:5px;cursor:pointer;color:var(--text-secondary)">
+                <input type="checkbox" id="playerIncludeLowSample" onchange="renderPlayers()" /> Incluir &lt;10 min o &lt;5 PJ
+              </label>
               <span id="playersCountTag" class="status-chip"></span>
             </div>
           </div>
@@ -2077,8 +2082,8 @@ def build_talar_analytics_html(output_path: Path | None = None) -> Path:
                 </select>
                 <select id="playerPctMinMpg" class="pro-select" onchange="renderPlayersPercentiles()">
                   <option value="0">Todos (≥ 0 min)</option>
-                  <option value="10" selected>≥ 10 min/PJ</option>
-                  <option value="18">≥ 18 min/PJ</option>
+                  <option value="10" selected>≥ 10 min/PJ · ≥ 5 PJ</option>
+                  <option value="18">≥ 18 min/PJ · ≥ 5 PJ</option>
                 </select>
                 <span id="playerPctSampleTag" class="status-chip"></span>
               </div>

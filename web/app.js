@@ -3166,8 +3166,9 @@ function renderOverview() {
   // 2. Tabla Integral de Equipos
   renderOverviewTeamsTable(ts);
 
-  // 3. Top 15 Líderes Individuales con logos
-  const leaders = (ps.filter(p => p.gp >= 2).length ? ps.filter(p => p.gp >= 2) : ps).slice(0, 15);
+  // 3. Top 15 Líderes Individuales con logos (mínimo 10 min/PJ y 5 PJ)
+  const qLeaders = ps.filter(p => p.mpg >= 10 && p.gp >= 5);
+  const leaders = (qLeaders.length ? qLeaders : (ps.filter(p => p.gp >= 2).length ? ps.filter(p => p.gp >= 2) : ps)).slice(0, 15);
   const leadersBox = document.getElementById('overviewLeaders');
   leadersBox.innerHTML = `
     <div class="table-wrap"><table class="pro-table">
@@ -3267,9 +3268,14 @@ function renderEfficiencyLandscape(ts) {
   });
 }
 
+const TEAM_ASC_COLS = new Set([
+  'oppg', 'drtg', 'tov_pct', 'sec_poss_off', 'opp_early_pct', 'punish_off',
+  'tov_fresh', 'tov_tired', 'opp_rim_freq', 'opp_rim_fg', 'pf_pg'
+]);
+
 function sortOverviewTeamsBy(col) {
   if (state.teamSort.col === col) state.teamSort.dir = state.teamSort.dir === 'desc' ? 'asc' : 'desc';
-  else state.teamSort = { col, dir: (col === 'drtg' || col === 'tov_pct') ? 'asc' : 'desc' };
+  else state.teamSort = { col, dir: TEAM_ASC_COLS.has(col) ? 'asc' : 'desc' };
   renderOverviewTeamsTable((getPhaseData('overview').teams_summary || []).filter(inZone));
 }
 
@@ -3279,6 +3285,11 @@ function renderOverviewTeamsTable(ts) {
   const { col, dir } = state.teamSort;
   const sCls = c => col === c ? (dir === 'desc' ? 'sortable sorted-desc' : 'sortable sorted-asc') : 'sortable';
   const sorted = [...ts].sort((a, b) => dir === 'desc' ? ((b[col] ?? -9999) - (a[col] ?? -9999)) : ((a[col] ?? -9999) - (b[col] ?? -9999)));
+  const fmtOpt = (v, dec = 1, suf = '', signed = false) => {
+    if (v === null || v === undefined || Number.isNaN(Number(v))) return '—';
+    const n = Number(v);
+    return `${signed && n > 0 ? '+' : ''}${n.toFixed(dec)}${suf}`;
+  };
 
   const rows = sorted.map(t => `
     <tr class="clickable" onclick="openTeamProfile('${t.team_name.replace(/'/g, "\\'")}')">
@@ -3290,12 +3301,17 @@ function renderOverviewTeamsTable(ts) {
       <td>${pctPill(f1(t.drtg), t.drtg_pct)}</td>
       <td>${pctPill(fs1(t.net_rtg), t.net_rtg_pct)}</td>
       <td>${pctPill(fp1(t.efg_pct), t.efg_pct_pct)}</td>
+      <td>${fp1(t.ts_pct)}</td>
       <td>${pctPill(fp1(t.tov_pct), t.tov_pct_pct)}</td>
       <td>${pctPill(fp1(t.orb_pct), t.orb_pct_pct)}</td>
+      <td>${fp1(t.drb_pct)}</td>
       <td>${pctPill(f2(t.ftr), t.ftr_pct)}</td>
       <td>${f1(t.pts_off_tov)}</td>
       <td>${f1(t.second_chance)}</td>
+      <td>${f2(t.pts_per_orb)}</td>
       <td>${fp1(t.ast_fg_pct)}</td>
+      <td>${t.max_run ?? '—'}</td>
+      <td class="${(t.clutch_diff ?? 0) >= 0 ? 'pos-txt' : 'neg-txt'}">${fmtOpt(t.clutch_diff, 0, '', true)}</td>
       <td>
         <div class="diet-wrap" title="Aro ${t.diet.rim}% · Media ${t.diet.mid}% · 3P Esq ${t.diet.c3}% · 3P 45°/Eje ${t.diet.atb3}%">
           <div class="diet-bar">
@@ -3307,14 +3323,41 @@ function renderOverviewTeamsTable(ts) {
           <span style="font-size:0.68rem;color:var(--text-muted)">Aro ${t.diet.rim}% · 3P ${(t.diet.c3 + t.diet.atb3).toFixed(0)}%</span>
         </div>
       </td>
+      <td>${fmtOpt(t.sec_poss_off, 1, 's')}</td>
+      <td>${fmtOpt(t.sec_poss_def, 1, 's')}</td>
+      <td>${fmtOpt(t.early_efg, 1, '%')}</td>
+      <td>${fmtOpt(t.mid_efg, 1, '%')}</td>
+      <td>${fmtOpt(t.late_efg, 1, '%')}</td>
+      <td>${fmtOpt(t.opp_early_pct, 1, '%')}</td>
+      <td>${fmtOpt(t.opp_late_pct, 1, '%')}</td>
+      <td>${fmtOpt(t.punish_def, 1, 's')}</td>
+      <td>${fmtOpt(t.punish_off, 1, 's')}</td>
+      <td class="${(t.net_fresh ?? 0) >= 0 ? 'pos-txt' : 'neg-txt'}">${fmtOpt(t.net_fresh, 1, '', true)}</td>
+      <td class="${(t.net_tired ?? 0) >= 0 ? 'pos-txt' : 'neg-txt'}">${fmtOpt(t.net_tired, 1, '', true)}</td>
+      <td class="${(t.fatigue_delta ?? 0) >= 0 ? 'pos-txt' : 'neg-txt'}"><strong>${fmtOpt(t.fatigue_delta, 1, '', true)}</strong></td>
+      <td>${fmtOpt(t.tov_fresh, 1, '%')}</td>
+      <td>${fmtOpt(t.tov_tired, 1, '%')}</td>
+      <td>${fmtOpt(t.opp_tov_pct, 1, '%')}</td>
+      <td>${fmtOpt(t.live_tov_pct, 1, '%')}</td>
+      <td>${fmtOpt(t.opp_rim_freq, 1, '%')}</td>
+      <td>${fmtOpt(t.opp_rim_fg, 1, '%')}</td>
+      <td>${fmtOpt(t.pfd_pg, 1)}</td>
+      <td>${fmtOpt(t.pf_pg, 1)}</td>
+      <td class="${(t.foul_diff ?? 0) >= 0 ? 'pos-txt' : 'neg-txt'}"><strong>${fmtOpt(t.foul_diff, 1, '', true)}</strong></td>
     </tr>
   `).join('');
 
   tbl.innerHTML = `
     <thead>
       <tr class="super-head">
-        <th>Club</th><th colspan="3">Ritmo y Marcador</th><th colspan="3">Eficiencia / 100 Pos</th>
-        <th colspan="4">Four Factors</th><th colspan="3">Play-by-Play</th><th>Dieta de Tiros</th>
+        <th>Club</th>
+        <th colspan="3">Ritmo y Marcador</th>
+        <th colspan="3">Eficiencia / 100 Pos</th>
+        <th colspan="6">Four Factors y Tiro</th>
+        <th colspan="6">Play-by-Play</th>
+        <th>Dieta de Tiros</th>
+        <th colspan="14">Reloj 24s y Desgaste</th>
+        <th colspan="7">Defensa y Faltas</th>
       </tr>
       <tr class="col-head">
         <th class="left">Equipo</th>
@@ -3325,13 +3368,39 @@ function renderOverviewTeamsTable(ts) {
         <th class="${sCls('drtg')}" onclick="sortOverviewTeamsBy('drtg')">${mLabel('DRtg', 'DRtg')}</th>
         <th class="${sCls('net_rtg')}" onclick="sortOverviewTeamsBy('net_rtg')">${mLabel('NET', 'Net')}</th>
         <th class="${sCls('efg_pct')}" onclick="sortOverviewTeamsBy('efg_pct')">${mLabel('eFG%', 'eFG')}</th>
+        <th class="${sCls('ts_pct')}" onclick="sortOverviewTeamsBy('ts_pct')">${mLabel('TS%', 'TS')}</th>
         <th class="${sCls('tov_pct')}" onclick="sortOverviewTeamsBy('tov_pct')">${mLabel('TOV%', 'TOV')}</th>
         <th class="${sCls('orb_pct')}" onclick="sortOverviewTeamsBy('orb_pct')">${mLabel('ORB%', 'ORB')}</th>
+        <th class="${sCls('drb_pct')}" onclick="sortOverviewTeamsBy('drb_pct')">${mLabel('DRB%', 'DRB')}</th>
         <th class="${sCls('ftr')}" onclick="sortOverviewTeamsBy('ftr')">${mLabel('FTr', 'FTr')}</th>
         <th class="${sCls('pts_off_tov')}" onclick="sortOverviewTeamsBy('pts_off_tov')">${mLabel('Pts/Pér', 'PtsTov')}</th>
         <th class="${sCls('second_chance')}" onclick="sortOverviewTeamsBy('second_chance')">${mLabel('2da Op', 'SecCh')}</th>
+        <th class="${sCls('pts_per_orb')}" onclick="sortOverviewTeamsBy('pts_per_orb')">${mLabel('Pts/ORB', 'PtsPerOrb')}</th>
         <th class="${sCls('ast_fg_pct')}" onclick="sortOverviewTeamsBy('ast_fg_pct')">${mLabel('% Ast', 'AstFg')}</th>
+        <th class="${sCls('max_run')}" onclick="sortOverviewTeamsBy('max_run')">${mLabel('Máx Parc.', 'MaxRun')}</th>
+        <th class="${sCls('clutch_diff')}" onclick="sortOverviewTeamsBy('clutch_diff')">${mLabel('Clutch', 'Clutch')}</th>
         <th class="left">Distribución</th>
+        <th class="${sCls('sec_poss_off')}" onclick="sortOverviewTeamsBy('sec_poss_off')">${mLabel('Seg/Pos Of', 'SecPossOff')}</th>
+        <th class="${sCls('sec_poss_def')}" onclick="sortOverviewTeamsBy('sec_poss_def')">${mLabel('Seg/Pos Def', 'SecPossDef')}</th>
+        <th class="${sCls('early_efg')}" onclick="sortOverviewTeamsBy('early_efg')">${mLabel('eFG 0-7s', 'EarlyEfg')}</th>
+        <th class="${sCls('mid_efg')}" onclick="sortOverviewTeamsBy('mid_efg')">${mLabel('eFG 8-15s', 'MidEfg')}</th>
+        <th class="${sCls('late_efg')}" onclick="sortOverviewTeamsBy('late_efg')">${mLabel('eFG 16-24s', 'LateEfg')}</th>
+        <th class="${sCls('opp_early_pct')}" onclick="sortOverviewTeamsBy('opp_early_pct')">${mLabel('Def 0-7s', 'OppEarly')}</th>
+        <th class="${sCls('opp_late_pct')}" onclick="sortOverviewTeamsBy('opp_late_pct')">${mLabel('Def 16-24s', 'OppLate')}</th>
+        <th class="${sCls('punish_def')}" onclick="sortOverviewTeamsBy('punish_def')">${mLabel('Cast. Rec.', 'PunishDef')}</th>
+        <th class="${sCls('punish_off')}" onclick="sortOverviewTeamsBy('punish_off')">${mLabel('Cast. Prop.', 'PunishOff')}</th>
+        <th class="${sCls('net_fresh')}" onclick="sortOverviewTeamsBy('net_fresh')">${mLabel('NET 1-5m', 'NetFresh')}</th>
+        <th class="${sCls('net_tired')}" onclick="sortOverviewTeamsBy('net_tired')">${mLabel('NET 6-10m', 'NetTired')}</th>
+        <th class="${sCls('fatigue_delta')}" onclick="sortOverviewTeamsBy('fatigue_delta')">${mLabel('Δ Desg.', 'FatigueDelta')}</th>
+        <th class="${sCls('tov_fresh')}" onclick="sortOverviewTeamsBy('tov_fresh')">${mLabel('TOV 1-5m', 'TovFresh')}</th>
+        <th class="${sCls('tov_tired')}" onclick="sortOverviewTeamsBy('tov_tired')">${mLabel('TOV 6-10m', 'TovTired')}</th>
+        <th class="${sCls('opp_tov_pct')}" onclick="sortOverviewTeamsBy('opp_tov_pct')">${mLabel('Opp TOV%', 'OppTovPct')}</th>
+        <th class="${sCls('live_tov_pct')}" onclick="sortOverviewTeamsBy('live_tov_pct')">${mLabel('% Robos', 'LiveTovPct')}</th>
+        <th class="${sCls('opp_rim_freq')}" onclick="sortOverviewTeamsBy('opp_rim_freq')">${mLabel('Aro Riv.%', 'OppRimFreq')}</th>
+        <th class="${sCls('opp_rim_fg')}" onclick="sortOverviewTeamsBy('opp_rim_fg')">${mLabel('FG Aro Riv.', 'OppRimFg')}</th>
+        <th class="${sCls('pfd_pg')}" onclick="sortOverviewTeamsBy('pfd_pg')">${mLabel('F. Prov.', 'PfdPg')}</th>
+        <th class="${sCls('pf_pg')}" onclick="sortOverviewTeamsBy('pf_pg')">${mLabel('F. Com.', 'PfPg')}</th>
+        <th class="${sCls('foul_diff')}" onclick="sortOverviewTeamsBy('foul_diff')">${mLabel('Bal. Faltas', 'FoulDiff')}</th>
       </tr>
     </thead>
     <tbody>${rows}</tbody>
@@ -3507,8 +3576,10 @@ function renderPlayers() {
   const { col, dir } = state.playerSort;
   const sCls = c => col === c ? (dir === 'desc' ? 'sortable sorted-desc' : 'sortable sorted-asc') : 'sortable';
 
+  const includeLow = Boolean(document.getElementById('playerIncludeLowSample')?.checked);
   const list = (src.players_summary || []).filter(p =>
     inZone(p) &&
+    (includeLow || (p.mpg >= 10 && p.gp >= 5)) &&
     (state.posFilter === 'ALL' || p.position_group === state.posFilter) &&
     (state.roleFilter === 'ALL' || p.role_tier === state.roleFilter) &&
     (teamVal === 'ALL' || p.team_name === teamVal) &&
@@ -3609,6 +3680,7 @@ function computeSimilarPlayers(targetPid, samePos, sameRole, topN = 5, crossLeag
 
   let pool = allPool.filter(p =>
     !(p.player_id === targetPid && p.league === target.league) &&
+    p.mpg >= 10 && p.gp >= 5 &&
     (!samePos || p.position_group === target.position_group) &&
     (!sameRole || p.role_tier === target.role_tier)
   );
@@ -3880,7 +3952,11 @@ function renderPlayersPercentiles() {
   const target = allPool.find(p => String(p.player_id) === String(pid)) || allPool[0];
   if (!target) return;
 
-  let pool = allPool.filter(p => p.mpg >= minMpg || String(p.player_id) === String(target.player_id));
+  const reqGp = minMpg > 0 ? 5 : 0;
+  let pool = allPool.filter(p => (p.mpg >= minMpg && p.gp >= reqGp) || String(p.player_id) === String(target.player_id));
+  if (reqGp > 0 && pool.length < 5) {
+    pool = allPool.filter(p => p.mpg >= minMpg || String(p.player_id) === String(target.player_id));
+  }
   if (scope === 'POS') pool = pool.filter(p => p.position_group === target.position_group);
   else if (scope === 'ROLE') pool = pool.filter(p => p.role_tier === target.role_tier);
 
