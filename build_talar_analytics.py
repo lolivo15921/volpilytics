@@ -1517,6 +1517,10 @@ def build_talar_analytics_html(output_path: Path | None = None, ui_only: bool = 
 
   <!-- ========== PANTALLA 0: SELECTOR DE LIGA ========== -->
   <div id="landingScreen" class="landing-screen" style="display:none">
+    <button type="button" class="landing-logout-btn" onclick="lockGate()" title="Cerrar sesión y volver a la pantalla de contraseña">
+      <svg viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+      <span>Salir</span>
+    </button>
     <div class="landing-inner">
       <div class="landing-masthead">
         <div class="landing-brand-lockup">
@@ -1595,6 +1599,10 @@ def build_talar_analytics_html(output_path: Path | None = None, ui_only: bool = 
         </button>
         <select id="globalZoneSelect" class="pro-select zone-select" onchange="onGlobalZoneChange()" title="Filtrar por Zona" style="display:none"></select>
         <span class="status-chip"><span class="status-dot"></span><span id="statusChipText">Sincronizado</span></span>
+        <button type="button" class="nav-logout-btn" onclick="lockGate()" title="Cerrar sesión y volver a la pantalla de contraseña">
+          <svg viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+          <span>Salir</span>
+        </button>
       </div>
     </header>
 

@@ -5359,6 +5359,8 @@ function bindGlobalShortcuts() {
 /* ========== PANTALLA DE ACCESO CON CONTRASEÑA & CANVAS SLOW-MOTION ========== */
 const AUTH_SESSION_KEY = 'talar_analytics_auth_v1';
 let _gateRafId = null;
+let _gateCleanup = null;
+let _gateGlCtx = null;
 
 function _checkGateKey(val) {
   const s = String(val || '').trim();
@@ -5413,19 +5415,50 @@ function submitGatePassword(e) {
   }
 }
 
+function lockGate() {
+  try { sessionStorage.removeItem(AUTH_SESSION_KEY); } catch (_) {}
+  if (typeof closeQuickSearch === 'function') closeQuickSearch();
+  if (typeof closePlayerDrawer === 'function') closePlayerDrawer();
+  const gate = document.getElementById('authGateScreen');
+  const landing = document.getElementById('landingScreen');
+  const workspace = document.getElementById('appWorkspace');
+  const inp = document.getElementById('authPasswordInput');
+  const err = document.getElementById('authErrorMsg');
+  if (workspace) workspace.style.display = 'none';
+  if (landing) landing.style.display = 'none';
+  if (err) err.textContent = '';
+  if (inp) {
+    inp.value = '';
+    inp.type = 'password';
+  }
+  if (gate) {
+    gate.classList.remove('is-unlocking');
+    gate.style.display = 'flex';
+  }
+  initGateBallsCanvas();
+  setTimeout(() => { if (inp) inp.focus(); }, 60);
+}
+
 function stopGateBallsCanvas() {
   if (_gateRafId !== null) {
     cancelAnimationFrame(_gateRafId);
     _gateRafId = null;
   }
+  if (typeof _gateCleanup === 'function') {
+    _gateCleanup();
+    _gateCleanup = null;
+  }
 }
 
 function initGateBallsCanvas() {
+  stopGateBallsCanvas();
   const canvas = document.getElementById('gateBallsCanvas');
   if (!canvas) return;
-  const gl = canvas.getContext('webgl', { antialias: true, alpha: false, powerPreference: 'high-performance' })
-    || canvas.getContext('experimental-webgl', { antialias: true, alpha: false });
-  if (!gl) return;
+
+  if (!_gateGlCtx) {
+    const gl = canvas.getContext('webgl', { antialias: true, alpha: false, powerPreference: 'high-performance' })
+      || canvas.getContext('experimental-webgl', { antialias: true, alpha: false });
+    if (!gl) return;
 
   const vsSrc = `
     attribute vec2 aPos;
@@ -5691,7 +5724,10 @@ function initGateBallsCanvas() {
   const uRes = gl.getUniformLocation(prog, 'uRes');
   const uTime = gl.getUniformLocation(prog, 'uTime');
   const uMouse = gl.getUniformLocation(prog, 'uMouse');
+  _gateGlCtx = { gl, uRes, uTime, uMouse };
+  }
 
+  const { gl, uRes, uTime, uMouse } = _gateGlCtx;
   const mouse = { tx: 0, ty: 0, x: 0, y: 0 };
   const onMove = ev => {
     mouse.tx = (ev.clientX / Math.max(1, window.innerWidth)) * 2 - 1;
@@ -5706,11 +5742,15 @@ function initGateBallsCanvas() {
     if (canvas.width !== w || canvas.height !== h) {
       canvas.width = w;
       canvas.height = h;
-      gl.viewport(0, 0, w, h);
     }
+    gl.viewport(0, 0, canvas.width, canvas.height);
   };
   resize();
   window.addEventListener('resize', resize);
+  _gateCleanup = () => {
+    window.removeEventListener('mousemove', onMove);
+    window.removeEventListener('resize', resize);
+  };
 
   let t0 = null;
   const render = ts => {
