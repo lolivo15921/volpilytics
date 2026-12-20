@@ -5330,6 +5330,8 @@ function executeQuickSearchItem(i) {
 
 function bindGlobalShortcuts() {
   document.addEventListener('keydown', e => {
+    const gateOpen = document.getElementById('authGateScreen')?.style.display !== 'none';
+    if (gateOpen) return;
     const tag = (e.target && e.target.tagName || '').toLowerCase();
     const isEditing = tag === 'input' || tag === 'textarea' || tag === 'select' || e.target?.isContentEditable;
     if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
@@ -5354,11 +5356,390 @@ function bindGlobalShortcuts() {
   });
 }
 
+/* ========== PANTALLA DE ACCESO CON CONTRASEÑA & CANVAS SLOW-MOTION ========== */
+const AUTH_SESSION_KEY = 'talar_analytics_auth_v1';
+let _gateRafId = null;
+
+function _checkGateKey(val) {
+  const s = String(val || '').trim();
+  const expected = [109, 111, 114, 109, 101, 106].map(c => String.fromCharCode(c)).join('');
+  return s === expected;
+}
+
+function toggleGatePassVisibility() {
+  const inp = document.getElementById('authPasswordInput');
+  if (!inp) return;
+  inp.type = inp.type === 'password' ? 'text' : 'password';
+  inp.focus();
+}
+
+function unlockGate(immediate = false) {
+  const gate = document.getElementById('authGateScreen');
+  const landing = document.getElementById('landingScreen');
+  if (!gate || !landing) return;
+  if (immediate) {
+    stopGateBallsCanvas();
+    gate.style.display = 'none';
+    landing.style.display = 'flex';
+    return;
+  }
+  gate.classList.add('is-unlocking');
+  setTimeout(() => {
+    stopGateBallsCanvas();
+    gate.style.display = 'none';
+    landing.style.display = 'flex';
+  }, 430);
+}
+
+function submitGatePassword(e) {
+  if (e) e.preventDefault();
+  const inp = document.getElementById('authPasswordInput');
+  const err = document.getElementById('authErrorMsg');
+  const card = document.getElementById('authCard');
+  if (!inp) return;
+
+  if (_checkGateKey(inp.value)) {
+    try { sessionStorage.setItem(AUTH_SESSION_KEY, 'ok'); } catch (_) {}
+    if (err) err.textContent = '';
+    unlockGate(false);
+  } else {
+    if (err) err.textContent = 'Contraseña incorrecta. Verificá e intentá nuevamente.';
+    if (card) {
+      card.classList.remove('shake');
+      void card.offsetWidth;
+      card.classList.add('shake');
+    }
+    inp.select();
+  }
+}
+
+function stopGateBallsCanvas() {
+  if (_gateRafId !== null) {
+    cancelAnimationFrame(_gateRafId);
+    _gateRafId = null;
+  }
+}
+
+function initGateBallsCanvas() {
+  const canvas = document.getElementById('gateBallsCanvas');
+  if (!canvas) return;
+  const gl = canvas.getContext('webgl', { antialias: true, alpha: false, powerPreference: 'high-performance' })
+    || canvas.getContext('experimental-webgl', { antialias: true, alpha: false });
+  if (!gl) return;
+
+  const vsSrc = `
+    attribute vec2 aPos;
+    void main() {
+      gl_Position = vec4(aPos, 0.0, 1.0);
+    }
+  `;
+
+  const fsSrc = `
+    precision highp float;
+    uniform vec2 uRes;
+    uniform float uTime;
+    uniform vec2 uMouse;
+
+    vec3 hash33(vec3 p) {
+      p = fract(p * vec3(0.1031, 0.1030, 0.0973));
+      p += dot(p, p.yxz + 33.33);
+      return fract((p.xxy + p.yxx) * p.zyx);
+    }
+
+    float hash31(vec3 p) {
+      p = fract(p * 0.1031);
+      p += dot(p, p.yzx + 33.33);
+      return fract((p.x + p.y) * p.z);
+    }
+
+    float vnoise(vec3 p) {
+      vec3 i = floor(p);
+      vec3 f = fract(p);
+      f = f * f * (3.0 - 2.0 * f);
+      return mix(
+        mix(mix(hash31(i + vec3(0,0,0)), hash31(i + vec3(1,0,0)), f.x),
+            mix(hash31(i + vec3(0,1,0)), hash31(i + vec3(1,1,0)), f.x), f.y),
+        mix(mix(hash31(i + vec3(0,0,1)), hash31(i + vec3(1,0,1)), f.x),
+            mix(hash31(i + vec3(0,1,1)), hash31(i + vec3(1,1,1)), f.x), f.y),
+        f.z
+      );
+    }
+
+    // 3D Voronoi/Worley micro-pebbles: devuelve (distMin, vector desde el centro de la burbuja)
+    vec4 pebbleWorley(vec3 p, float scale) {
+      vec3 sp = p * scale;
+      vec3 id = floor(sp);
+      vec3 fr = fract(sp);
+      float md = 8.0;
+      vec3 bestDiff = vec3(0.0);
+      for (int z = -1; z <= 1; z++) {
+        for (int y = -1; y <= 1; y++) {
+          for (int x = -1; x <= 1; x++) {
+            vec3 nb = vec3(float(x), float(y), float(z));
+            vec3 rnd = hash33(id + nb);
+            vec3 pt = nb + 0.14 + 0.72 * rnd;
+            vec3 diff = fr - pt;
+            float d = dot(diff, diff);
+            if (d < md) {
+              md = d;
+              bestDiff = diff;
+            }
+          }
+        }
+      }
+      return vec4(sqrt(md), bestDiff);
+    }
+
+    mat3 rotX(float a) {
+      float c = cos(a), s = sin(a);
+      return mat3(1.0, 0.0, 0.0,  0.0, c, -s,  0.0, s, c);
+    }
+    mat3 rotY(float a) {
+      float c = cos(a), s = sin(a);
+      return mat3(c, 0.0, s,  0.0, 1.0, 0.0,  -s, 0.0, c);
+    }
+    mat3 rotZ(float a) {
+      float c = cos(a), s = sin(a);
+      return mat3(c, -s, 0.0,  s, c, 0.0,  0.0, 0.0, 1.0);
+    }
+
+    // Distancia exacta en superficie esférica a las 8 costuras reglamentarias + gradiente tangencial
+    vec4 basketballSeam(vec3 p) {
+      // 1. Ecuador (y = 0)
+      float dEq = abs(p.y);
+      vec3 gEq = vec3(0.0, sign(p.y), 0.0);
+      gEq = normalize(gEq - dot(gEq, p) * p + vec3(1e-5));
+
+      // 2. Meridiano (z = 0)
+      float dMer = abs(p.z);
+      vec3 gMer = vec3(0.0, 0.0, sign(p.z));
+      gMer = normalize(gMer - dot(gMer, p) * p + vec3(1e-5));
+
+      // 3. Costillas curvas laterales reglamentarias (2 arcos simétricos cerrados en ±x)
+      float ax = abs(p.x);
+      float fRib = ax - (0.355 + 0.395 * p.y * p.y);
+      vec3 rawG = vec3(sign(p.x), -0.79 * p.y, 0.0);
+      vec3 tanG = rawG - dot(rawG, p) * p;
+      float gLen = max(0.08, length(tanG));
+      float dRib = abs(fRib) / gLen;
+      vec3 gRib = (tanG / gLen) * sign(fRib);
+
+      float d = dEq;
+      vec3 g = gEq;
+      if (dMer < d) { d = dMer; g = gMer; }
+      if (dRib < d) { d = dRib; g = gRib; }
+      return vec4(d, g);
+    }
+
+    // ACES Filmic Tone Mapping para profundidad cinematográfica
+    vec3 acesFilm(vec3 x) {
+      return clamp((x * (2.51 * x + 0.03)) / (x * (2.43 * x + 0.59) + 0.14), 0.0, 1.0);
+    }
+
+    void main() {
+      vec2 frag = gl_FragCoord.xy;
+      float minDim = min(uRes.x, uRes.y);
+      bool isMobile = uRes.x < uRes.y * 1.05;
+
+      // Posición heroica de la pelota: más alejada en el estudio negro para que respire mejor
+      vec2 ballCenterPx = isMobile
+        ? vec2(uRes.x * 0.50, uRes.y * 0.70)
+        : vec2(uRes.x * 0.62, uRes.y * 0.50);
+
+      float ballScale = isMobile ? 0.34 : 0.36;
+      vec2 uv = (frag - ballCenterPx) / (minDim * ballScale);
+
+      // Fondo negro puro de estudio (#000000) idéntico al video de referencia
+      vec3 bg = vec3(0.0);
+
+      // Cámara macro teleobjetivo en perspectiva
+      vec3 ro = vec3(0.0, 0.0, 3.65);
+      vec3 rd = normalize(vec3(uv * 1.08, -3.55));
+
+      float b = dot(ro, rd);
+      float c = dot(ro, ro) - 1.0;
+      float disc = b * b - c;
+
+      if (disc <= 0.0) {
+        gl_FragColor = vec4(0.0, 0.0, 0.0, 1.0);
+        return;
+      }
+
+      float sqrtD = sqrt(disc);
+      float tHit = -b - sqrtD;
+      vec3 posW = ro + rd * tHit;
+      vec3 Nw = normalize(posW);
+      vec3 V = -rd;
+
+      // Antialiasing ultra-limpio en la silueta 4K
+      float edgeAA = smoothstep(0.0, 0.045, sqrtD);
+
+      // Rotación 3D continua e ininterrumpida (~5.8s por vuelta, eje inclinado como el video de referencia)
+      float spin = uTime * 1.08;
+      mat3 R = rotZ(0.38) * rotX(0.24) * rotY(spin) * rotX(0.32);
+      mat3 Rinv = mat3(
+        R[0][0], R[1][0], R[2][0],
+        R[0][1], R[1][1], R[2][1],
+        R[0][2], R[1][2], R[2][2]
+      );
+      vec3 pObj = normalize(R * Nw);
+
+      // 1. Geometría de costuras reglamentarias + bisel 3D
+      vec4 seam = basketballSeam(pObj);
+      float dSeam = seam.x;
+      vec3 gSeamObj = seam.yzw;
+
+      float wChannel = 0.0155;
+      float wBevel = 0.0320;
+      float seamMask = 1.0 - smoothstep(wChannel - 0.0032, wChannel + 0.0032, dSeam);
+      float bevelMask = smoothstep(wChannel * 0.7, wBevel, dSeam) * (1.0 - smoothstep(wBevel * 0.72, wBevel + 0.014, dSeam));
+
+      // 2. Micro-pebbles 3D de cuero (alta densidad 4K, cero costuras UV, empaquetado compacto)
+      vec4 w1 = pebbleWorley(pObj, 56.0);
+      float pebDist = w1.x;
+      float pebDome = pow(smoothstep(0.76, 0.12, pebDist), 0.88);
+      vec3 pebGradObj = w1.yzw - dot(w1.yzw, pObj) * pObj;
+
+      // Micro-grano secundario y variación orgánica del cuero
+      float grainFine = vnoise(pObj * 155.0);
+      float leatherPatch = vnoise(pObj * 5.5) * 0.55 + vnoise(pObj * 14.0) * 0.45;
+
+      // Perturbación analítica de normales (cuero granulado + hundimiento real del canal negro)
+      float pebStrength = (1.0 - seamMask) * smoothstep(wChannel, wBevel * 1.05, dSeam);
+      vec3 nPerturbObj = pebGradObj * (0.54 * pebStrength) - gSeamObj * (0.68 * bevelMask);
+      vec3 nPerturbW = Rinv * nPerturbObj;
+      vec3 N = normalize(Nw + nPerturbW);
+
+      // Albedo físicamente realista: cuero naranja-terracota oscuro y profundo Spalding/Wilson vs goma negra mate
+      vec3 leatherBase = mix(vec3(0.26, 0.056, 0.010), vec3(0.42, 0.100, 0.017), leatherPatch);
+      // Cresta de cada burbuja ligeramente más cálida, valle más profundo (micro-AO)
+      vec3 leatherCol = leatherBase * (0.68 + 0.36 * pebDome) * (0.93 + 0.14 * grainFine);
+      vec3 channelCol = vec3(0.010, 0.009, 0.009) * (0.85 + 0.25 * grainFine);
+      vec3 albedo = mix(leatherCol, channelCol, seamMask);
+      // Sombra de oclusión ambiental dentro del surco
+      float seamAO = mix(1.0, 0.38, (1.0 - smoothstep(wChannel, wBevel * 1.15, dSeam)) * (1.0 - seamMask * 0.4));
+      albedo *= seamAO;
+
+      // Iluminación de estudio Chiaroscuro low-key (más oscura y dramática, caída aterciopelada al negro)
+      vec3 L1 = normalize(vec3(-0.38 + uMouse.x * 0.14, 0.70 - uMouse.y * 0.10, 0.52));
+      vec3 L2 = normalize(vec3(0.65, 0.32, -0.68)); // Rim light trasero ultra sutil
+
+      float NdotL1 = max(dot(N, L1), 0.0);
+      float wrapDiff = max((dot(N, L1) + 0.04) / 1.04, 0.0);
+      float softShadow = smoothstep(-0.08, 0.74, dot(Nw, L1));
+
+      // Especular GGX / Blinn-Phong de alta nitidez sobre cada micro-burbuja de cuero
+      vec3 H1 = normalize(L1 + V);
+      float NdotH1 = max(dot(N, H1), 0.0);
+      float specPow = mix(52.0, 18.0, seamMask);
+      float specAmp = mix(0.22, 0.03, seamMask) * (0.45 + 0.75 * pebDome);
+      float spec1 = pow(NdotH1, specPow) * specAmp * smoothstep(0.0, 0.22, NdotL1);
+
+      // Reflejo especular contenido del softbox de estudio
+      float broadSpec = pow(NdotH1, 9.5) * mix(0.045, 0.008, seamMask) * NdotL1;
+
+      // Luz de contorno sutil (rim) para despegar la silueta del negro puro
+      float fresnel = pow(1.0 - max(dot(Nw, V), 0.0), 4.6);
+      float rimMask = max(dot(N, L2), 0.0);
+      vec3 rimCol = vec3(0.24, 0.095, 0.03) * fresnel * (0.05 + 0.20 * rimMask);
+
+      // Luz ambiente mínima para conservar el negro profundo en el hemisferio en sombra
+      vec3 amb = albedo * vec3(0.007, 0.004, 0.003);
+
+      vec3 keyLightCol = vec3(1.04, 0.91, 0.78);
+      vec3 col = amb
+        + albedo * keyLightCol * (wrapDiff * 0.88 * softShadow + NdotL1 * 0.36)
+        + keyLightCol * (spec1 + broadSpec) * softShadow
+        + rimCol;
+
+      col = acesFilm(col * 0.84);
+      col = mix(bg, col, edgeAA);
+      col = pow(max(col, 0.0), vec3(1.0 / 2.2));
+      gl_FragColor = vec4(col, 1.0);
+    }
+  `;
+
+  const compile = (type, src) => {
+    const sh = gl.createShader(type);
+    gl.shaderSource(sh, src);
+    gl.compileShader(sh);
+    if (!gl.getShaderParameter(sh, gl.COMPILE_STATUS)) {
+      console.error('Shader error:', gl.getShaderInfoLog(sh));
+      return null;
+    }
+    return sh;
+  };
+
+  const vs = compile(gl.VERTEX_SHADER, vsSrc);
+  const fs = compile(gl.FRAGMENT_SHADER, fsSrc);
+  if (!vs || !fs) return;
+
+  const prog = gl.createProgram();
+  gl.attachShader(prog, vs);
+  gl.attachShader(prog, fs);
+  gl.linkProgram(prog);
+  if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) return;
+
+  gl.useProgram(prog);
+  const buf = gl.createBuffer();
+  gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+  const locPos = gl.getAttribLocation(prog, 'aPos');
+  gl.enableVertexAttribArray(locPos);
+  gl.vertexAttribPointer(locPos, 2, gl.FLOAT, false, 0, 0);
+
+  const uRes = gl.getUniformLocation(prog, 'uRes');
+  const uTime = gl.getUniformLocation(prog, 'uTime');
+  const uMouse = gl.getUniformLocation(prog, 'uMouse');
+
+  const mouse = { tx: 0, ty: 0, x: 0, y: 0 };
+  const onMove = ev => {
+    mouse.tx = (ev.clientX / Math.max(1, window.innerWidth)) * 2 - 1;
+    mouse.ty = (ev.clientY / Math.max(1, window.innerHeight)) * 2 - 1;
+  };
+  window.addEventListener('mousemove', onMove, { passive: true });
+
+  const resize = () => {
+    const dpr = Math.min(2, window.devicePixelRatio || 1);
+    const w = Math.floor(window.innerWidth * dpr);
+    const h = Math.floor(window.innerHeight * dpr);
+    if (canvas.width !== w || canvas.height !== h) {
+      canvas.width = w;
+      canvas.height = h;
+      gl.viewport(0, 0, w, h);
+    }
+  };
+  resize();
+  window.addEventListener('resize', resize);
+
+  let t0 = null;
+  const render = ts => {
+    if (t0 === null) t0 = ts;
+    const t = (ts - t0) / 1000;
+    mouse.x += (mouse.tx - mouse.x) * 0.05;
+    mouse.y += (mouse.ty - mouse.y) * 0.05;
+    gl.uniform2f(uRes, canvas.width, canvas.height);
+    gl.uniform1f(uTime, t);
+    gl.uniform2f(uMouse, mouse.x, mouse.y);
+    gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+    _gateRafId = requestAnimationFrame(render);
+  };
+  _gateRafId = requestAnimationFrame(render);
+}
+
 function init() {
   renderLanding();
   updateShortlistBadge();
   bindTooltips(document);
   bindGlobalShortcuts();
+
+  let unlocked = false;
+  try { unlocked = sessionStorage.getItem(AUTH_SESSION_KEY) === 'ok'; } catch (_) {}
+  if (unlocked) {
+    unlockGate(true);
+  } else {
+    initGateBallsCanvas();
+  }
 }
 
 init();

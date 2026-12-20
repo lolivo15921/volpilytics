@@ -1456,8 +1456,51 @@ def build_talar_analytics_html(output_path: Path | None = None) -> Path:
   <style>{css_text}</style>
 </head>
 <body>
+  <!-- ========== PANTALLA DE ACCESO CON CONTRASEÑA (WEBGL 4K 3D BASKETBALL) ========== -->
+  <div id="authGateScreen" class="auth-gate">
+    <canvas id="gateBallsCanvas" class="auth-balls-canvas" aria-hidden="true"></canvas>
+
+    <div class="auth-stage">
+      <div id="authCard" class="auth-card">
+        <div class="auth-brand-row">
+          <img class="brand-crest-img lg" src="{logo_talar_uri}" alt="Escudo Club El Talar" />
+          <div>
+            <span class="auth-eyebrow">CLUB ATLÉTICO EL TALAR · ACCESO PRIVADO</span>
+            <h1 class="auth-title">Talar Analytics</h1>
+          </div>
+        </div>
+
+        <p class="auth-subtitle">Plataforma de inteligencia deportiva, scouting avanzado y mapas de tiro FIBA.</p>
+
+        <form id="authForm" class="auth-form" onsubmit="submitGatePassword(event)" autocomplete="off">
+          <label class="auth-label" for="authPasswordInput">Contraseña de acceso</label>
+          <div class="auth-input-wrap">
+            <svg class="auth-lock-ico" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            <input id="authPasswordInput" class="auth-input" type="password" placeholder="Ingresá la clave..." autocomplete="current-password" autofocus />
+            <button type="button" class="auth-eye-btn" onclick="toggleGatePassVisibility()" title="Mostrar / ocultar contraseña" aria-label="Mostrar contraseña">
+              <svg id="authEyeIcon" viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+            </button>
+          </div>
+          <div id="authErrorMsg" class="auth-error" role="alert"></div>
+          <button type="submit" class="auth-submit-btn">
+            <span>Ingresar a Talar Analytics</span>
+            <span class="auth-btn-arrow">→</span>
+          </button>
+        </form>
+
+        <div class="auth-meta-strip">
+          <span>La Liga Nacional</span>
+          <span>·</span>
+          <span>La Liga Argentina</span>
+          <span>·</span>
+          <span>La Liga Federal</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- ========== PANTALLA 0: SELECTOR DE LIGA ========== -->
-  <div id="landingScreen" class="landing-screen">
+  <div id="landingScreen" class="landing-screen" style="display:none">
     <div class="landing-inner">
       <div class="landing-masthead">
         <div class="landing-brand-lockup">
