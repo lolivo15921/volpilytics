@@ -6,6 +6,7 @@ import json
 import re
 from collections import defaultdict
 from concurrent.futures import ThreadPoolExecutor
+from datetime import datetime
 from pathlib import Path
 from typing import Any
 from urllib.parse import urljoin
@@ -20,6 +21,7 @@ from src.analytics import (
     reconstruct_lineup_stints,
 )
 from src.config import BASE_DIR, DEFAULT_HEADERS
+from src.json_store import load_json, merge_by_game_id, merge_rows, next_prefixed_id, save_json
 from src.scraper import FixtureMatch, LigaFederalScraper
 from src.sync_daily import _aggregate_team_box
 
@@ -122,83 +124,117 @@ def fetch_la_teams_and_photos() -> tuple[list[dict[str, Any]], dict[int, dict[st
     return teams_out, player_roster_meta
 
 
-def fetch_la_2026_matches() -> list[FixtureMatch]:
-    """Descarga los partidos finalizados de Liga Argentina en 2026."""
+def fetch_la_2026_matches(
+    existing_url_to_id: dict[str, str] | None = None,
+    alloc_id: Any = None,
+) -> tuple[list[FixtureMatch], list[dict[str, Any]]]:
+    """Descarga partidos finalizados y próximos de Liga Argentina (temporada 2026/27)."""
     client = httpx.Client(headers=DEFAULT_HEADERS, timeout=25.0, follow_redirects=True)
     seen_urls: set[str] = set()
     matches: list[FixtureMatch] = []
+    upcoming: list[dict[str, Any]] = []
+    existing_url_to_id = existing_url_to_id or {}
+    if alloc_id is None:
+        alloc_id = next_prefixed_id(list(existing_url_to_id.values()), "la")
+    years = sorted({2026, datetime.now().year})
     try:
-        # La temporada 2026/27 tiene partidos Oct-Dic 2026; consultamos todo 2026 por mes
-        for month in range(1, 13):
-            d1 = f"2026-{month:02d}-01"
-            d2 = f"2026-{month:02d}-28" if month == 2 else (f"2026-{month:02d}-30" if month in (4, 6, 9, 11) else f"2026-{month:02d}-31")
-            r = client.get(LA_FIXTURE_URL, params={"handler": "ProximosPartidos", "fechaInicio": d1, "fechaFin": d2})
-            if r.status_code != 200:
-                continue
-            soup = BeautifulSoup(r.text, "lxml")
-            for tr in soup.select("tr"):
-                m_link = tr.select_one("a[href*='/partido/']")
-                if not m_link:
+        for year in years:
+            for month in range(1, 13):
+                d1 = f"{year}-{month:02d}-01"
+                d2 = f"{year}-{month:02d}-28" if month == 2 else (f"{year}-{month:02d}-30" if month in (4, 6, 9, 11) else f"{year}-{month:02d}-31")
+                r = client.get(LA_FIXTURE_URL, params={"handler": "ProximosPartidos", "fechaInicio": d1, "fechaFin": d2})
+                if r.status_code != 200:
                     continue
-                m_url = urljoin(LA_BASE, m_link["href"])
-                if m_url in seen_urls:
-                    continue
-
-                # Deduplicar equipos manteniendo orden local vs visitante
-                t_entries: list[tuple[int, str]] = []
-                seen_tid: set[int] = set()
-                for a in tr.select("a[href*='/equipo/']"):
-                    tm = re.search(r"/equipo/\d+/(\d+)/", a.get("href", ""))
-                    if not tm:
+                soup = BeautifulSoup(r.text, "lxml")
+                for tr in soup.select("tr"):
+                    m_link = tr.select_one("a[href*='/partido/']")
+                    if not m_link:
                         continue
-                    tid = int(tm.group(1))
-                    txt = a.get_text(" ", strip=True).upper()
-                    if tid not in seen_tid:
-                        seen_tid.add(tid)
-                        t_entries.append((tid, txt))
-                    elif txt and not t_entries[-1][1]:
-                        t_entries[-1] = (tid, txt)
-                if len(t_entries) < 2:
-                    continue
+                    m_url = urljoin(LA_BASE, m_link["href"])
+                    if m_url in seen_urls:
+                        continue
 
-                cells = [c.get_text(" ", strip=True) for c in tr.select("td")]
-                scores = [int(c) for c in cells if c.isdigit() and 20 <= int(c) <= 180]
-                if len(scores) < 2:
-                    continue
-                h_score, a_score = scores[0], scores[1]
-                date_str = next((c for c in cells if re.search(r"\d{2}/\d{2}/\d{4}", c)), f"2026-{month:02d}-01")
-                m_date = re.search(r"(\d{2})/(\d{2})/(\d{4})", date_str)
-                iso_date = f"{m_date.group(3)}-{m_date.group(2)}-{m_date.group(1)}" if m_date else f"2026-{month:02d}-01"
+                    # Deduplicar equipos manteniendo orden local vs visitante
+                    t_entries: list[tuple[int, str]] = []
+                    seen_tid: set[int] = set()
+                    for a in tr.select("a[href*='/equipo/']"):
+                        tm = re.search(r"/equipo/\d+/(\d+)/", a.get("href", ""))
+                        if not tm:
+                            continue
+                        tid = int(tm.group(1))
+                        txt = a.get_text(" ", strip=True).upper()
+                        if tid not in seen_tid:
+                            seen_tid.add(tid)
+                            t_entries.append((tid, txt))
+                        elif txt and not t_entries[-1][1]:
+                            t_entries[-1] = (tid, txt)
+                    if len(t_entries) < 2:
+                        continue
 
-                seen_urls.add(m_url)
-                gid = f"la_{len(matches) + 1:04d}"
-                matches.append(FixtureMatch(
-                    game_id=gid,
-                    home_team_id=t_entries[0][0],
-                    home_team_name=t_entries[0][1] or f"Equipo {t_entries[0][0]}",
-                    away_team_id=t_entries[1][0],
-                    away_team_name=t_entries[1][1] or f"Equipo {t_entries[1][0]}",
-                    home_score=h_score,
-                    away_score=a_score,
-                    game_date=iso_date,
-                    venue="",
-                    status="finished",
-                    match_url=m_url,
-                ))
+                    cells = [c.get_text(" ", strip=True) for c in tr.select("td")]
+                    scores = [int(c) for c in cells if c.isdigit() and 20 <= int(c) <= 180]
+                    date_str = next((c for c in cells if re.search(r"\d{2}/\d{2}/\d{4}", c)), f"{year}-{month:02d}-01")
+                    m_date = re.search(r"(\d{2})/(\d{2})/(\d{4})", date_str)
+                    iso_date = f"{m_date.group(3)}-{m_date.group(2)}-{m_date.group(1)}" if m_date else f"{year}-{month:02d}-01"
+
+                    seen_urls.add(m_url)
+                    if len(scores) >= 2:
+                        h_score, a_score = scores[0], scores[1]
+                        gid = existing_url_to_id.get(m_url) or alloc_id()
+                        matches.append(FixtureMatch(
+                            game_id=gid,
+                            home_team_id=t_entries[0][0],
+                            home_team_name=t_entries[0][1] or f"Equipo {t_entries[0][0]}",
+                            away_team_id=t_entries[1][0],
+                            away_team_name=t_entries[1][1] or f"Equipo {t_entries[1][0]}",
+                            home_score=h_score,
+                            away_score=a_score,
+                            game_date=iso_date,
+                            venue="",
+                            status="finished",
+                            match_url=m_url,
+                        ))
+                    else:
+                        time_m = re.search(r"\b(\d{1,2}:\d{2})\b", " ".join(cells))
+                        upcoming.append({
+                            "id": f"la_up_{len(upcoming) + 1:04d}",
+                            "game_date": f"{iso_date}T{time_m.group(1)}:00" if time_m else iso_date,
+                            "venue": "",
+                            "home_team_id": t_entries[0][0],
+                            "home_team_name": t_entries[0][1] or f"Equipo {t_entries[0][0]}",
+                            "away_team_id": t_entries[1][0],
+                            "away_team_name": t_entries[1][1] or f"Equipo {t_entries[1][0]}",
+                            "match_url": m_url,
+                        })
     finally:
         client.close()
-    return matches
+    return matches, upcoming
 
 
 def run_la_ingest() -> None:
     LA_DATA_DIR.mkdir(parents=True, exist_ok=True)
     print("[1/3] Descargando equipos, escudos y fotos (/roster) de La Liga Argentina...")
     teams_out, roster_meta = fetch_la_teams_and_photos()
+    save_json(
+        LA_DATA_DIR / "teams.json",
+        merge_rows(load_json(LA_DATA_DIR / "teams.json", []), teams_out, lambda r: r["id"]),
+    )
     print(f"    -> {len(teams_out)} equipos | {len(roster_meta)} fotos de jugadores en roster")
 
-    print("[2/3] Descargando fixture 2026 de La Liga Argentina...")
-    matches = fetch_la_2026_matches()
-    print(f"    -> {len(matches)} partidos finalizados encontrados en 2026")
+    existing_games = load_json(LA_DATA_DIR / "games_meta.json", [])
+    existing_url_to_id = {g["match_url"]: str(g["id"]) for g in existing_games if g.get("match_url") and g.get("id")}
+    alloc_id = next_prefixed_id([str(g["id"]) for g in existing_games if g.get("id")], "la")
+
+    print("[2/3] Descargando fixture de La Liga Argentina...")
+    matches, upcoming = fetch_la_2026_matches(existing_url_to_id=existing_url_to_id, alloc_id=alloc_id)
+    save_json(LA_DATA_DIR / "upcoming_games.json", upcoming)
+
+    pending = [m for m in matches if m.match_url not in existing_url_to_id]
+    print(f"    -> {len(matches)} finalizados | {len(upcoming)} próximos | {len(pending)} nuevos a procesar")
+
+    if not pending:
+        print("Ingesta Liga Argentina al día (sin partidos nuevos).")
+        return
 
     def _fetch_one(m: FixtureMatch) -> tuple[FixtureMatch, dict[str, Any]]:
         sc = LigaFederalScraper(delay_seconds=0.05)
@@ -212,7 +248,7 @@ def run_la_ingest() -> None:
 
     print("[3/3] Procesando box scores, play-by-play, quintetos y mapas de tiro...")
     with ThreadPoolExecutor(max_workers=12) as pool:
-        results = list(pool.map(_fetch_one, matches))
+        results = list(pool.map(_fetch_one, pending))
 
     all_players: dict[int, dict[str, Any]] = {}
     pbp_player_names: dict[str, str] = {}
@@ -302,19 +338,15 @@ def run_la_ingest() -> None:
         if str(pid) in pbp_player_names and not roster_meta.get(pid):
             pinfo["full_name"] = pbp_player_names[str(pid)]
 
-    files = {
-        "teams.json": teams_out,
-        "players.json": list(all_players.values()),
-        "games_meta.json": games_rows,
-        "team_game_stats.json": team_stats_rows,
-        "player_game_stats.json": player_stats_rows,
-        "team_deep_metrics.json": deep_metrics_rows,
-        "shots.json": shots_rows,
-        "lineup_stints.json": lineup_stints_rows,
-    }
-    for fname, obj in files.items():
-        (LA_DATA_DIR / fname).write_text(json.dumps(obj, ensure_ascii=False, indent=2), encoding="utf-8")
-    print(f"Ingesta Liga Argentina lista en {LA_DATA_DIR}: {len(games_rows)} partidos, {len(all_players)} jugadores, {len(shots_rows)} tiros, {len(lineup_stints_rows)} stints.")
+    processed_ids = {str(g["id"]) for g in games_rows}
+    save_json(LA_DATA_DIR / "players.json", merge_rows(load_json(LA_DATA_DIR / "players.json", []), list(all_players.values()), lambda r: r["id"]))
+    save_json(LA_DATA_DIR / "games_meta.json", merge_rows(existing_games, games_rows, lambda r: str(r["id"])))
+    save_json(LA_DATA_DIR / "team_game_stats.json", merge_rows(load_json(LA_DATA_DIR / "team_game_stats.json", []), team_stats_rows, lambda r: (str(r["game_id"]), int(r["team_id"]))))
+    save_json(LA_DATA_DIR / "player_game_stats.json", merge_rows(load_json(LA_DATA_DIR / "player_game_stats.json", []), player_stats_rows, lambda r: (str(r["game_id"]), int(r["player_id"]))))
+    save_json(LA_DATA_DIR / "team_deep_metrics.json", merge_rows(load_json(LA_DATA_DIR / "team_deep_metrics.json", []), deep_metrics_rows, lambda r: str(r["game_id"])))
+    save_json(LA_DATA_DIR / "shots.json", merge_by_game_id(load_json(LA_DATA_DIR / "shots.json", []), shots_rows, processed_ids))
+    save_json(LA_DATA_DIR / "lineup_stints.json", merge_by_game_id(load_json(LA_DATA_DIR / "lineup_stints.json", []), lineup_stints_rows, processed_ids))
+    print(f"Ingesta Liga Argentina lista en {LA_DATA_DIR}: +{len(games_rows)} partidos nuevos, {len(upcoming)} próximos, +{len(shots_rows)} tiros, +{len(lineup_stints_rows)} stints.")
 
 
 if __name__ == "__main__":

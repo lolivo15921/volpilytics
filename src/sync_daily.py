@@ -18,6 +18,7 @@ from src.analytics import (
 )
 from src.config import DATA_DIR, PREMATCH_HOURS_AHEAD, REPORTS_DIR, TRACKED_TEAMS
 from src.db import StorageClient
+from src.json_store import load_json, merge_by_game_id, merge_rows, save_json
 from src.scraper import FixtureMatch, LigaFederalScraper
 
 
@@ -72,16 +73,37 @@ def run_daily_sync(max_games_per_run: int | None = None, only_tracked: bool = Fa
                     "is_client": t.is_client,
                     "is_tracked": True,
                 }
-        storage.upsert("teams", list(team_rows_map.values()), on_conflict="id")
+        team_rows = list(team_rows_map.values())
+        if storage.enabled:
+            storage.upsert("teams", team_rows, on_conflict="id")
+        existing_teams = load_json(DATA_DIR / "teams.json", [])
+        save_json(DATA_DIR / "teams.json", merge_rows(existing_teams, team_rows, lambda r: r["id"]))
 
         print("[2/4] Descargando fixture de La Liga Federal...")
         matches = scraper.fetch_fixture(only_tracked=only_tracked)
-        ingested_ids = storage.get_ingested_game_ids()
+        upcoming_rows = [
+            {
+                "id": m.game_id,
+                "game_date": m.game_date,
+                "venue": m.venue,
+                "home_team_id": m.home_team_id,
+                "home_team_name": m.home_team_name,
+                "away_team_id": m.away_team_id,
+                "away_team_name": m.away_team_name,
+                "match_url": m.match_url,
+            }
+            for m in matches
+            if m.status == "scheduled"
+        ]
+        save_json(DATA_DIR / "upcoming_games.json", upcoming_rows)
+
+        existing_games_meta = load_json(DATA_DIR / "games_meta.json", [])
+        ingested_ids = storage.get_ingested_game_ids() | {str(g["id"]) for g in existing_games_meta if g.get("id")}
 
         pending = [m for m in matches if m.status == "finished" and m.game_id not in ingested_ids]
         if max_games_per_run is not None:
             pending = pending[:max_games_per_run]
-        print(f"    -> Partidos encontrados: {len(matches)} | Pendientes a procesar ahora: {len(pending)}")
+        print(f"    -> Partidos encontrados: {len(matches)} | Próximos: {len(upcoming_rows)} | Pendientes a procesar ahora: {len(pending)}")
 
         print("[3/4] Extrayendo fichas y calculando métricas avanzadas NBA...")
         all_players: dict[int, dict[str, Any]] = {}
@@ -239,23 +261,46 @@ def run_daily_sync(max_games_per_run: int | None = None, only_tracked: bool = Fa
                     **p_adv,
                 })
 
-        storage.upsert("players", list(all_players.values()), on_conflict="id")
-        storage.upsert("team_game_stats", team_stats_rows, on_conflict="game_id,team_id")
-        storage.upsert("player_game_stats", player_stats_rows, on_conflict="game_id,player_id")
-        storage.upsert("shots", shots_rows)
-        storage.upsert("lineup_stints", lineup_stints_rows)
-        (DATA_DIR / "pbp_player_names.json").write_text(
-            json.dumps(pbp_player_names, ensure_ascii=False, indent=2),
-            encoding="utf-8",
-        )
-        (DATA_DIR / "pbp_deep_metrics.json").write_text(
-            json.dumps(deep_metrics_rows, ensure_ascii=False, indent=2),
-            encoding="utf-8",
-        )
-        (DATA_DIR / "games_meta.json").write_text(
-            json.dumps(games_rows, ensure_ascii=False, indent=2),
-            encoding="utf-8",
-        )
+        if pending:
+            if storage.enabled:
+                storage.upsert("players", list(all_players.values()), on_conflict="id")
+                storage.upsert("team_game_stats", team_stats_rows, on_conflict="game_id,team_id")
+                storage.upsert("player_game_stats", player_stats_rows, on_conflict="game_id,player_id")
+                storage.upsert("shots", shots_rows)
+                storage.upsert("lineup_stints", lineup_stints_rows)
+
+            processed_ids = {str(g["id"]) for g in games_rows}
+            save_json(
+                DATA_DIR / "players.json",
+                merge_rows(load_json(DATA_DIR / "players.json", []), list(all_players.values()), lambda r: r["id"]),
+            )
+            save_json(
+                DATA_DIR / "team_game_stats.json",
+                merge_rows(load_json(DATA_DIR / "team_game_stats.json", []), team_stats_rows, lambda r: (str(r["game_id"]), int(r["team_id"]))),
+            )
+            save_json(
+                DATA_DIR / "player_game_stats.json",
+                merge_rows(load_json(DATA_DIR / "player_game_stats.json", []), player_stats_rows, lambda r: (str(r["game_id"]), int(r["player_id"]))),
+            )
+            save_json(
+                DATA_DIR / "shots.json",
+                merge_by_game_id(load_json(DATA_DIR / "shots.json", []), shots_rows, processed_ids),
+            )
+            save_json(
+                DATA_DIR / "lineup_stints.json",
+                merge_by_game_id(load_json(DATA_DIR / "lineup_stints.json", []), lineup_stints_rows, processed_ids),
+            )
+            merged_names = {**load_json(DATA_DIR / "pbp_player_names.json", {}), **pbp_player_names}
+            save_json(DATA_DIR / "pbp_player_names.json", merged_names)
+            save_json(
+                DATA_DIR / "pbp_deep_metrics.json",
+                merge_rows(load_json(DATA_DIR / "pbp_deep_metrics.json", []), deep_metrics_rows, lambda r: str(r["game_id"])),
+            )
+            save_json(
+                DATA_DIR / "games_meta.json",
+                merge_rows(existing_games_meta, games_rows, lambda r: str(r["id"])),
+            )
+            save_json(DATA_DIR / "ingested_games.json", sorted(ingested_ids | processed_ids))
         print(
             f"    -> Guardados {len(team_stats_rows)} team_game_stats, "
             f"{len(player_stats_rows)} player_game_stats, {len(shots_rows)} tiros y {len(lineup_stints_rows)} stints de quintetos."
