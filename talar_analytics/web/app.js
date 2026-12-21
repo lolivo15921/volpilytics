@@ -4836,6 +4836,8 @@ document.addEventListener('click', e => {
 
 /* ========== MÓDULO A: MI SHORTLIST / CARPETA DE SEGUIMIENTO (localStorage) ========== */
 const SHORTLIST_KEY = 'talar_analytics_shortlist_v1';
+const SHORTLIST_API = '/api/shortlist';
+let _shortlistSyncTimer = null;
 
 function loadShortlist() {
   try {
@@ -4846,9 +4848,63 @@ function loadShortlist() {
   }
 }
 
-function saveShortlist(arr) {
+function pushShortlistToServer(arr, debounceMs = 0) {
+  if (typeof window === 'undefined' || window.location.protocol === 'file:') return;
+  const send = () => {
+    fetch(SHORTLIST_API, {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ items: arr }),
+    }).catch(() => {});
+  };
+  if (_shortlistSyncTimer) {
+    clearTimeout(_shortlistSyncTimer);
+    _shortlistSyncTimer = null;
+  }
+  if (debounceMs > 0) {
+    _shortlistSyncTimer = setTimeout(send, debounceMs);
+  } else {
+    send();
+  }
+}
+
+function refreshStarButtonsFromStorage() {
+  const keys = new Set(loadShortlist().map(x => x.key));
+  document.querySelectorAll('.star-btn[data-star-key]').forEach(btn => {
+    const on = keys.has(btn.getAttribute('data-star-key'));
+    btn.classList.toggle('starred', on);
+    btn.textContent = on ? '★' : '☆';
+    btn.title = on ? 'Quitar de Mi Shortlist' : 'Guardar en Mi Shortlist';
+  });
+}
+
+async function syncShortlistFromServer() {
+  if (typeof window === 'undefined' || window.location.protocol === 'file:') return;
+  try {
+    const res = await fetch(SHORTLIST_API, { cache: 'no-store' });
+    if (!res.ok) return;
+    const data = await res.json();
+    if (!Array.isArray(data?.items)) return;
+    if (data.items.length > 0) {
+      saveShortlist(data.items, { skipRemote: true });
+      refreshStarButtonsFromStorage();
+      const slWrap = document.getElementById('playersShortlistWrap');
+      if (slWrap && slWrap.style.display !== 'none') renderShortlist();
+    } else {
+      const localItems = loadShortlist();
+      if (localItems.length > 0) {
+        pushShortlistToServer(localItems, 0);
+      }
+    }
+  } catch (_) {}
+}
+
+function saveShortlist(arr, opts = {}) {
   try { localStorage.setItem(SHORTLIST_KEY, JSON.stringify(arr)); } catch (e) {}
   updateShortlistBadge();
+  if (!opts.skipRemote) {
+    pushShortlistToServer(arr, opts.debounceMs || 0);
+  }
 }
 
 function shortlistItemKey(pid, leagueKey) {
@@ -4900,7 +4956,7 @@ function setShortlistNote(key, val) {
   const item = arr.find(x => x.key === key);
   if (item) {
     item.note = val;
-    saveShortlist(arr);
+    saveShortlist(arr, { debounceMs: 450 });
   }
 }
 
@@ -5977,6 +6033,7 @@ function initGateBallsCanvas() {
 function init() {
   renderLanding();
   updateShortlistBadge();
+  syncShortlistFromServer();
   bindTooltips(document);
   bindGlobalShortcuts();
 
