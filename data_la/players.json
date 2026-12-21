@@ -1,0 +1,4946 @@
+[
+  {
+    "id": 428669,
+    "full_name": "AMAN, SANTIAGO",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/428669",
+    "team_id": 112559,
+    "jersey_number": 0,
+    "position_group": null
+  },
+  {
+    "id": 428879,
+    "full_name": "ELIAS, GASTON FEDERICO",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/428879",
+    "team_id": 112559,
+    "jersey_number": 1,
+    "position_group": null
+  },
+  {
+    "id": 429034,
+    "full_name": "BEAMER, BRYCE ANDREW",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/429034",
+    "team_id": 112559,
+    "jersey_number": 3,
+    "position_group": null
+  },
+  {
+    "id": 428701,
+    "full_name": "ALONSO, MANUEL",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/428701",
+    "team_id": 112559,
+    "jersey_number": 5,
+    "position_group": null
+  },
+  {
+    "id": 378096,
+    "full_name": "ALDERETE, PABLO DAVID",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/378096",
+    "team_id": 112559,
+    "jersey_number": 9,
+    "position_group": null
+  },
+  {
+    "id": 217583,
+    "full_name": "LUNA, LEONEL GASTON",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/217583",
+    "team_id": 112559,
+    "jersey_number": 10,
+    "position_group": null
+  },
+  {
+    "id": 428868,
+    "full_name": "ALONSO, AUGUSTO",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/428868",
+    "team_id": 112559,
+    "jersey_number": 11,
+    "position_group": null
+  },
+  {
+    "id": 429502,
+    "full_name": "DUVANCED, VALENTIN ANGEL",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/429502",
+    "team_id": 112559,
+    "jersey_number": 12,
+    "position_group": null
+  },
+  {
+    "id": 96403242478323,
+    "full_name": "SANCHEZ, B.",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/96403242478323",
+    "team_id": 112559,
+    "jersey_number": 13,
+    "position_group": null
+  },
+  {
+    "id": 431025,
+    "full_name": "ALBERTON RODRIGUES, RAFAEL",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/431025",
+    "team_id": 112559,
+    "jersey_number": 21,
+    "position_group": null
+  },
+  {
+    "id": 231907357580811,
+    "full_name": "MARFIL, M.",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/231907357580811",
+    "team_id": 112559,
+    "jersey_number": 43,
+    "position_group": null
+  },
+  {
+    "id": 207875,
+    "full_name": "DOMINE, MATIAS",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/207875",
+    "team_id": 112559,
+    "jersey_number": 44,
+    "position_group": null
+  },
+  {
+    "id": 386468,
+    "full_name": "VENEGAS SCHAEFER, JUAN PABLO",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/386468",
+    "team_id": 114766,
+    "jersey_number": 2,
+    "position_group": null
+  },
+  {
+    "id": 429821,
+    "full_name": "CONTE GRAND ALFONSO, JUAN CRUZ",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/429821",
+    "team_id": 114766,
+    "jersey_number": 3,
+    "position_group": null
+  },
+  {
+    "id": 386291,
+    "full_name": "FAZZINI, MATEO",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/386291",
+    "team_id": 114766,
+    "jersey_number": 5,
+    "position_group": null
+  },
+  {
+    "id": 376735,
+    "full_name": "APREA, JULIAN",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/376735",
+    "team_id": 114766,
+    "jersey_number": 7,
+    "position_group": null
+  },
+  {
+    "id": 225229,
+    "full_name": "CARRANZA, LAUTARO",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/225229",
+    "team_id": 114766,
+    "jersey_number": 8,
+    "position_group": null
+  },
+  {
+    "id": 152289,
+    "full_name": "PANTANO, AGUSTIN SANTIAGO",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/152289",
+    "team_id": 114766,
+    "jersey_number": 11,
+    "position_group": null
+  },
+  {
+    "id": 198527882325366,
+    "full_name": "FIORE, R.",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/198527882325366",
+    "team_id": 114766,
+    "jersey_number": 16,
+    "position_group": null
+  },
+  {
+    "id": 386253,
+    "full_name": "DIGON, ALEJO ADRIEL",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/386253",
+    "team_id": 114766,
+    "jersey_number": 17,
+    "position_group": null
+  },
+  {
+    "id": 29541405605139,
+    "full_name": "SAWCHUK, A.",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/29541405605139",
+    "team_id": 114766,
+    "jersey_number": 22,
+    "position_group": null
+  },
+  {
+    "id": 233701254095221,
+    "full_name": "KELMAN, N.",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/233701254095221",
+    "team_id": 114766,
+    "jersey_number": 23,
+    "position_group": null
+  },
+  {
+    "id": 326003,
+    "full_name": "PAIS, FELIPE",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/326003",
+    "team_id": 114766,
+    "jersey_number": 24,
+    "position_group": null
+  },
+  {
+    "id": 263013,
+    "full_name": "MILOVICH , MÁXIMO",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/263013",
+    "team_id": 114766,
+    "jersey_number": 31,
+    "position_group": null
+  },
+  {
+    "id": 299463,
+    "full_name": "JACQUIER, BENJAMIN",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/299463",
+    "team_id": 115314,
+    "jersey_number": 4,
+    "position_group": null
+  },
+  {
+    "id": 431652,
+    "full_name": "LOCKETT, PHILLIP DOMINIQUE DANIEL",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/431652",
+    "team_id": 115314,
+    "jersey_number": 5,
+    "position_group": null
+  },
+  {
+    "id": 269351,
+    "full_name": "GOMEZ, MARTIN RAUL",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/269351",
+    "team_id": 115314,
+    "jersey_number": 6,
+    "position_group": null
+  },
+  {
+    "id": 373487,
+    "full_name": "SPIES, PABLO",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/373487",
+    "team_id": 115314,
+    "jersey_number": 7,
+    "position_group": null
+  },
+  {
+    "id": 182439,
+    "full_name": "CHAMORRO, FACUNDO",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/182439",
+    "team_id": 115314,
+    "jersey_number": 8,
+    "position_group": null
+  },
+  {
+    "id": 431651,
+    "full_name": "GONZALEZ, FEDERICO GERMAN",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/431651",
+    "team_id": 115314,
+    "jersey_number": 10,
+    "position_group": null
+  },
+  {
+    "id": 380676,
+    "full_name": "TORRES BALSEIRO, DUVAN JOSE",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/380676",
+    "team_id": 115314,
+    "jersey_number": 12,
+    "position_group": null
+  },
+  {
+    "id": 159031,
+    "full_name": "PERALTA, LUCAS EDUARDO",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/159031",
+    "team_id": 115314,
+    "jersey_number": 13,
+    "position_group": null
+  },
+  {
+    "id": 144788,
+    "full_name": "FERRARI, AGUSTÌN IVAN",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/144788",
+    "team_id": 115314,
+    "jersey_number": 14,
+    "position_group": null
+  },
+  {
+    "id": 335398,
+    "full_name": "SPAJIC, PEDRO ALEJANDRO",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/335398",
+    "team_id": 115314,
+    "jersey_number": 20,
+    "position_group": null
+  },
+  {
+    "id": 432280,
+    "full_name": "JULIEN, KOBE JOSEPH GUILLORY",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/432280",
+    "team_id": 115314,
+    "jersey_number": 21,
+    "position_group": null
+  },
+  {
+    "id": 396805,
+    "full_name": "MEDINA, TOBIAS MARCELO",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/396805",
+    "team_id": 115314,
+    "jersey_number": 22,
+    "position_group": null
+  },
+  {
+    "id": 277229,
+    "full_name": "HATELUK, IBAR AGUSTIN",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/277229",
+    "team_id": 113545,
+    "jersey_number": 0,
+    "position_group": null
+  },
+  {
+    "id": 121113636738432,
+    "full_name": "BENETTI, T.",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/121113636738432",
+    "team_id": 113545,
+    "jersey_number": 2,
+    "position_group": null
+  },
+  {
+    "id": 423781,
+    "full_name": "ZURSCHMITTEN, NICOLAS AGUSTIN",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/423781",
+    "team_id": 113545,
+    "jersey_number": 5,
+    "position_group": null
+  },
+  {
+    "id": 97026,
+    "full_name": "EDWARDS, PEDRO",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/97026",
+    "team_id": 113545,
+    "jersey_number": 6,
+    "position_group": null
+  },
+  {
+    "id": 168498,
+    "full_name": "JURE, AGUSTIN",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/168498",
+    "team_id": 113545,
+    "jersey_number": 7,
+    "position_group": null
+  },
+  {
+    "id": 423783,
+    "full_name": "BELTRAMINO, IGNACIO",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/423783",
+    "team_id": 113545,
+    "jersey_number": 9,
+    "position_group": null
+  },
+  {
+    "id": 155123,
+    "full_name": "MARTINEZ ARCHILLA, JOAQUIN RODRIGO",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/155123",
+    "team_id": 113545,
+    "jersey_number": 10,
+    "position_group": null
+  },
+  {
+    "id": 423786,
+    "full_name": "SIGEL, AGUSTIN NICOLAS",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/423786",
+    "team_id": 113545,
+    "jersey_number": 11,
+    "position_group": null
+  },
+  {
+    "id": 423971,
+    "full_name": "CAICEDO BAZAN, MIGUEL ALFONSO",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/423971",
+    "team_id": 113545,
+    "jersey_number": 18,
+    "position_group": null
+  },
+  {
+    "id": 422302,
+    "full_name": "BARCO, JEREMIAS",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/422302",
+    "team_id": 113545,
+    "jersey_number": 22,
+    "position_group": null
+  },
+  {
+    "id": 225790,
+    "full_name": "PETTINAROLI, SANTIAGO ALBERTO",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/225790",
+    "team_id": 113545,
+    "jersey_number": 78,
+    "position_group": null
+  },
+  {
+    "id": 431737,
+    "full_name": "JAIMES MANTILLA, ANDRES DAVID",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/431737",
+    "team_id": 113545,
+    "jersey_number": 91,
+    "position_group": null
+  },
+  {
+    "id": 427483,
+    "full_name": "CUEVA, MATIAS GASTON",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/427483",
+    "team_id": 113230,
+    "jersey_number": 1,
+    "position_group": null
+  },
+  {
+    "id": 384360,
+    "full_name": "PEREZ DISALVO, PEDRO",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/384360",
+    "team_id": 113230,
+    "jersey_number": 4,
+    "position_group": null
+  },
+  {
+    "id": 320838,
+    "full_name": "BOFFELLI, JUAN FRANCISCO",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/320838",
+    "team_id": 113230,
+    "jersey_number": 7,
+    "position_group": null
+  },
+  {
+    "id": 430513,
+    "full_name": "CIMPERMAN, BRADLEY REECE",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/430513",
+    "team_id": 113230,
+    "jersey_number": 8,
+    "position_group": null
+  },
+  {
+    "id": 431675,
+    "full_name": "SANZ PIERLORENZI, MATIAS",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/431675",
+    "team_id": 113230,
+    "jersey_number": 9,
+    "position_group": null
+  },
+  {
+    "id": 324333,
+    "full_name": "PELOROSSO, RAUL HECTOR",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/324333",
+    "team_id": 113230,
+    "jersey_number": 10,
+    "position_group": null
+  },
+  {
+    "id": 233146265963449,
+    "full_name": "SANZ, F.",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/233146265963449",
+    "team_id": 113230,
+    "jersey_number": 15,
+    "position_group": null
+  },
+  {
+    "id": 327585,
+    "full_name": "GUTIERREZ CONDE, JOAN CARLOS",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/327585",
+    "team_id": 113230,
+    "jersey_number": 19,
+    "position_group": null
+  },
+  {
+    "id": 262424354862317,
+    "full_name": "OLIVA, T.",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/262424354862317",
+    "team_id": 113230,
+    "jersey_number": 20,
+    "position_group": null
+  },
+  {
+    "id": 28541695882486,
+    "full_name": "CORDERO, J.",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/28541695882486",
+    "team_id": 113230,
+    "jersey_number": 22,
+    "position_group": null
+  },
+  {
+    "id": 427490,
+    "full_name": "CASTELLANI, LUCIO",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/427490",
+    "team_id": 113230,
+    "jersey_number": 24,
+    "position_group": null
+  },
+  {
+    "id": 210863134205732,
+    "full_name": "GARCIA, A.",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/210863134205732",
+    "team_id": 113230,
+    "jersey_number": 25,
+    "position_group": null
+  },
+  {
+    "id": 268754,
+    "full_name": "PEREZ, CRISTIAN AGUSTIN",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/268754",
+    "team_id": 113317,
+    "jersey_number": 4,
+    "position_group": null
+  },
+  {
+    "id": 148905,
+    "full_name": "GOMEZ, MANUEL ALEJANDRO",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/148905",
+    "team_id": 113317,
+    "jersey_number": 5,
+    "position_group": null
+  },
+  {
+    "id": 384104,
+    "full_name": "CATALIN, JUSTO JAVIER",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/384104",
+    "team_id": 113317,
+    "jersey_number": 7,
+    "position_group": null
+  },
+  {
+    "id": 108056,
+    "full_name": "SIBOLDI, JUAN",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/108056",
+    "team_id": 113317,
+    "jersey_number": 8,
+    "position_group": null
+  },
+  {
+    "id": 430369,
+    "full_name": "MOUSSA, FAUSTO",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/430369",
+    "team_id": 113317,
+    "jersey_number": 9,
+    "position_group": null
+  },
+  {
+    "id": 384413,
+    "full_name": "CASTILLO BORJA, JOHU FERNANDO",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/384413",
+    "team_id": 113317,
+    "jersey_number": 10,
+    "position_group": null
+  },
+  {
+    "id": 225145723683249,
+    "full_name": "LEISSA, S.",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/225145723683249",
+    "team_id": 113317,
+    "jersey_number": 11,
+    "position_group": null
+  },
+  {
+    "id": 430668,
+    "full_name": "PINEDA, DAMIAN",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/430668",
+    "team_id": 113317,
+    "jersey_number": 12,
+    "position_group": null
+  },
+  {
+    "id": 277249,
+    "full_name": "LADO, BENJAMIN",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/277249",
+    "team_id": 113317,
+    "jersey_number": 14,
+    "position_group": null
+  },
+  {
+    "id": 430368,
+    "full_name": "ORTEGA NAUMCHIK, IGNACIO",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/430368",
+    "team_id": 113317,
+    "jersey_number": 15,
+    "position_group": null
+  },
+  {
+    "id": 424488,
+    "full_name": "ARAUJO, MAXIMO",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/424488",
+    "team_id": 112888,
+    "jersey_number": 2,
+    "position_group": null
+  },
+  {
+    "id": 269566,
+    "full_name": "RUIZ, GASPAR",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/269566",
+    "team_id": 112888,
+    "jersey_number": 4,
+    "position_group": null
+  },
+  {
+    "id": 426154,
+    "full_name": "RIZZOTTI, NICOLAS",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/426154",
+    "team_id": 112888,
+    "jersey_number": 5,
+    "position_group": null
+  },
+  {
+    "id": 72301773503120,
+    "full_name": "CASTELLI, F.",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/72301773503120",
+    "team_id": 112888,
+    "jersey_number": 6,
+    "position_group": null
+  },
+  {
+    "id": 425377,
+    "full_name": "LOZICKI, GONZALO LUIS",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/425377",
+    "team_id": 112888,
+    "jersey_number": 11,
+    "position_group": null
+  },
+  {
+    "id": 156869454603427,
+    "full_name": "FORCONI, M.",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/156869454603427",
+    "team_id": 112888,
+    "jersey_number": 14,
+    "position_group": null
+  },
+  {
+    "id": 278095,
+    "full_name": "CELADOR, FARID SEBASTIAN",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/278095",
+    "team_id": 112888,
+    "jersey_number": 15,
+    "position_group": null
+  },
+  {
+    "id": 431348,
+    "full_name": "JONES, MESSIAH ASHANTE MATELL",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/431348",
+    "team_id": 112888,
+    "jersey_number": 25,
+    "position_group": null
+  },
+  {
+    "id": 399311,
+    "full_name": "HERRMANN MOLINA, LEYTON",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/399311",
+    "team_id": 112888,
+    "jersey_number": 27,
+    "position_group": null
+  },
+  {
+    "id": 431350,
+    "full_name": "TRYON, JACOB EDWARD",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/431350",
+    "team_id": 112888,
+    "jersey_number": 33,
+    "position_group": null
+  },
+  {
+    "id": 380759,
+    "full_name": "ARISTU, MATIAS GABRIEL",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/380759",
+    "team_id": 112888,
+    "jersey_number": 34,
+    "position_group": null
+  },
+  {
+    "id": 429474,
+    "full_name": "ZENCLUSSEN, CRISTIAN",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/429474",
+    "team_id": 112888,
+    "jersey_number": 44,
+    "position_group": null
+  },
+  {
+    "id": 88734,
+    "full_name": "LOSADA, TOMAS AGUSTIN",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/88734",
+    "team_id": 112972,
+    "jersey_number": 3,
+    "position_group": null
+  },
+  {
+    "id": 383455,
+    "full_name": "MAESO, FRANCO",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/383455",
+    "team_id": 112972,
+    "jersey_number": 5,
+    "position_group": null
+  },
+  {
+    "id": 431308,
+    "full_name": "SCACCHI, JUAN CRUZ",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/431308",
+    "team_id": 112972,
+    "jersey_number": 6,
+    "position_group": null
+  },
+  {
+    "id": 431307,
+    "full_name": "LATORRE, LUCAS",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/431307",
+    "team_id": 112972,
+    "jersey_number": 7,
+    "position_group": null
+  },
+  {
+    "id": 90371,
+    "full_name": "OCCHI, VALENTINO",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/90371",
+    "team_id": 112972,
+    "jersey_number": 8,
+    "position_group": null
+  },
+  {
+    "id": 219545605516818,
+    "full_name": "BIAGI, V.",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/219545605516818",
+    "team_id": 112972,
+    "jersey_number": 10,
+    "position_group": null
+  },
+  {
+    "id": 325798,
+    "full_name": "KRAPP, JUAN CRUZ",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/325798",
+    "team_id": 112972,
+    "jersey_number": 11,
+    "position_group": null
+  },
+  {
+    "id": 89803,
+    "full_name": "SANTINI, PASCUAL",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/89803",
+    "team_id": 112972,
+    "jersey_number": 15,
+    "position_group": null
+  },
+  {
+    "id": 431306,
+    "full_name": "DIOTTO, JEREMIAS",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/431306",
+    "team_id": 112972,
+    "jersey_number": 34,
+    "position_group": null
+  },
+  {
+    "id": 90358,
+    "full_name": "SARJANOVICH, AGUSTIN",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/90358",
+    "team_id": 112972,
+    "jersey_number": 77,
+    "position_group": null
+  },
+  {
+    "id": 88729,
+    "full_name": "HERRERA NOTARI, TIAGO KEVIN ANIBAL",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/88729",
+    "team_id": 112972,
+    "jersey_number": 97,
+    "position_group": null
+  },
+  {
+    "id": 194190,
+    "full_name": "GERBAUDO, GASTON WALTER",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/194190",
+    "team_id": 114897,
+    "jersey_number": 1,
+    "position_group": null
+  },
+  {
+    "id": 399941,
+    "full_name": "GOBETTI, BAUTISTA",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/399941",
+    "team_id": 114897,
+    "jersey_number": 2,
+    "position_group": null
+  },
+  {
+    "id": 431202,
+    "full_name": "FIERRO, MARIANO",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/431202",
+    "team_id": 114897,
+    "jersey_number": 4,
+    "position_group": null
+  },
+  {
+    "id": 430870,
+    "full_name": "LAPHITZBORDE, TADEO",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/430870",
+    "team_id": 114897,
+    "jersey_number": 7,
+    "position_group": null
+  },
+  {
+    "id": 431201,
+    "full_name": "FERNANDEZ, BAUTISTA",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/431201",
+    "team_id": 114897,
+    "jersey_number": 8,
+    "position_group": null
+  },
+  {
+    "id": 430867,
+    "full_name": "TORRIANI, MARTIN",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/430867",
+    "team_id": 114897,
+    "jersey_number": 9,
+    "position_group": null
+  },
+  {
+    "id": 425488,
+    "full_name": "DALPINO, FRANCISCO JULIAN",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/425488",
+    "team_id": 114897,
+    "jersey_number": 10,
+    "position_group": null
+  },
+  {
+    "id": 141708,
+    "full_name": "GOMEZ PLATIA, TOMAS",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/141708",
+    "team_id": 114897,
+    "jersey_number": 11,
+    "position_group": null
+  },
+  {
+    "id": 93096300446603,
+    "full_name": "FALCONE, F.",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/93096300446603",
+    "team_id": 114897,
+    "jersey_number": 12,
+    "position_group": null
+  },
+  {
+    "id": 376289,
+    "full_name": "TORRES, GONZALO EMANUEL",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/376289",
+    "team_id": 114897,
+    "jersey_number": 14,
+    "position_group": null
+  },
+  {
+    "id": 118295,
+    "full_name": "ROSAS CASTAÑO, MATIAS",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/118295",
+    "team_id": 114897,
+    "jersey_number": 15,
+    "position_group": null
+  },
+  {
+    "id": 15882304507262,
+    "full_name": "SIMON, T.",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/15882304507262",
+    "team_id": 114897,
+    "jersey_number": 23,
+    "position_group": null
+  },
+  {
+    "id": 427828,
+    "full_name": "SANCHEZ, JOAQUIN",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/427828",
+    "team_id": 113925,
+    "jersey_number": 4,
+    "position_group": null
+  },
+  {
+    "id": 48939498555167,
+    "full_name": "GRASSI, B.",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/48939498555167",
+    "team_id": 113925,
+    "jersey_number": 5,
+    "position_group": null
+  },
+  {
+    "id": 428599,
+    "full_name": "SINCONI BONETTO, GIAN FRANCO",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/428599",
+    "team_id": 113925,
+    "jersey_number": 6,
+    "position_group": null
+  },
+  {
+    "id": 222299,
+    "full_name": "LONGONI, LUCIO LUCAS",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/222299",
+    "team_id": 113925,
+    "jersey_number": 7,
+    "position_group": null
+  },
+  {
+    "id": 385931,
+    "full_name": "EDER, IGNACIO JOSE",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/385931",
+    "team_id": 113925,
+    "jersey_number": 9,
+    "position_group": null
+  },
+  {
+    "id": 319640,
+    "full_name": "CAIRE, MATIAS EZEQUIEL",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/319640",
+    "team_id": 113925,
+    "jersey_number": 20,
+    "position_group": null
+  },
+  {
+    "id": 80371147509489,
+    "full_name": "BERNASCONI, G.",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/80371147509489",
+    "team_id": 113925,
+    "jersey_number": 21,
+    "position_group": null
+  },
+  {
+    "id": 427824,
+    "full_name": "GARCIA, IGNACIO JOAQUIN",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/427824",
+    "team_id": 113925,
+    "jersey_number": 22,
+    "position_group": null
+  },
+  {
+    "id": 427822,
+    "full_name": "KOZAR, MIRKO FEDERICO",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/427822",
+    "team_id": 113925,
+    "jersey_number": 24,
+    "position_group": null
+  },
+  {
+    "id": 427821,
+    "full_name": "PROME, TIZIANO URIEL SEBASTIAN",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/427821",
+    "team_id": 113925,
+    "jersey_number": 28,
+    "position_group": null
+  },
+  {
+    "id": 112468835009508,
+    "full_name": "ANDRIOLI, M.",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/112468835009508",
+    "team_id": 113925,
+    "jersey_number": 77,
+    "position_group": null
+  },
+  {
+    "id": 78503,
+    "full_name": "CABRERA, GUIDO LEANDRO",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/78503",
+    "team_id": 113925,
+    "jersey_number": 99,
+    "position_group": null
+  },
+  {
+    "id": 113700,
+    "full_name": "VARAS, JUAN IGNACIO",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/113700",
+    "team_id": 115029,
+    "jersey_number": 5,
+    "position_group": null
+  },
+  {
+    "id": 113592,
+    "full_name": "ZARINI, LEON",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/113592",
+    "team_id": 115029,
+    "jersey_number": 7,
+    "position_group": null
+  },
+  {
+    "id": 431310,
+    "full_name": "CABRERA, JOAQUIN",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/431310",
+    "team_id": 115029,
+    "jersey_number": 9,
+    "position_group": null
+  },
+  {
+    "id": 131152970789780,
+    "full_name": "VIGNOLO, J.",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/131152970789780",
+    "team_id": 115029,
+    "jersey_number": 12,
+    "position_group": null
+  },
+  {
+    "id": 234167029491687,
+    "full_name": "CASARES, J.",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/234167029491687",
+    "team_id": 115029,
+    "jersey_number": 13,
+    "position_group": null
+  },
+  {
+    "id": 94728,
+    "full_name": "MONTOYA, MIKA TOMAS",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/94728",
+    "team_id": 115029,
+    "jersey_number": 16,
+    "position_group": null
+  },
+  {
+    "id": 384434,
+    "full_name": "FLOSSI, THIAGO EMANUEL",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/384434",
+    "team_id": 115029,
+    "jersey_number": 21,
+    "position_group": null
+  },
+  {
+    "id": 431974,
+    "full_name": "KIBI, ERIC MANIA",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/431974",
+    "team_id": 115029,
+    "jersey_number": 32,
+    "position_group": null
+  },
+  {
+    "id": 148352,
+    "full_name": "PIÑERO, PATRICIO",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/148352",
+    "team_id": 115029,
+    "jersey_number": 33,
+    "position_group": null
+  },
+  {
+    "id": 329165,
+    "full_name": "CORROTO, ESTEBAN",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/329165",
+    "team_id": 115029,
+    "jersey_number": 55,
+    "position_group": null
+  },
+  {
+    "id": 431972,
+    "full_name": "DE LA FUENTE, JUAN ESTEBAN",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/431972",
+    "team_id": 115029,
+    "jersey_number": 73,
+    "position_group": null
+  },
+  {
+    "id": 329493,
+    "full_name": "RIVERO, JUAN MANUEL",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/329493",
+    "team_id": 114985,
+    "jersey_number": 4,
+    "position_group": null
+  },
+  {
+    "id": 425240,
+    "full_name": "CAMPANO, VALENTIN URIEL",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/425240",
+    "team_id": 114985,
+    "jersey_number": 5,
+    "position_group": null
+  },
+  {
+    "id": 425273,
+    "full_name": "PIKALUK, MATIAS",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/425273",
+    "team_id": 114985,
+    "jersey_number": 6,
+    "position_group": null
+  },
+  {
+    "id": 282549,
+    "full_name": "LE BRAS, IGNACIO",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/282549",
+    "team_id": 114985,
+    "jersey_number": 7,
+    "position_group": null
+  },
+  {
+    "id": 431576,
+    "full_name": "BROOKS, DAMIR ALEXANDER MATTHEW",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/431576",
+    "team_id": 114985,
+    "jersey_number": 8,
+    "position_group": null
+  },
+  {
+    "id": 212577,
+    "full_name": "DIAZ MULLER, JERÓNIMO EXEQUIEL",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/212577",
+    "team_id": 114985,
+    "jersey_number": 9,
+    "position_group": null
+  },
+  {
+    "id": 431573,
+    "full_name": "CLEVELAND , BAKIR JADIR",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/431573",
+    "team_id": 114985,
+    "jersey_number": 10,
+    "position_group": null
+  },
+  {
+    "id": 425932,
+    "full_name": "IBARRA, SANTIAGO RAMON",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/425932",
+    "team_id": 114985,
+    "jersey_number": 11,
+    "position_group": null
+  },
+  {
+    "id": 359656,
+    "full_name": "CAICEDO CUERO, JOSEPH JAIR",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/359656",
+    "team_id": 114985,
+    "jersey_number": 12,
+    "position_group": null
+  },
+  {
+    "id": 198084295888866,
+    "full_name": "FRONTERA, J.",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/198084295888866",
+    "team_id": 114985,
+    "jersey_number": 13,
+    "position_group": null
+  },
+  {
+    "id": 385934,
+    "full_name": "BELSITO, MATEO",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/385934",
+    "team_id": 114985,
+    "jersey_number": 14,
+    "position_group": null
+  },
+  {
+    "id": 396084,
+    "full_name": "BENETTI, TOMAS",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/396084",
+    "team_id": 113545,
+    "jersey_number": 2,
+    "position_group": null
+  },
+  {
+    "id": 431766,
+    "full_name": "NIEBLES HERRERA, EDWIN JOSE",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/431766",
+    "team_id": 112548,
+    "jersey_number": 0,
+    "position_group": null
+  },
+  {
+    "id": 431873,
+    "full_name": "QUIROGA, NICOLAS ALEJO",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/431873",
+    "team_id": 112548,
+    "jersey_number": 3,
+    "position_group": null
+  },
+  {
+    "id": 431910,
+    "full_name": "FRANCHELLA, TOBIAS",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/431910",
+    "team_id": 112548,
+    "jersey_number": 5,
+    "position_group": null
+  },
+  {
+    "id": 77537,
+    "full_name": "PANOZZO, MARCOS DAVID",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/77537",
+    "team_id": 112548,
+    "jersey_number": 6,
+    "position_group": null
+  },
+  {
+    "id": 213719088877203,
+    "full_name": "GILES, A.",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/213719088877203",
+    "team_id": 112548,
+    "jersey_number": 7,
+    "position_group": null
+  },
+  {
+    "id": 221120,
+    "full_name": "BRUNER, AGUSTIN NOEL",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/221120",
+    "team_id": 112548,
+    "jersey_number": 9,
+    "position_group": null
+  },
+  {
+    "id": 130549689043533,
+    "full_name": "ALLENDE, T.",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/130549689043533",
+    "team_id": 112548,
+    "jersey_number": 10,
+    "position_group": null
+  },
+  {
+    "id": 211570,
+    "full_name": "NALLY, JUAN TOMAS",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/211570",
+    "team_id": 112548,
+    "jersey_number": 12,
+    "position_group": null
+  },
+  {
+    "id": 98859989100579,
+    "full_name": "LEZCANO, S.",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/98859989100579",
+    "team_id": 112548,
+    "jersey_number": 13,
+    "position_group": null
+  },
+  {
+    "id": 384539,
+    "full_name": "WOLINSKY, FACUNDO ARIEL",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/384539",
+    "team_id": 112548,
+    "jersey_number": 22,
+    "position_group": null
+  },
+  {
+    "id": 431915,
+    "full_name": "MONTANI WORTZEL, AQUILES",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/431915",
+    "team_id": 112548,
+    "jersey_number": 33,
+    "position_group": null
+  },
+  {
+    "id": 148820,
+    "full_name": "PIVIDORI, LAUTARO",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/148820",
+    "team_id": 112548,
+    "jersey_number": 55,
+    "position_group": null
+  },
+  {
+    "id": 430338,
+    "full_name": "CAFFARO, ESTEBAN",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/430338",
+    "team_id": 114853,
+    "jersey_number": 1,
+    "position_group": null
+  },
+  {
+    "id": 430307,
+    "full_name": "AMAYA, ULISES TADEO",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/430307",
+    "team_id": 114853,
+    "jersey_number": 2,
+    "position_group": null
+  },
+  {
+    "id": 430353,
+    "full_name": "HURTADO TARIRA, CARLOS DANIEL",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/430353",
+    "team_id": 114853,
+    "jersey_number": 3,
+    "position_group": null
+  },
+  {
+    "id": 215771081218622,
+    "full_name": "CORDOBA, E.",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/215771081218622",
+    "team_id": 114853,
+    "jersey_number": 4,
+    "position_group": null
+  },
+  {
+    "id": 181780,
+    "full_name": "BLENGINI, MATTEO",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/181780",
+    "team_id": 114853,
+    "jersey_number": 7,
+    "position_group": null
+  },
+  {
+    "id": 248711042334787,
+    "full_name": "MORAN, M.",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/248711042334787",
+    "team_id": 114853,
+    "jersey_number": 8,
+    "position_group": null
+  },
+  {
+    "id": 329710,
+    "full_name": "ROJAS, GABRIEL ALEJANDRO",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/329710",
+    "team_id": 114853,
+    "jersey_number": 9,
+    "position_group": null
+  },
+  {
+    "id": 430335,
+    "full_name": "CRAVERO, TOBIAS FABRICIO",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/430335",
+    "team_id": 114853,
+    "jersey_number": 10,
+    "position_group": null
+  },
+  {
+    "id": 430306,
+    "full_name": "EYDALLIN, JULIAN ANDRES",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/430306",
+    "team_id": 114853,
+    "jersey_number": 11,
+    "position_group": null
+  },
+  {
+    "id": 181774,
+    "full_name": "GROSSO, PABLO JUAN",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/181774",
+    "team_id": 114853,
+    "jersey_number": 12,
+    "position_group": null
+  },
+  {
+    "id": 329788,
+    "full_name": "ANDRIONE, SANTIAGO",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/329788",
+    "team_id": 114853,
+    "jersey_number": 13,
+    "position_group": null
+  },
+  {
+    "id": 76836362551434,
+    "full_name": "PRATA, J.",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/76836362551434",
+    "team_id": 114853,
+    "jersey_number": 15,
+    "position_group": null
+  },
+  {
+    "id": 429946,
+    "full_name": "DI MUCCIO, LUCAS",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/429946",
+    "team_id": 112674,
+    "jersey_number": 5,
+    "position_group": null
+  },
+  {
+    "id": 379619,
+    "full_name": "STEHLI, RAMIRO GERMAN",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/379619",
+    "team_id": 112674,
+    "jersey_number": 6,
+    "position_group": null
+  },
+  {
+    "id": 429945,
+    "full_name": "TAMBUCCI YABEN, LUCIANO",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/429945",
+    "team_id": 112674,
+    "jersey_number": 8,
+    "position_group": null
+  },
+  {
+    "id": 19199619295827,
+    "full_name": "ANGEL, A.",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/19199619295827",
+    "team_id": 112674,
+    "jersey_number": 9,
+    "position_group": null
+  },
+  {
+    "id": 379617,
+    "full_name": "CONTI, BRUNO BAUTISTA",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/379617",
+    "team_id": 112674,
+    "jersey_number": 10,
+    "position_group": null
+  },
+  {
+    "id": 429940,
+    "full_name": "BALLARENA, SANTIAGO",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/429940",
+    "team_id": 112674,
+    "jersey_number": 11,
+    "position_group": null
+  },
+  {
+    "id": 262327,
+    "full_name": "NISTAL, TIAGO MANUEL",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/262327",
+    "team_id": 112674,
+    "jersey_number": 12,
+    "position_group": null
+  },
+  {
+    "id": 429942,
+    "full_name": "BEIGIER, MATEO",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/429942",
+    "team_id": 112674,
+    "jersey_number": 14,
+    "position_group": null
+  },
+  {
+    "id": 429941,
+    "full_name": "KUSNIER, JUAN CRUZ",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/429941",
+    "team_id": 112674,
+    "jersey_number": 24,
+    "position_group": null
+  },
+  {
+    "id": 250159579416539,
+    "full_name": "MORALES, S.",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/250159579416539",
+    "team_id": 112674,
+    "jersey_number": 33,
+    "position_group": null
+  },
+  {
+    "id": 429951,
+    "full_name": "CAICEDO VALDES, JERSON DAVID",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/429951",
+    "team_id": 112674,
+    "jersey_number": 34,
+    "position_group": null
+  },
+  {
+    "id": 429950,
+    "full_name": "LOPEZ ALLEBRANDT, NESTOR ALEXANDER",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/429950",
+    "team_id": 112674,
+    "jersey_number": 41,
+    "position_group": null
+  },
+  {
+    "id": 423094,
+    "full_name": "ABRATTE, BRUNO",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/423094",
+    "team_id": 114045,
+    "jersey_number": 4,
+    "position_group": null
+  },
+  {
+    "id": 150477205420931,
+    "full_name": "BELTRAMO, F.",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/150477205420931",
+    "team_id": 114045,
+    "jersey_number": 5,
+    "position_group": null
+  },
+  {
+    "id": 431457,
+    "full_name": "EVERETT, JUSTIN MICHAEL",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/431457",
+    "team_id": 114045,
+    "jersey_number": 8,
+    "position_group": null
+  },
+  {
+    "id": 317103,
+    "full_name": "PEDANO, FEDERICO",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/317103",
+    "team_id": 114045,
+    "jersey_number": 9,
+    "position_group": null
+  },
+  {
+    "id": 379646,
+    "full_name": "FOLMER, JOAQUIN",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/379646",
+    "team_id": 114045,
+    "jersey_number": 11,
+    "position_group": null
+  },
+  {
+    "id": 423046,
+    "full_name": "LIGORRIA, TOMAS",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/423046",
+    "team_id": 114045,
+    "jersey_number": 12,
+    "position_group": null
+  },
+  {
+    "id": 426963,
+    "full_name": "ARN BUSTAMANTE, LUCAS MARTIN",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/426963",
+    "team_id": 114045,
+    "jersey_number": 13,
+    "position_group": null
+  },
+  {
+    "id": 115266766930827,
+    "full_name": "FONTANETTI, R.",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/115266766930827",
+    "team_id": 114045,
+    "jersey_number": 14,
+    "position_group": null
+  },
+  {
+    "id": 382280,
+    "full_name": "BRUNO, SANTIAGO",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/382280",
+    "team_id": 114045,
+    "jersey_number": 15,
+    "position_group": null
+  },
+  {
+    "id": 423036,
+    "full_name": "BEJAR, JUAN MANUEL",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/423036",
+    "team_id": 114045,
+    "jersey_number": 37,
+    "position_group": null
+  },
+  {
+    "id": 144591964634549,
+    "full_name": "MOLINA, G.",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/144591964634549",
+    "team_id": 114045,
+    "jersey_number": 41,
+    "position_group": null
+  },
+  {
+    "id": 215222,
+    "full_name": "SANCHEZ AGNETTI, BENJAMIN",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/215222",
+    "team_id": 112559,
+    "jersey_number": 13,
+    "position_group": null
+  },
+  {
+    "id": 331715,
+    "full_name": "MARFIL, MANUEL",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/331715",
+    "team_id": 112559,
+    "jersey_number": 43,
+    "position_group": null
+  },
+  {
+    "id": 184439,
+    "full_name": "LEISSA PICART, SIMON",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/184439",
+    "team_id": 113317,
+    "jersey_number": 11,
+    "position_group": null
+  },
+  {
+    "id": 224995,
+    "full_name": "RIZZOTTI, FRANCISCO",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/224995",
+    "team_id": 114179,
+    "jersey_number": 4,
+    "position_group": null
+  },
+  {
+    "id": 426376,
+    "full_name": "FELCARO, MATIAS IGNACIO",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/426376",
+    "team_id": 114179,
+    "jersey_number": 5,
+    "position_group": null
+  },
+  {
+    "id": 282968,
+    "full_name": "ROSSAROLA, FRANCISCO JOSE",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/282968",
+    "team_id": 114179,
+    "jersey_number": 6,
+    "position_group": null
+  },
+  {
+    "id": 426373,
+    "full_name": "RODRIGUEZ, NICOLAS ARIEL",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/426373",
+    "team_id": 114179,
+    "jersey_number": 8,
+    "position_group": null
+  },
+  {
+    "id": 84863,
+    "full_name": "ROVATTI, FRANCISCO",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/84863",
+    "team_id": 114179,
+    "jersey_number": 9,
+    "position_group": null
+  },
+  {
+    "id": 141220,
+    "full_name": "VIVES, EMILIANO",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/141220",
+    "team_id": 114179,
+    "jersey_number": 10,
+    "position_group": null
+  },
+  {
+    "id": 424199,
+    "full_name": "FEDER PONCE, HANS PAULO",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/424199",
+    "team_id": 114179,
+    "jersey_number": 11,
+    "position_group": null
+  },
+  {
+    "id": 426369,
+    "full_name": "BRUERA, SANTIAGO",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/426369",
+    "team_id": 114179,
+    "jersey_number": 12,
+    "position_group": null
+  },
+  {
+    "id": 34186767948778,
+    "full_name": "PICCOLI, F.",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/34186767948778",
+    "team_id": 114179,
+    "jersey_number": 15,
+    "position_group": null
+  },
+  {
+    "id": 398195,
+    "full_name": "ROJAS, MATEO",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/398195",
+    "team_id": 114179,
+    "jersey_number": 25,
+    "position_group": null
+  },
+  {
+    "id": 426371,
+    "full_name": "VIETA, FAVIO IVAN",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/426371",
+    "team_id": 114179,
+    "jersey_number": 30,
+    "position_group": null
+  },
+  {
+    "id": 215841272469303,
+    "full_name": "RODRIGUEZ, A.",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/215841272469303",
+    "team_id": 114179,
+    "jersey_number": 88,
+    "position_group": null
+  },
+  {
+    "id": 243095640753779,
+    "full_name": "SARJANOVICH, A.",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/243095640753779",
+    "team_id": 112972,
+    "jersey_number": 77,
+    "position_group": null
+  },
+  {
+    "id": 201915366861305,
+    "full_name": "HERRERA, T.",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/201915366861305",
+    "team_id": 112972,
+    "jersey_number": 97,
+    "position_group": null
+  },
+  {
+    "id": 153512,
+    "full_name": "PETRE, JOAQUIN",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/153512",
+    "team_id": 114689,
+    "jersey_number": 5,
+    "position_group": null
+  },
+  {
+    "id": 430670,
+    "full_name": "DELUCCHI, LAUTARO",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/430670",
+    "team_id": 114689,
+    "jersey_number": 6,
+    "position_group": null
+  },
+  {
+    "id": 153505,
+    "full_name": "GONZALEZ, LUCAS GABRIEL",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/153505",
+    "team_id": 114689,
+    "jersey_number": 8,
+    "position_group": null
+  },
+  {
+    "id": 430451,
+    "full_name": "BERTONA, GASTON",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/430451",
+    "team_id": 114689,
+    "jersey_number": 9,
+    "position_group": null
+  },
+  {
+    "id": 201396237168744,
+    "full_name": "FLORES, J.",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/201396237168744",
+    "team_id": 114689,
+    "jersey_number": 10,
+    "position_group": null
+  },
+  {
+    "id": 323443,
+    "full_name": "CACERES COMELLI, LUCIANO AUGUSTO",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/323443",
+    "team_id": 114689,
+    "jersey_number": 11,
+    "position_group": null
+  },
+  {
+    "id": 128047667079344,
+    "full_name": "LARA, E.",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/128047667079344",
+    "team_id": 114689,
+    "jersey_number": 12,
+    "position_group": null
+  },
+  {
+    "id": 51160747921426,
+    "full_name": "LOPEZ, M.",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/51160747921426",
+    "team_id": 114689,
+    "jersey_number": 14,
+    "position_group": null
+  },
+  {
+    "id": 109019714224301,
+    "full_name": "GUTIERREZ, D.",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/109019714224301",
+    "team_id": 114689,
+    "jersey_number": 15,
+    "position_group": null
+  },
+  {
+    "id": 214034,
+    "full_name": "VENTURA, ALFREDO",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/214034",
+    "team_id": 114689,
+    "jersey_number": 19,
+    "position_group": null
+  },
+  {
+    "id": 431671,
+    "full_name": "PEREZ SANHUEZA, MARCELO JESUS EDUARDO",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/431671",
+    "team_id": 114689,
+    "jersey_number": 25,
+    "position_group": null
+  },
+  {
+    "id": 430450,
+    "full_name": "MACRINI, MATEO",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/430450",
+    "team_id": 114689,
+    "jersey_number": 27,
+    "position_group": null
+  },
+  {
+    "id": 431839,
+    "full_name": "REINAUDI, LUCIO TOMAS",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/431839",
+    "team_id": 114919,
+    "jersey_number": 2,
+    "position_group": null
+  },
+  {
+    "id": 384371,
+    "full_name": "RODRIGUEZ SUPPI, JUAN IGNACIO",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/384371",
+    "team_id": 114919,
+    "jersey_number": 5,
+    "position_group": null
+  },
+  {
+    "id": 222245,
+    "full_name": "BONFIGLI, FELIPE",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/222245",
+    "team_id": 114919,
+    "jersey_number": 7,
+    "position_group": null
+  },
+  {
+    "id": 431833,
+    "full_name": "NOBLEGA, JOAQUIN EXEQUIEL",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/431833",
+    "team_id": 114919,
+    "jersey_number": 8,
+    "position_group": null
+  },
+  {
+    "id": 386009,
+    "full_name": "COPESKY, JOSE IGNACIO",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/386009",
+    "team_id": 114919,
+    "jersey_number": 10,
+    "position_group": null
+  },
+  {
+    "id": 431909,
+    "full_name": "LUCHI, MARCO ALESANDRO",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/431909",
+    "team_id": 114919,
+    "jersey_number": 11,
+    "position_group": null
+  },
+  {
+    "id": 384370,
+    "full_name": "SANCHEZ, RODRIGO HERNAN",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/384370",
+    "team_id": 114919,
+    "jersey_number": 13,
+    "position_group": null
+  },
+  {
+    "id": 431842,
+    "full_name": "RIOS, JOAQUIN",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/431842",
+    "team_id": 114919,
+    "jersey_number": 19,
+    "position_group": null
+  },
+  {
+    "id": 77638,
+    "full_name": "ALLIER, VALENTIN",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/77638",
+    "team_id": 114919,
+    "jersey_number": 20,
+    "position_group": null
+  },
+  {
+    "id": 430464,
+    "full_name": "DIAZ, FABRICIO HERNAN",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/430464",
+    "team_id": 114919,
+    "jersey_number": 21,
+    "position_group": null
+  },
+  {
+    "id": 431053,
+    "full_name": "AMPRIMO, ROMEO",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/431053",
+    "team_id": 115054,
+    "jersey_number": 1,
+    "position_group": null
+  },
+  {
+    "id": 200814242554076,
+    "full_name": "CLARA, V.",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/200814242554076",
+    "team_id": 115054,
+    "jersey_number": 2,
+    "position_group": null
+  },
+  {
+    "id": 431055,
+    "full_name": "MONTES CARDOZO, RAMIRO ALEJO",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/431055",
+    "team_id": 115054,
+    "jersey_number": 3,
+    "position_group": null
+  },
+  {
+    "id": 328738,
+    "full_name": "TANTOS, LUCIANO MATIAS",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/328738",
+    "team_id": 115054,
+    "jersey_number": 4,
+    "position_group": null
+  },
+  {
+    "id": 379087,
+    "full_name": "PÉREZ DOUTHAT, MARTIN",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/379087",
+    "team_id": 115054,
+    "jersey_number": 5,
+    "position_group": null
+  },
+  {
+    "id": 431052,
+    "full_name": "CORSI, BAUTISTA",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/431052",
+    "team_id": 115054,
+    "jersey_number": 7,
+    "position_group": null
+  },
+  {
+    "id": 431058,
+    "full_name": "LOPEZ, LAUTARO TOMAS",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/431058",
+    "team_id": 115054,
+    "jersey_number": 10,
+    "position_group": null
+  },
+  {
+    "id": 431056,
+    "full_name": "NUÑEZ, LUCAS NAHUEL",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/431056",
+    "team_id": 115054,
+    "jersey_number": 14,
+    "position_group": null
+  },
+  {
+    "id": 169949197347779,
+    "full_name": "TONARELLI, D.",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/169949197347779",
+    "team_id": 115054,
+    "jersey_number": 31,
+    "position_group": null
+  },
+  {
+    "id": 432333,
+    "full_name": "DADE, MATTHEW ALEXANDER",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/432333",
+    "team_id": 115054,
+    "jersey_number": 32,
+    "position_group": null
+  },
+  {
+    "id": 431789,
+    "full_name": "PERAL SOLANA, JUAN FRANCISCO",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/431789",
+    "team_id": 112545,
+    "jersey_number": 1,
+    "position_group": null
+  },
+  {
+    "id": 147740468582632,
+    "full_name": "STUCKY, S.",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/147740468582632",
+    "team_id": 112545,
+    "jersey_number": 3,
+    "position_group": null
+  },
+  {
+    "id": 429894,
+    "full_name": "CABRERA, MARTIN ANDRES",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/429894",
+    "team_id": 112545,
+    "jersey_number": 5,
+    "position_group": null
+  },
+  {
+    "id": 429893,
+    "full_name": "GOBETTI, FEDERICO",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/429893",
+    "team_id": 112545,
+    "jersey_number": 7,
+    "position_group": null
+  },
+  {
+    "id": 429898,
+    "full_name": "PERALTA, JOSE ANTONIO",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/429898",
+    "team_id": 112545,
+    "jersey_number": 8,
+    "position_group": null
+  },
+  {
+    "id": 153524,
+    "full_name": "BINDA ARIAS, FACUNDO",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/153524",
+    "team_id": 112545,
+    "jersey_number": 10,
+    "position_group": null
+  },
+  {
+    "id": 429896,
+    "full_name": "LANGE FERRE, ADRIAN GUILLERMO",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/429896",
+    "team_id": 112545,
+    "jersey_number": 11,
+    "position_group": null
+  },
+  {
+    "id": 222456,
+    "full_name": "PERALTA, DIEGO SEBASTIAN",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/222456",
+    "team_id": 112545,
+    "jersey_number": 28,
+    "position_group": null
+  },
+  {
+    "id": 106930375416678,
+    "full_name": "SALAZAR, L.",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/106930375416678",
+    "team_id": 112545,
+    "jersey_number": 32,
+    "position_group": null
+  },
+  {
+    "id": 429891,
+    "full_name": "JAIME GONZALEZ, JOSE EUGENIO",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/429891",
+    "team_id": 112545,
+    "jersey_number": 34,
+    "position_group": null
+  },
+  {
+    "id": 222445,
+    "full_name": "JARA, CESAR AGUSTIN",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/222445",
+    "team_id": 112545,
+    "jersey_number": 44,
+    "position_group": null
+  },
+  {
+    "id": 429872,
+    "full_name": "GIVENS, SAMUEL JAMAL",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/429872",
+    "team_id": 112545,
+    "jersey_number": 45,
+    "position_group": null
+  },
+  {
+    "id": 395719,
+    "full_name": "BELTRAMO, FRANCISCO JOSE",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/395719",
+    "team_id": 114045,
+    "jersey_number": 5,
+    "position_group": null
+  },
+  {
+    "id": 80333,
+    "full_name": "FONTANETTI, RENATO",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/80333",
+    "team_id": 114045,
+    "jersey_number": 14,
+    "position_group": null
+  },
+  {
+    "id": 424664,
+    "full_name": "MOLINA MALLET, GERMAN",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/424664",
+    "team_id": 114045,
+    "jersey_number": 41,
+    "position_group": null
+  },
+  {
+    "id": 429701,
+    "full_name": "SINGH, LEONEL",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/429701",
+    "team_id": 114733,
+    "jersey_number": 0,
+    "position_group": null
+  },
+  {
+    "id": 276590032355293,
+    "full_name": "ROSSI, J.",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/276590032355293",
+    "team_id": 114733,
+    "jersey_number": 3,
+    "position_group": null
+  },
+  {
+    "id": 97086,
+    "full_name": "LEMME, NICOLÁS",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/97086",
+    "team_id": 114733,
+    "jersey_number": 4,
+    "position_group": null
+  },
+  {
+    "id": 96858,
+    "full_name": "MANZANO, JUAN",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/96858",
+    "team_id": 114733,
+    "jersey_number": 5,
+    "position_group": null
+  },
+  {
+    "id": 429700,
+    "full_name": "ACOSTA, MATIAS EZEQUIEL",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/429700",
+    "team_id": 114733,
+    "jersey_number": 8,
+    "position_group": null
+  },
+  {
+    "id": 321987,
+    "full_name": "FERREYRA, NICOLAS",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/321987",
+    "team_id": 114733,
+    "jersey_number": 9,
+    "position_group": null
+  },
+  {
+    "id": 242024331191105,
+    "full_name": "SANCHEZ, M.",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/242024331191105",
+    "team_id": 114733,
+    "jersey_number": 10,
+    "position_group": null
+  },
+  {
+    "id": 97148,
+    "full_name": "INGRATA, VALENTÍN",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/97148",
+    "team_id": 114733,
+    "jersey_number": 11,
+    "position_group": null
+  },
+  {
+    "id": 373840,
+    "full_name": "LEVATO, BENJAMIN",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/373840",
+    "team_id": 114733,
+    "jersey_number": 22,
+    "position_group": null
+  },
+  {
+    "id": 429703,
+    "full_name": "ROSSI, TOMAS",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/429703",
+    "team_id": 114733,
+    "jersey_number": 3,
+    "position_group": null
+  },
+  {
+    "id": 430989,
+    "full_name": "WALTON, MAURICE TALBERT",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/430989",
+    "team_id": 114733,
+    "jersey_number": 32,
+    "position_group": null
+  },
+  {
+    "id": 265514,
+    "full_name": "BAEZ, CARLOS JAVIER",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/265514",
+    "team_id": 114733,
+    "jersey_number": 33,
+    "position_group": null
+  },
+  {
+    "id": 1903615485512,
+    "full_name": "HERRMANN, L.",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/1903615485512",
+    "team_id": 112888,
+    "jersey_number": 27,
+    "position_group": null
+  },
+  {
+    "id": 431237,
+    "full_name": "GRONDA SEBA, THIAGO KALIL",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/431237",
+    "team_id": 114918,
+    "jersey_number": 4,
+    "position_group": null
+  },
+  {
+    "id": 431450,
+    "full_name": "CARRERA BOSCACCI, GENARO IGNACIO",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/431450",
+    "team_id": 114918,
+    "jersey_number": 5,
+    "position_group": null
+  },
+  {
+    "id": 431241,
+    "full_name": "CAPPONI, FEBO LORENZO",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/431241",
+    "team_id": 114918,
+    "jersey_number": 7,
+    "position_group": null
+  },
+  {
+    "id": 431451,
+    "full_name": "LEDESMA, JEREMIAS GABRIEL",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/431451",
+    "team_id": 114918,
+    "jersey_number": 8,
+    "position_group": null
+  },
+  {
+    "id": 147938,
+    "full_name": "GONZALEZ, LUCIANO",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/147938",
+    "team_id": 114918,
+    "jersey_number": 10,
+    "position_group": null
+  },
+  {
+    "id": 431239,
+    "full_name": "PERALTA, FACUNDO ARIEL",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/431239",
+    "team_id": 114918,
+    "jersey_number": 12,
+    "position_group": null
+  },
+  {
+    "id": 431238,
+    "full_name": "MARETTO, ADRIANO",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/431238",
+    "team_id": 114918,
+    "jersey_number": 13,
+    "position_group": null
+  },
+  {
+    "id": 431449,
+    "full_name": "BONJA, FRANCISCO MARTIN",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/431449",
+    "team_id": 114918,
+    "jersey_number": 14,
+    "position_group": null
+  },
+  {
+    "id": 431240,
+    "full_name": "REPETTI, FEDERICO CARLOS",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/431240",
+    "team_id": 114918,
+    "jersey_number": 15,
+    "position_group": null
+  },
+  {
+    "id": 431236,
+    "full_name": "CONTRERA, FEDERICO",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/431236",
+    "team_id": 114918,
+    "jersey_number": 20,
+    "position_group": null
+  },
+  {
+    "id": 431072,
+    "full_name": "RUIZ, FRANCISCO TOMAS",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/431072",
+    "team_id": 114918,
+    "jersey_number": 27,
+    "position_group": null
+  },
+  {
+    "id": 221430893604836,
+    "full_name": "RECALT, P.",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/221430893604836",
+    "team_id": 115445,
+    "jersey_number": 1,
+    "position_group": null
+  },
+  {
+    "id": 431115,
+    "full_name": "HERRERA, BENJAMIN",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/431115",
+    "team_id": 115445,
+    "jersey_number": 4,
+    "position_group": null
+  },
+  {
+    "id": 431120,
+    "full_name": "HENRIQUES, NICOLÁS",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/431120",
+    "team_id": 115445,
+    "jersey_number": 5,
+    "position_group": null
+  },
+  {
+    "id": 290557,
+    "full_name": "PAGURA ENGLE, FRANCISCO",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/290557",
+    "team_id": 115445,
+    "jersey_number": 6,
+    "position_group": null
+  },
+  {
+    "id": 380179,
+    "full_name": "LOMBARDI, FRANCO",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/380179",
+    "team_id": 115445,
+    "jersey_number": 7,
+    "position_group": null
+  },
+  {
+    "id": 431114,
+    "full_name": "BARRALES, ALEJO",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/431114",
+    "team_id": 115445,
+    "jersey_number": 8,
+    "position_group": null
+  },
+  {
+    "id": 171370,
+    "full_name": "LARRAZA, JUAN IGNACIO",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/171370",
+    "team_id": 115445,
+    "jersey_number": 10,
+    "position_group": null
+  },
+  {
+    "id": 431116,
+    "full_name": "SINIGOJ, DRAZEN",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/431116",
+    "team_id": 115445,
+    "jersey_number": 11,
+    "position_group": null
+  },
+  {
+    "id": 271806,
+    "full_name": "VILLA TORO, SAMUEL",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/271806",
+    "team_id": 115445,
+    "jersey_number": 13,
+    "position_group": null
+  },
+  {
+    "id": 384043,
+    "full_name": "TINTORELLI, DAMIÁN EZEQUIEL",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/384043",
+    "team_id": 115445,
+    "jersey_number": 21,
+    "position_group": null
+  },
+  {
+    "id": 56877798191913,
+    "full_name": "SAUCEDO, Á.",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/56877798191913",
+    "team_id": 115445,
+    "jersey_number": 22,
+    "position_group": null
+  },
+  {
+    "id": 431122,
+    "full_name": "WILLIAMS, CAMERON JAMES",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/431122",
+    "team_id": 115445,
+    "jersey_number": 23,
+    "position_group": null
+  },
+  {
+    "id": 27903777232194,
+    "full_name": "PERNUZZI, R.",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/27903777232194",
+    "team_id": 114985,
+    "jersey_number": 14,
+    "position_group": null
+  },
+  {
+    "id": 109999758745806,
+    "full_name": "BELSITO, M.",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/109999758745806",
+    "team_id": 114985,
+    "jersey_number": 14,
+    "position_group": null
+  },
+  {
+    "id": 167953783358872,
+    "full_name": "BIAVA, T.",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/167953783358872",
+    "team_id": 114985,
+    "jersey_number": 15,
+    "position_group": null
+  },
+  {
+    "id": 422797,
+    "full_name": "SEGURA, IGNACIO PABLO",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/422797",
+    "team_id": 113655,
+    "jersey_number": 4,
+    "position_group": null
+  },
+  {
+    "id": 375403,
+    "full_name": "VISPO, TOMAS",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/375403",
+    "team_id": 113655,
+    "jersey_number": 5,
+    "position_group": null
+  },
+  {
+    "id": 385592,
+    "full_name": "CANTARUTTI, ESTEBAN ISAIAS",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/385592",
+    "team_id": 113655,
+    "jersey_number": 7,
+    "position_group": null
+  },
+  {
+    "id": 290215,
+    "full_name": "SCAVOLINI, SANTINO",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/290215",
+    "team_id": 113655,
+    "jersey_number": 8,
+    "position_group": null
+  },
+  {
+    "id": 384598,
+    "full_name": "GARCIA GUERRERO, JORGE LUIS",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/384598",
+    "team_id": 113655,
+    "jersey_number": 9,
+    "position_group": null
+  },
+  {
+    "id": 423188,
+    "full_name": "GARATE, JULIAN",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/423188",
+    "team_id": 113655,
+    "jersey_number": 10,
+    "position_group": null
+  },
+  {
+    "id": 210239,
+    "full_name": "RIVATA, LAUTARO TUPAC",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/210239",
+    "team_id": 113655,
+    "jersey_number": 11,
+    "position_group": null
+  },
+  {
+    "id": 423081,
+    "full_name": "ROVERES, AUGUSTO DANIEL",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/423081",
+    "team_id": 113655,
+    "jersey_number": 14,
+    "position_group": null
+  },
+  {
+    "id": 99827930996535,
+    "full_name": "LOMELLO, M.",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/99827930996535",
+    "team_id": 113655,
+    "jersey_number": 15,
+    "position_group": null
+  },
+  {
+    "id": 156893,
+    "full_name": "LINO MAGNANO, BLAS",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/156893",
+    "team_id": 113655,
+    "jersey_number": 22,
+    "position_group": null
+  },
+  {
+    "id": 423083,
+    "full_name": "PEREZ, MATEO",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/423083",
+    "team_id": 113655,
+    "jersey_number": 44,
+    "position_group": null
+  },
+  {
+    "id": 103067,
+    "full_name": "ALEM, IGNACIO LUIS",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/103067",
+    "team_id": 112530,
+    "jersey_number": 4,
+    "position_group": null
+  },
+  {
+    "id": 387964,
+    "full_name": "ALIMENTI, SEGUNDO",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/387964",
+    "team_id": 112530,
+    "jersey_number": 5,
+    "position_group": null
+  },
+  {
+    "id": 387960,
+    "full_name": "SOMBRA, EMILIANO",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/387960",
+    "team_id": 112530,
+    "jersey_number": 6,
+    "position_group": null
+  },
+  {
+    "id": 125431,
+    "full_name": "BOLLO SUAREZ, JUAN JAVIER",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/125431",
+    "team_id": 112530,
+    "jersey_number": 8,
+    "position_group": null
+  },
+  {
+    "id": 225875,
+    "full_name": "BLANCO, ALEJO",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/225875",
+    "team_id": 112530,
+    "jersey_number": 9,
+    "position_group": null
+  },
+  {
+    "id": 103113,
+    "full_name": "HARINA MARTINI, FEDERICO GABRIEL",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/103113",
+    "team_id": 112530,
+    "jersey_number": 10,
+    "position_group": null
+  },
+  {
+    "id": 431968,
+    "full_name": "FLOYD, JAHSIM LORELLE",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/431968",
+    "team_id": 112530,
+    "jersey_number": 11,
+    "position_group": null
+  },
+  {
+    "id": 83251659310735,
+    "full_name": "IGUACEL, B.",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/83251659310735",
+    "team_id": 112530,
+    "jersey_number": 12,
+    "position_group": null
+  },
+  {
+    "id": 326803,
+    "full_name": "JASEN, JOAQUIN HERNAN",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/326803",
+    "team_id": 112530,
+    "jersey_number": 13,
+    "position_group": null
+  },
+  {
+    "id": 428938,
+    "full_name": "YARZA, ALVARO",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/428938",
+    "team_id": 112530,
+    "jersey_number": 14,
+    "position_group": null
+  },
+  {
+    "id": 279550114347381,
+    "full_name": "GOMEZ, L.",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/279550114347381",
+    "team_id": 112530,
+    "jersey_number": 16,
+    "position_group": null
+  },
+  {
+    "id": 211268309773285,
+    "full_name": "DIEZ, E.",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/211268309773285",
+    "team_id": 112530,
+    "jersey_number": 18,
+    "position_group": null
+  },
+  {
+    "id": 113598,
+    "full_name": "VIGNOLO, JUAN IGNACIO",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/113598",
+    "team_id": 115029,
+    "jersey_number": 12,
+    "position_group": null
+  },
+  {
+    "id": 182322,
+    "full_name": "CASARES ARREGUI, JOAQUIN",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/182322",
+    "team_id": 115029,
+    "jersey_number": 13,
+    "position_group": null
+  },
+  {
+    "id": 374364,
+    "full_name": "LOMELLO BAGNA, MAXIMO",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/374364",
+    "team_id": 113655,
+    "jersey_number": 15,
+    "position_group": null
+  },
+  {
+    "id": 430771,
+    "full_name": "COSTA, VALENTIN RAFAEL",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/430771",
+    "team_id": 112840,
+    "jersey_number": 3,
+    "position_group": null
+  },
+  {
+    "id": 377239,
+    "full_name": "RATH, SANTIAGO EMANUEL",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/377239",
+    "team_id": 112840,
+    "jersey_number": 4,
+    "position_group": null
+  },
+  {
+    "id": 61081756624885,
+    "full_name": "PEREZ, C.",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/61081756624885",
+    "team_id": 112840,
+    "jersey_number": 6,
+    "position_group": null
+  },
+  {
+    "id": 127999,
+    "full_name": "PEREZ BARRIOS, VICTOR EMIR",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/127999",
+    "team_id": 112840,
+    "jersey_number": 7,
+    "position_group": null
+  },
+  {
+    "id": 273959,
+    "full_name": "SIMONDI, ESTEFANO",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/273959",
+    "team_id": 112840,
+    "jersey_number": 8,
+    "position_group": null
+  },
+  {
+    "id": 431218,
+    "full_name": "MENDOZA JAIMES , YILDON ALEXANDER",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/431218",
+    "team_id": 112840,
+    "jersey_number": 9,
+    "position_group": null
+  },
+  {
+    "id": 430774,
+    "full_name": "MARCHIARO FIORE, BENJAMIN",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/430774",
+    "team_id": 112840,
+    "jersey_number": 10,
+    "position_group": null
+  },
+  {
+    "id": 383799,
+    "full_name": "FLORITO, LAUTARO DAMIAN",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/383799",
+    "team_id": 112840,
+    "jersey_number": 11,
+    "position_group": null
+  },
+  {
+    "id": 431000,
+    "full_name": "GONZALEZ GAYOSO, NESTOR FABIAN",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/431000",
+    "team_id": 112840,
+    "jersey_number": 12,
+    "position_group": null
+  },
+  {
+    "id": 431207,
+    "full_name": "DIGGS, AVERY GERELL",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/431207",
+    "team_id": 112840,
+    "jersey_number": 13,
+    "position_group": null
+  },
+  {
+    "id": 2259038249544,
+    "full_name": "CARRASCO, G.",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/2259038249544",
+    "team_id": 112840,
+    "jersey_number": 14,
+    "position_group": null
+  },
+  {
+    "id": 430775,
+    "full_name": "ARAUJO, MAURO",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/430775",
+    "team_id": 112840,
+    "jersey_number": 44,
+    "position_group": null
+  },
+  {
+    "id": 202087349990610,
+    "full_name": "MANGIONI, B.",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/202087349990610",
+    "team_id": 112972,
+    "jersey_number": 12,
+    "position_group": null
+  },
+  {
+    "id": 20270460139803,
+    "full_name": "CARRERA, G.",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/20270460139803",
+    "team_id": 114918,
+    "jersey_number": 5,
+    "position_group": null
+  },
+  {
+    "id": 233459,
+    "full_name": "LA RIVERA, TOMAS BENJAMÍN",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/233459",
+    "team_id": 113545,
+    "jersey_number": 1,
+    "position_group": null
+  },
+  {
+    "id": 424678,
+    "full_name": "DIAZ GIMENEZ, JORGE LUCIANO",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/424678",
+    "team_id": 112679,
+    "jersey_number": 4,
+    "position_group": null
+  },
+  {
+    "id": 147726,
+    "full_name": "LIZARRAGA, LUCIANO RAUL",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/147726",
+    "team_id": 112679,
+    "jersey_number": 5,
+    "position_group": null
+  },
+  {
+    "id": 224566,
+    "full_name": "RIGADA, HORACIO SEBASTIAN",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/224566",
+    "team_id": 112679,
+    "jersey_number": 6,
+    "position_group": null
+  },
+  {
+    "id": 109250,
+    "full_name": "BRAIDA, SEBASTIAN",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/109250",
+    "team_id": 112679,
+    "jersey_number": 7,
+    "position_group": null
+  },
+  {
+    "id": 112538,
+    "full_name": "PINETTI, SANTIAGO",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/112538",
+    "team_id": 112679,
+    "jersey_number": 8,
+    "position_group": null
+  },
+  {
+    "id": 385929,
+    "full_name": "VITTAR, MILTON JAVIER",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/385929",
+    "team_id": 112679,
+    "jersey_number": 9,
+    "position_group": null
+  },
+  {
+    "id": 33071175724807,
+    "full_name": "CANTERO, B.",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/33071175724807",
+    "team_id": 112679,
+    "jersey_number": 11,
+    "position_group": null
+  },
+  {
+    "id": 144204069568922,
+    "full_name": "FRUGONI, M.",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/144204069568922",
+    "team_id": 112679,
+    "jersey_number": 12,
+    "position_group": null
+  },
+  {
+    "id": 426488,
+    "full_name": "ABDALA, SAHIR",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/426488",
+    "team_id": 112679,
+    "jersey_number": 13,
+    "position_group": null
+  },
+  {
+    "id": 271327,
+    "full_name": "MARTINEZ, PABLO EZEQUIEL",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/271327",
+    "team_id": 112679,
+    "jersey_number": 14,
+    "position_group": null
+  },
+  {
+    "id": 321170,
+    "full_name": "PRADO, GABRIEL GUSTAVO",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/321170",
+    "team_id": 112679,
+    "jersey_number": 15,
+    "position_group": null
+  },
+  {
+    "id": 110883,
+    "full_name": "FINO, NAHUEL AGUSTIN",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/110883",
+    "team_id": 112679,
+    "jersey_number": 35,
+    "position_group": null
+  },
+  {
+    "id": 242134200462069,
+    "full_name": "CUPULUTTI, C.",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/242134200462069",
+    "team_id": 114179,
+    "jersey_number": 7,
+    "position_group": null
+  },
+  {
+    "id": 254713443351391,
+    "full_name": "FORMIA, F.",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/254713443351391",
+    "team_id": 115104,
+    "jersey_number": 1,
+    "position_group": null
+  },
+  {
+    "id": 196914,
+    "full_name": "PICA, MARCO AGUSTIN",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/196914",
+    "team_id": 115104,
+    "jersey_number": 2,
+    "position_group": null
+  },
+  {
+    "id": 149188,
+    "full_name": "GUERRERO, JERONIMO",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/149188",
+    "team_id": 115104,
+    "jersey_number": 5,
+    "position_group": null
+  },
+  {
+    "id": 382861,
+    "full_name": "VERGARA, MATIAS NICOLAS",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/382861",
+    "team_id": 115104,
+    "jersey_number": 6,
+    "position_group": null
+  },
+  {
+    "id": 431927,
+    "full_name": "YARYURA, EDUARDO NICOLAS",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/431927",
+    "team_id": 115104,
+    "jersey_number": 7,
+    "position_group": null
+  },
+  {
+    "id": 181317914385146,
+    "full_name": "MERCADO, L.",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/181317914385146",
+    "team_id": 115104,
+    "jersey_number": 8,
+    "position_group": null
+  },
+  {
+    "id": 275706,
+    "full_name": "RODRIGUEZ LLARENA, JUAN MANUEL",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/275706",
+    "team_id": 115104,
+    "jersey_number": 9,
+    "position_group": null
+  },
+  {
+    "id": 173128,
+    "full_name": "CORSO SOTERAS, MATEO LEANDRO",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/173128",
+    "team_id": 115104,
+    "jersey_number": 11,
+    "position_group": null
+  },
+  {
+    "id": 268794409555059,
+    "full_name": "PONCE, P.",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/268794409555059",
+    "team_id": 115104,
+    "jersey_number": 16,
+    "position_group": null
+  },
+  {
+    "id": 431928,
+    "full_name": "RISSO, MARCOS MARTIN",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/431928",
+    "team_id": 115104,
+    "jersey_number": 24,
+    "position_group": null
+  },
+  {
+    "id": 432026,
+    "full_name": "BRUERA, AUGUSTO",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/432026",
+    "team_id": 115104,
+    "jersey_number": 30,
+    "position_group": null
+  },
+  {
+    "id": 224461,
+    "full_name": "MARCANO LONGA, KEIVER EDUARDO",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/224461",
+    "team_id": 115104,
+    "jersey_number": 34,
+    "position_group": null
+  },
+  {
+    "id": 199483630119109,
+    "full_name": "LE BRAS, I.",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/199483630119109",
+    "team_id": 114985,
+    "jersey_number": 7,
+    "position_group": null
+  },
+  {
+    "id": 207322080561043,
+    "full_name": "CABALLERO, T.",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/207322080561043",
+    "team_id": 113317,
+    "jersey_number": 6,
+    "position_group": null
+  },
+  {
+    "id": 258057809053568,
+    "full_name": "FUX , S.",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/258057809053568",
+    "team_id": 113317,
+    "jersey_number": 6,
+    "position_group": null
+  },
+  {
+    "id": 386705,
+    "full_name": "PORTELA, AUGUSTO",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/386705",
+    "team_id": 113317,
+    "jersey_number": 13,
+    "position_group": null
+  },
+  {
+    "id": 143155101866415,
+    "full_name": "FAZZINI, M.",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/143155101866415",
+    "team_id": 114766,
+    "jersey_number": 5,
+    "position_group": null
+  },
+  {
+    "id": 238658733865920,
+    "full_name": "CARRANZA, L.",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/238658733865920",
+    "team_id": 114766,
+    "jersey_number": 8,
+    "position_group": null
+  },
+  {
+    "id": 63732350132726,
+    "full_name": "PENACINO, F.",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/63732350132726",
+    "team_id": 114766,
+    "jersey_number": 13,
+    "position_group": null
+  },
+  {
+    "id": 386995,
+    "full_name": "SAUCEDO ACOSTA, ÁLVARO JOAQUÍN",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/386995",
+    "team_id": 115445,
+    "jersey_number": 22,
+    "position_group": null
+  },
+  {
+    "id": 115307642527006,
+    "full_name": "DE LA VEGA, L.",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/115307642527006",
+    "team_id": 112888,
+    "jersey_number": 12,
+    "position_group": null
+  },
+  {
+    "id": 104020547204273,
+    "full_name": "SORIA, F.",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/104020547204273",
+    "team_id": 112888,
+    "jersey_number": 13,
+    "position_group": null
+  },
+  {
+    "id": 133521984953312,
+    "full_name": "JONES, M.",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/133521984953312",
+    "team_id": 112888,
+    "jersey_number": 25,
+    "position_group": null
+  },
+  {
+    "id": 323507,
+    "full_name": "ECHEVARRIA, CONRADO",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/323507",
+    "team_id": 112811,
+    "jersey_number": 3,
+    "position_group": null
+  },
+  {
+    "id": 381704,
+    "full_name": "ALONSO, GONZALO NICOLAS",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/381704",
+    "team_id": 112811,
+    "jersey_number": 4,
+    "position_group": null
+  },
+  {
+    "id": 381701,
+    "full_name": "OSORES, PABLO DANIEL",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/381701",
+    "team_id": 112811,
+    "jersey_number": 5,
+    "position_group": null
+  },
+  {
+    "id": 274434,
+    "full_name": "PERALTA, FABRICIO NICOLAS",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/274434",
+    "team_id": 112811,
+    "jersey_number": 7,
+    "position_group": null
+  },
+  {
+    "id": 177336401783060,
+    "full_name": "HERRERA, S.",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/177336401783060",
+    "team_id": 112811,
+    "jersey_number": 8,
+    "position_group": null
+  },
+  {
+    "id": 177781507949662,
+    "full_name": "LEZANO, J.",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/177781507949662",
+    "team_id": 112811,
+    "jersey_number": 9,
+    "position_group": null
+  },
+  {
+    "id": 430916,
+    "full_name": "GOMEZ QUINTEROS, CAMILO TAIEL",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/430916",
+    "team_id": 112811,
+    "jersey_number": 11,
+    "position_group": null
+  },
+  {
+    "id": 276610,
+    "full_name": "BERNAN, MATIAS SANTIAGO",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/276610",
+    "team_id": 112811,
+    "jersey_number": 12,
+    "position_group": null
+  },
+  {
+    "id": 148074,
+    "full_name": "ESCALANTE, JOEL GABRIEL",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/148074",
+    "team_id": 112811,
+    "jersey_number": 13,
+    "position_group": null
+  },
+  {
+    "id": 430830,
+    "full_name": "AZUCAR, ANGEL GABRIEL OMAR",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/430830",
+    "team_id": 112811,
+    "jersey_number": 15,
+    "position_group": null
+  },
+  {
+    "id": 377181,
+    "full_name": "FUENTES FODDIS, GIONA JOAQUÍN",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/377181",
+    "team_id": 112811,
+    "jersey_number": 22,
+    "position_group": null
+  },
+  {
+    "id": 430917,
+    "full_name": "TABIERES MOSQUERA, MAXIMILIANO DANIEL",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/430917",
+    "team_id": 112811,
+    "jersey_number": 66,
+    "position_group": null
+  },
+  {
+    "id": 167821555192364,
+    "full_name": "RATH, S.",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/167821555192364",
+    "team_id": 112840,
+    "jersey_number": 4,
+    "position_group": null
+  },
+  {
+    "id": 431057,
+    "full_name": "TONARELLI, DIEGO LIONEL",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/431057",
+    "team_id": 115054,
+    "jersey_number": 31,
+    "position_group": null
+  },
+  {
+    "id": 386254,
+    "full_name": "KELMAN , NICOLAS",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/386254",
+    "team_id": 114766,
+    "jersey_number": 23,
+    "position_group": null
+  },
+  {
+    "id": 375122,
+    "full_name": "FERNANDEZ GAGO, MARIANO",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/375122",
+    "team_id": 113741,
+    "jersey_number": 3,
+    "position_group": null
+  },
+  {
+    "id": 432010,
+    "full_name": "BORSATTI, MATIAS DANIEL",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/432010",
+    "team_id": 113741,
+    "jersey_number": 5,
+    "position_group": null
+  },
+  {
+    "id": 235770903314906,
+    "full_name": "TORRENS, J.",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/235770903314906",
+    "team_id": 113741,
+    "jersey_number": 7,
+    "position_group": null
+  },
+  {
+    "id": 76389,
+    "full_name": "NUÑEZ, MATIAS ARIEL",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/76389",
+    "team_id": 113741,
+    "jersey_number": 8,
+    "position_group": null
+  },
+  {
+    "id": 272053,
+    "full_name": "SILVA, LUCIANO JOAQUIN",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/272053",
+    "team_id": 113741,
+    "jersey_number": 10,
+    "position_group": null
+  },
+  {
+    "id": 212160,
+    "full_name": "REMOLINA, NICOLAS",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/212160",
+    "team_id": 113741,
+    "jersey_number": 11,
+    "position_group": null
+  },
+  {
+    "id": 43185545009870,
+    "full_name": "MARTINEZ, F.",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/43185545009870",
+    "team_id": 113741,
+    "jersey_number": 12,
+    "position_group": null
+  },
+  {
+    "id": 332777,
+    "full_name": "LOPEZ ESTELA, TIAGO NAHUEL",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/332777",
+    "team_id": 113741,
+    "jersey_number": 14,
+    "position_group": null
+  },
+  {
+    "id": 272056,
+    "full_name": "ROSENDE, RAFAEL EDMUNDO",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/272056",
+    "team_id": 113741,
+    "jersey_number": 22,
+    "position_group": null
+  },
+  {
+    "id": 66494,
+    "full_name": "GAGLIARDI, LUCA",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/66494",
+    "team_id": 113741,
+    "jersey_number": 25,
+    "position_group": null
+  },
+  {
+    "id": 432011,
+    "full_name": "CARNEGLIA, MATIAS",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/432011",
+    "team_id": 113741,
+    "jersey_number": 33,
+    "position_group": null
+  },
+  {
+    "id": 183534704054517,
+    "full_name": "CASTRO, J.",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/183534704054517",
+    "team_id": 113741,
+    "jersey_number": 45,
+    "position_group": null
+  },
+  {
+    "id": 276141,
+    "full_name": "CHEMEZ, SIMON",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/276141",
+    "team_id": 114446,
+    "jersey_number": 1,
+    "position_group": null
+  },
+  {
+    "id": 108201276664604,
+    "full_name": "ZUÑIGA, K.",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/108201276664604",
+    "team_id": 114446,
+    "jersey_number": 2,
+    "position_group": null
+  },
+  {
+    "id": 214786232388839,
+    "full_name": "LIZARRAGA, M.",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/214786232388839",
+    "team_id": 114446,
+    "jersey_number": 4,
+    "position_group": null
+  },
+  {
+    "id": 428967,
+    "full_name": "BOTTA, TOMAS",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/428967",
+    "team_id": 114446,
+    "jersey_number": 5,
+    "position_group": null
+  },
+  {
+    "id": 158360,
+    "full_name": "SUÑE, JERONIMO",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/158360",
+    "team_id": 114446,
+    "jersey_number": 7,
+    "position_group": null
+  },
+  {
+    "id": 317432,
+    "full_name": "BUCHAILLOT, NAHUEL",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/317432",
+    "team_id": 114446,
+    "jersey_number": 9,
+    "position_group": null
+  },
+  {
+    "id": 428970,
+    "full_name": "LEDESMA, RAMIRO",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/428970",
+    "team_id": 114446,
+    "jersey_number": 10,
+    "position_group": null
+  },
+  {
+    "id": 270348,
+    "full_name": "LAMBRISCA, MANUEL",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/270348",
+    "team_id": 114446,
+    "jersey_number": 11,
+    "position_group": null
+  },
+  {
+    "id": 376676,
+    "full_name": "ORTIZ , LUCIANO GABRIEL",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/376676",
+    "team_id": 114446,
+    "jersey_number": 13,
+    "position_group": null
+  },
+  {
+    "id": 225018,
+    "full_name": "HOOPER, CHRISTOPHER JALEEL",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/225018",
+    "team_id": 114446,
+    "jersey_number": 15,
+    "position_group": null
+  },
+  {
+    "id": 281274712516686,
+    "full_name": "MARTINA, D.",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/281274712516686",
+    "team_id": 114446,
+    "jersey_number": 34,
+    "position_group": null
+  },
+  {
+    "id": 424456,
+    "full_name": "TOMATIS , TIAGO",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/424456",
+    "team_id": 114446,
+    "jersey_number": 55,
+    "position_group": null
+  },
+  {
+    "id": 86223,
+    "full_name": "FORMIA FIGUEROA, FABRIZIO",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/86223",
+    "team_id": 115104,
+    "jersey_number": 1,
+    "position_group": null
+  },
+  {
+    "id": 211353,
+    "full_name": "TRIGO, LAUTARO EZEQUIEL",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/211353",
+    "team_id": 115104,
+    "jersey_number": 10,
+    "position_group": null
+  },
+  {
+    "id": 227438279629624,
+    "full_name": "MATHIEU, F.",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/227438279629624",
+    "team_id": 114045,
+    "jersey_number": 1,
+    "position_group": null
+  },
+  {
+    "id": 413037,
+    "full_name": "GARCÍA, ALEJO",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/413037",
+    "team_id": 113545,
+    "jersey_number": 23,
+    "position_group": null
+  },
+  {
+    "id": 431591,
+    "full_name": "STANIC, MATIAS",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/431591",
+    "team_id": 114369,
+    "jersey_number": 1,
+    "position_group": null
+  },
+  {
+    "id": 431592,
+    "full_name": "DIAZ, LUCAS EZEQUIEL",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/431592",
+    "team_id": 114369,
+    "jersey_number": 3,
+    "position_group": null
+  },
+  {
+    "id": 431663,
+    "full_name": "CANDIA, SANTIAGO AGUSTIN",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/431663",
+    "team_id": 114369,
+    "jersey_number": 5,
+    "position_group": null
+  },
+  {
+    "id": 224460299461238,
+    "full_name": "MORRA, M.",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/224460299461238",
+    "team_id": 114369,
+    "jersey_number": 6,
+    "position_group": null
+  },
+  {
+    "id": 431664,
+    "full_name": "MACHUCA, JONATHAN EZEQUIEL",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/431664",
+    "team_id": 114369,
+    "jersey_number": 8,
+    "position_group": null
+  },
+  {
+    "id": 327157,
+    "full_name": "AMICUCCI, CRISTIAN CARLOS",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/327157",
+    "team_id": 114369,
+    "jersey_number": 9,
+    "position_group": null
+  },
+  {
+    "id": 431548,
+    "full_name": "GAUTO, FABIO ALEXANDER",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/431548",
+    "team_id": 114369,
+    "jersey_number": 10,
+    "position_group": null
+  },
+  {
+    "id": 431550,
+    "full_name": "DELON BARLE, JUAN",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/431550",
+    "team_id": 114369,
+    "jersey_number": 11,
+    "position_group": null
+  },
+  {
+    "id": 431593,
+    "full_name": "ROUMEC, JULIAN",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/431593",
+    "team_id": 114369,
+    "jersey_number": 13,
+    "position_group": null
+  },
+  {
+    "id": 273448,
+    "full_name": "FOLMER BELLMANN, FACUNDO MANUEL",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/273448",
+    "team_id": 114369,
+    "jersey_number": 14,
+    "position_group": null
+  },
+  {
+    "id": 431595,
+    "full_name": "PIZARRO, IGNACIO",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/431595",
+    "team_id": 114369,
+    "jersey_number": 77,
+    "position_group": null
+  },
+  {
+    "id": 180929675832293,
+    "full_name": "SAAVEDRA, I.",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/180929675832293",
+    "team_id": 114369,
+    "jersey_number": 80,
+    "position_group": null
+  },
+  {
+    "id": 428802,
+    "full_name": "PICCOLI, FRANCO LUCIANO",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/428802",
+    "team_id": 114179,
+    "jersey_number": 15,
+    "position_group": null
+  },
+  {
+    "id": 83039,
+    "full_name": "RODRIGUEZ, AUGUSTO",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/83039",
+    "team_id": 114179,
+    "jersey_number": 88,
+    "position_group": null
+  },
+  {
+    "id": 386840,
+    "full_name": "CORDOBA, EMANUEL",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/386840",
+    "team_id": 114853,
+    "jersey_number": 4,
+    "position_group": null
+  },
+  {
+    "id": 107888,
+    "full_name": "MORAN, MANUEL",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/107888",
+    "team_id": 114853,
+    "jersey_number": 8,
+    "position_group": null
+  },
+  {
+    "id": 107910,
+    "full_name": "PRATA, JOAQUIN",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/107910",
+    "team_id": 114853,
+    "jersey_number": 15,
+    "position_group": null
+  },
+  {
+    "id": 328303,
+    "full_name": "ZUÑIGA PORTILLO, KEVIN ALFREDO",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/328303",
+    "team_id": 114446,
+    "jersey_number": 2,
+    "position_group": null
+  },
+  {
+    "id": 237995,
+    "full_name": "LIZARRAGA, MAXIMILIANO",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/237995",
+    "team_id": 114446,
+    "jersey_number": 4,
+    "position_group": null
+  },
+  {
+    "id": 109642,
+    "full_name": "MELASTRO, FRANCISCO GABRIEL",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/109642",
+    "team_id": 114446,
+    "jersey_number": 6,
+    "position_group": null
+  },
+  {
+    "id": 432592,
+    "full_name": "CARDONA, JEREMIAS JOSE",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/432592",
+    "team_id": 114766,
+    "jersey_number": 6,
+    "position_group": null
+  },
+  {
+    "id": 139873145942038,
+    "full_name": "BALIAN, S.",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/139873145942038",
+    "team_id": 114766,
+    "jersey_number": 16,
+    "position_group": null
+  },
+  {
+    "id": 73963954370851,
+    "full_name": "PAIS, F.",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/73963954370851",
+    "team_id": 114766,
+    "jersey_number": 24,
+    "position_group": null
+  },
+  {
+    "id": 33109065291690,
+    "full_name": "PAGURA, F.",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/33109065291690",
+    "team_id": 115445,
+    "jersey_number": 6,
+    "position_group": null
+  },
+  {
+    "id": 355098,
+    "full_name": "CANTERO RAMOS, BRAYAN LUIS",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/355098",
+    "team_id": 112679,
+    "jersey_number": 11,
+    "position_group": null
+  },
+  {
+    "id": 108179,
+    "full_name": "FRUGONI ZAVALA, MANUEL PATRICIO",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/108179",
+    "team_id": 112679,
+    "jersey_number": 12,
+    "position_group": null
+  },
+  {
+    "id": 432655,
+    "full_name": "MALACHIAS, VINICIUS GABRIEL",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/432655",
+    "team_id": 115314,
+    "jersey_number": 31,
+    "position_group": null
+  },
+  {
+    "id": 384541,
+    "full_name": "ALLENDE, TOMAS DANIEL",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/384541",
+    "team_id": 112548,
+    "jersey_number": 10,
+    "position_group": null
+  },
+  {
+    "id": 431756,
+    "full_name": "VALENTE, RENZO",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/431756",
+    "team_id": 112548,
+    "jersey_number": 13,
+    "position_group": null
+  },
+  {
+    "id": 170700055812579,
+    "full_name": "AMICUCCI, L.",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/170700055812579",
+    "team_id": 114369,
+    "jersey_number": 22,
+    "position_group": null
+  },
+  {
+    "id": 431483,
+    "full_name": "STUCKY, SALVADOR",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/431483",
+    "team_id": 112545,
+    "jersey_number": 3,
+    "position_group": null
+  },
+  {
+    "id": 244672991976798,
+    "full_name": "CAÑAVATE, J.",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/244672991976798",
+    "team_id": 112545,
+    "jersey_number": 24,
+    "position_group": null
+  },
+  {
+    "id": 206890330047012,
+    "full_name": "FUENTES, G.",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/206890330047012",
+    "team_id": 112811,
+    "jersey_number": 22,
+    "position_group": null
+  },
+  {
+    "id": 117992475378976,
+    "full_name": "SCARMAGNAN, M.",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/117992475378976",
+    "team_id": 114853,
+    "jersey_number": 16,
+    "position_group": null
+  },
+  {
+    "id": 225115,
+    "full_name": "RECALT FIGUEROA, PEDRO",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/225115",
+    "team_id": 115445,
+    "jersey_number": 1,
+    "position_group": null
+  },
+  {
+    "id": 230518554584026,
+    "full_name": "TINTORELLI, D.",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/230518554584026",
+    "team_id": 115445,
+    "jersey_number": 21,
+    "position_group": null
+  },
+  {
+    "id": 181177,
+    "full_name": "LENGYEL, NICOLAS VALENTIN",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/181177",
+    "team_id": 114689,
+    "jersey_number": 13,
+    "position_group": null
+  },
+  {
+    "id": 181267453631310,
+    "full_name": "GIOVANINI, I.",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/181267453631310",
+    "team_id": 114985,
+    "jersey_number": 15,
+    "position_group": null
+  },
+  {
+    "id": 49389108177504,
+    "full_name": "VALENTE, R.",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/49389108177504",
+    "team_id": 112548,
+    "jersey_number": 13,
+    "position_group": null
+  },
+  {
+    "id": 124064468265820,
+    "full_name": "GOMEZ, T.",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/124064468265820",
+    "team_id": 114897,
+    "jersey_number": 11,
+    "position_group": null
+  },
+  {
+    "id": 432218,
+    "full_name": "FALCONE, FRANCO",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/432218",
+    "team_id": 114897,
+    "jersey_number": 12,
+    "position_group": null
+  },
+  {
+    "id": 141744,
+    "full_name": "SIMON, THIAGO",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/141744",
+    "team_id": 114897,
+    "jersey_number": 23,
+    "position_group": null
+  },
+  {
+    "id": 67358601649632,
+    "full_name": "SIBULOVSKY, S.",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/67358601649632",
+    "team_id": 114897,
+    "jersey_number": 33,
+    "position_group": null
+  },
+  {
+    "id": 104497985133664,
+    "full_name": "CAICEDO, J.",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/104497985133664",
+    "team_id": 112674,
+    "jersey_number": 34,
+    "position_group": null
+  },
+  {
+    "id": 40135579941434,
+    "full_name": "QUIROZ, M.",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/40135579941434",
+    "team_id": 113655,
+    "jersey_number": 1,
+    "position_group": null
+  },
+  {
+    "id": 277779545366975,
+    "full_name": "GOMEZ, C.",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/277779545366975",
+    "team_id": 112811,
+    "jersey_number": 11,
+    "position_group": null
+  },
+  {
+    "id": 107659,
+    "full_name": "CABALLERO, TOMAS",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/107659",
+    "team_id": 113317,
+    "jersey_number": 6,
+    "position_group": null
+  },
+  {
+    "id": 215930,
+    "full_name": "BOULLON FAIFER, SANTINO",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/215930",
+    "team_id": 113317,
+    "jersey_number": 11,
+    "position_group": null
+  },
+  {
+    "id": 9424189677470,
+    "full_name": "RUIZ, F.",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/9424189677470",
+    "team_id": 114918,
+    "jersey_number": 27,
+    "position_group": null
+  },
+  {
+    "id": 432572,
+    "full_name": "ARAGON, JUAN LUCAS",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/432572",
+    "team_id": 114142,
+    "jersey_number": 2,
+    "position_group": null
+  },
+  {
+    "id": 177982777456316,
+    "full_name": "AKEMEIER, M.",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/177982777456316",
+    "team_id": 114142,
+    "jersey_number": 4,
+    "position_group": null
+  },
+  {
+    "id": 430865,
+    "full_name": "AYALA, NICOLAS AGUSTIN",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/430865",
+    "team_id": 114142,
+    "jersey_number": 5,
+    "position_group": null
+  },
+  {
+    "id": 200379824465086,
+    "full_name": "MERCADO, L.",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/200379824465086",
+    "team_id": 114142,
+    "jersey_number": 6,
+    "position_group": null
+  },
+  {
+    "id": 430873,
+    "full_name": "RODRIGUEZ, JUAN CRUZ",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/430873",
+    "team_id": 114142,
+    "jersey_number": 7,
+    "position_group": null
+  },
+  {
+    "id": 431965,
+    "full_name": "CARDENAS GONZALEZ, AUGUSTO NICOLAS",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/431965",
+    "team_id": 114142,
+    "jersey_number": 10,
+    "position_group": null
+  },
+  {
+    "id": 430866,
+    "full_name": "CIARROCCA, FRANCO LUCA",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/430866",
+    "team_id": 114142,
+    "jersey_number": 12,
+    "position_group": null
+  },
+  {
+    "id": 430871,
+    "full_name": "AMAJOYI, OLIVER CHINEMEREM",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/430871",
+    "team_id": 114142,
+    "jersey_number": 13,
+    "position_group": null
+  },
+  {
+    "id": 173614,
+    "full_name": "BORGES, GALO BENJAMIN",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/173614",
+    "team_id": 114142,
+    "jersey_number": 14,
+    "position_group": null
+  },
+  {
+    "id": 431994,
+    "full_name": "VELAZQUEZ CARPIO, LAUTARO MANUEL",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/431994",
+    "team_id": 114142,
+    "jersey_number": 23,
+    "position_group": null
+  },
+  {
+    "id": 430869,
+    "full_name": "MARTINEZ CARRILLO, AVERY LAMAR",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/430869",
+    "team_id": 114142,
+    "jersey_number": 24,
+    "position_group": null
+  },
+  {
+    "id": 431964,
+    "full_name": "FERRARIA AMICI, FRANCO",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/431964",
+    "team_id": 114142,
+    "jersey_number": 25,
+    "position_group": null
+  },
+  {
+    "id": 128057,
+    "full_name": "PEREZ BARRIOS, CESAR YAZID",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/128057",
+    "team_id": 112840,
+    "jersey_number": 7,
+    "position_group": null
+  },
+  {
+    "id": 66680590156474,
+    "full_name": "PORTA, I.",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/66680590156474",
+    "team_id": 114919,
+    "jersey_number": 9,
+    "position_group": null
+  },
+  {
+    "id": 109839,
+    "full_name": "OLIVA IOANIDIS, TOMAS",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/109839",
+    "team_id": 113230,
+    "jersey_number": 20,
+    "position_group": null
+  },
+  {
+    "id": 182696,
+    "full_name": "CORDERO LEGUIZAMON, JUAN CRUZ",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/182696",
+    "team_id": 113230,
+    "jersey_number": 22,
+    "position_group": null
+  },
+  {
+    "id": 333085,
+    "full_name": "PENACINO, FRANCO LUIS",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/333085",
+    "team_id": 114766,
+    "jersey_number": 13,
+    "position_group": null
+  },
+  {
+    "id": 47739861737364,
+    "full_name": "GARCIA, I.",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/47739861737364",
+    "team_id": 114766,
+    "jersey_number": 16,
+    "position_group": null
+  },
+  {
+    "id": 268708,
+    "full_name": "SAWCHUK, ANDRES",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/268708",
+    "team_id": 114766,
+    "jersey_number": 22,
+    "position_group": null
+  },
+  {
+    "id": 184021080334245,
+    "full_name": "MILOVICH, M.",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/184021080334245",
+    "team_id": 114766,
+    "jersey_number": 31,
+    "position_group": null
+  },
+  {
+    "id": 163727640839065,
+    "full_name": "LOZICKI, G.",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/163727640839065",
+    "team_id": 112888,
+    "jersey_number": 11,
+    "position_group": null
+  },
+  {
+    "id": 52395048686726,
+    "full_name": "LENGYEL, N.",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/52395048686726",
+    "team_id": 114689,
+    "jersey_number": 13,
+    "position_group": null
+  },
+  {
+    "id": 158849088854974,
+    "full_name": "CHEMEZ, S.",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/158849088854974",
+    "team_id": 114446,
+    "jersey_number": 1,
+    "position_group": null
+  },
+  {
+    "id": 247074640585641,
+    "full_name": "PAUTASSO, L.",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/247074640585641",
+    "team_id": 114446,
+    "jersey_number": 8,
+    "position_group": null
+  },
+  {
+    "id": 17478697922260,
+    "full_name": "FIERRO, M.",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/17478697922260",
+    "team_id": 114897,
+    "jersey_number": 4,
+    "position_group": null
+  },
+  {
+    "id": 385525,
+    "full_name": "SIBULOVSKY, SANTIAGO MARTIN",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/385525",
+    "team_id": 114897,
+    "jersey_number": 33,
+    "position_group": null
+  },
+  {
+    "id": 386016,
+    "full_name": "SOBERANO, JOAQUIN",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/386016",
+    "team_id": 115445,
+    "jersey_number": 2,
+    "position_group": null
+  },
+  {
+    "id": 284087,
+    "full_name": "QUIROZ, MATIAS",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/284087",
+    "team_id": 113655,
+    "jersey_number": 1,
+    "position_group": null
+  },
+  {
+    "id": 431660,
+    "full_name": "SAAVEDRA, IAN",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/431660",
+    "team_id": 114369,
+    "jersey_number": 80,
+    "position_group": null
+  },
+  {
+    "id": 211753,
+    "full_name": "IGLESIAS, MANUEL",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/211753",
+    "team_id": 112530,
+    "jersey_number": 7,
+    "position_group": null
+  },
+  {
+    "id": 329039,
+    "full_name": "IGUACEL, BAUTISTA",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/329039",
+    "team_id": 112530,
+    "jersey_number": 12,
+    "position_group": null
+  },
+  {
+    "id": 233019,
+    "full_name": "GOMEZ LEPEZ, LIONEL AGUSTIN",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/233019",
+    "team_id": 112530,
+    "jersey_number": 16,
+    "position_group": null
+  },
+  {
+    "id": 26634998902753,
+    "full_name": "CORBALAN, S.",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/26634998902753",
+    "team_id": 112674,
+    "jersey_number": 4,
+    "position_group": null
+  },
+  {
+    "id": 150249,
+    "full_name": "MATHIEU, FACUNDO",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/150249",
+    "team_id": 114045,
+    "jersey_number": 1,
+    "position_group": null
+  },
+  {
+    "id": 123270486848482,
+    "full_name": "ARN BUSTAMANTE, L.",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/123270486848482",
+    "team_id": 114045,
+    "jersey_number": 13,
+    "position_group": null
+  },
+  {
+    "id": 207690475305610,
+    "full_name": "KAEMENA, T.",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/207690475305610",
+    "team_id": 112972,
+    "jersey_number": 16,
+    "position_group": null
+  },
+  {
+    "id": 304714,
+    "full_name": "CAÑAVATE CORREA, JUAN PABLO",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/304714",
+    "team_id": 112545,
+    "jersey_number": 24,
+    "position_group": null
+  },
+  {
+    "id": 37710841822198,
+    "full_name": "ARAUJO, M.",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/37710841822198",
+    "team_id": 112840,
+    "jersey_number": 44,
+    "position_group": null
+  },
+  {
+    "id": 140523615087333,
+    "full_name": "GRONDA, T.",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/140523615087333",
+    "team_id": 114918,
+    "jersey_number": 4,
+    "position_group": null
+  },
+  {
+    "id": 221944892907486,
+    "full_name": "PERALTA, F.",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/221944892907486",
+    "team_id": 114918,
+    "jersey_number": 12,
+    "position_group": null
+  },
+  {
+    "id": 173658,
+    "full_name": "AKEMEIER, MATÍAS FEDERICO",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/173658",
+    "team_id": 114142,
+    "jersey_number": 4,
+    "position_group": null
+  },
+  {
+    "id": 265239358318229,
+    "full_name": "BORGES, G.",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/265239358318229",
+    "team_id": 114142,
+    "jersey_number": 14,
+    "position_group": null
+  },
+  {
+    "id": 133453238599487,
+    "full_name": "MUJICA, M.",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/133453238599487",
+    "team_id": 114689,
+    "jersey_number": 2,
+    "position_group": null
+  },
+  {
+    "id": 242535887164245,
+    "full_name": "ROVATTI, F.",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/242535887164245",
+    "team_id": 114179,
+    "jersey_number": 9,
+    "position_group": null
+  },
+  {
+    "id": 192731227573143,
+    "full_name": "ROJAS, M.",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/192731227573143",
+    "team_id": 114179,
+    "jersey_number": 25,
+    "position_group": null
+  },
+  {
+    "id": 168655393987352,
+    "full_name": "LAMBARRI, A.",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/168655393987352",
+    "team_id": 113317,
+    "jersey_number": 5,
+    "position_group": null
+  },
+  {
+    "id": 48425809512421,
+    "full_name": "PORTELA, A.",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/48425809512421",
+    "team_id": 113317,
+    "jersey_number": 11,
+    "position_group": null
+  },
+  {
+    "id": 133736423980017,
+    "full_name": "BERNA, V.",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/133736423980017",
+    "team_id": 113317,
+    "jersey_number": 13,
+    "position_group": null
+  },
+  {
+    "id": 274925222229266,
+    "full_name": "SANTINI, N.",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/274925222229266",
+    "team_id": 112972,
+    "jersey_number": 9,
+    "position_group": null
+  },
+  {
+    "id": 187546224364693,
+    "full_name": "AHUMADA, F.",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/187546224364693",
+    "team_id": 114142,
+    "jersey_number": 1,
+    "position_group": null
+  },
+  {
+    "id": 320845,
+    "full_name": "TORRENS, JOSE",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/320845",
+    "team_id": 113741,
+    "jersey_number": 7,
+    "position_group": null
+  },
+  {
+    "id": 32686194990301,
+    "full_name": "DELLA, F.",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/32686194990301",
+    "team_id": 113741,
+    "jersey_number": 12,
+    "position_group": null
+  },
+  {
+    "id": 110743598703755,
+    "full_name": "CARNEGLIA, M.",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/110743598703755",
+    "team_id": 113741,
+    "jersey_number": 33,
+    "position_group": null
+  },
+  {
+    "id": 67084506815228,
+    "full_name": "BOSSO, S.",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/67084506815228",
+    "team_id": 114853,
+    "jersey_number": 14,
+    "position_group": null
+  },
+  {
+    "id": 425237,
+    "full_name": "FRONTERA, JUAN CRUZ",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/425237",
+    "team_id": 114985,
+    "jersey_number": 13,
+    "position_group": null
+  },
+  {
+    "id": 27103096928286,
+    "full_name": "OTADUY, F.",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/27103096928286",
+    "team_id": 112548,
+    "jersey_number": 13,
+    "position_group": null
+  },
+  {
+    "id": 209797554871464,
+    "full_name": "ZARINI, L.",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/209797554871464",
+    "team_id": 115029,
+    "jersey_number": 7,
+    "position_group": null
+  },
+  {
+    "id": 12053218990047,
+    "full_name": "MAIDANA, L.",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/12053218990047",
+    "team_id": 115029,
+    "jersey_number": 11,
+    "position_group": null
+  },
+  {
+    "id": 432891,
+    "full_name": "HERNANDEZ, MANUEL ALONSO",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/432891",
+    "team_id": 112559,
+    "jersey_number": 24,
+    "position_group": null
+  },
+  {
+    "id": 247964242167113,
+    "full_name": "WILCHES, A.",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/247964242167113",
+    "team_id": 112559,
+    "jersey_number": 55,
+    "position_group": null
+  },
+  {
+    "id": 62650848806542,
+    "full_name": "BOULLON, S.",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/62650848806542",
+    "team_id": 113317,
+    "jersey_number": 13,
+    "position_group": null
+  },
+  {
+    "id": 106588761520615,
+    "full_name": "ECHEVARRIA, C.",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/106588761520615",
+    "team_id": 112811,
+    "jersey_number": 3,
+    "position_group": null
+  },
+  {
+    "id": 204080077658811,
+    "full_name": "QUAGLIOTTI, M.",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/204080077658811",
+    "team_id": 112811,
+    "jersey_number": 44,
+    "position_group": null
+  },
+  {
+    "id": 431653,
+    "full_name": "LUDUEÑA, SANTIAGO NICOLAS",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/431653",
+    "team_id": 115314,
+    "jersey_number": 9,
+    "position_group": null
+  },
+  {
+    "id": 129490357956529,
+    "full_name": "BERENBROEK, M.",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/129490357956529",
+    "team_id": 114766,
+    "jersey_number": 9,
+    "position_group": null
+  },
+  {
+    "id": 432782,
+    "full_name": "BARBER, RAVEN LOUIS",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/432782",
+    "team_id": 115054,
+    "jersey_number": 35,
+    "position_group": null
+  },
+  {
+    "id": 102486839486340,
+    "full_name": "PRADO, G.",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/102486839486340",
+    "team_id": 112679,
+    "jersey_number": 15,
+    "position_group": null
+  },
+  {
+    "id": 165232860759447,
+    "full_name": "TRIGO, L.",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/165232860759447",
+    "team_id": 115104,
+    "jersey_number": 10,
+    "position_group": null
+  },
+  {
+    "id": 60342545682099,
+    "full_name": "TORRES, M.",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/60342545682099",
+    "team_id": 115104,
+    "jersey_number": 8,
+    "position_group": null
+  },
+  {
+    "id": 432025,
+    "full_name": "RIASCOS VARON, LUIS ALBERTO",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/432025",
+    "team_id": 115104,
+    "jersey_number": 96,
+    "position_group": null
+  },
+  {
+    "id": 432980,
+    "full_name": "ALIENDE, GUILLERMO ALFONZO",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/432980",
+    "team_id": 113545,
+    "jersey_number": 79,
+    "position_group": null
+  },
+  {
+    "id": 105895027580598,
+    "full_name": "ITURRE, L.",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/105895027580598",
+    "team_id": 113741,
+    "jersey_number": 45,
+    "position_group": null
+  },
+  {
+    "id": 11016273674475,
+    "full_name": "MACIEL, T.",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/11016273674475",
+    "team_id": 113230,
+    "jersey_number": 16,
+    "position_group": null
+  },
+  {
+    "id": 234062902187139,
+    "full_name": "MELASTRO, F.",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/234062902187139",
+    "team_id": 114446,
+    "jersey_number": 6,
+    "position_group": null
+  },
+  {
+    "id": 65197957667148,
+    "full_name": "CABRERA, L.",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/65197957667148",
+    "team_id": 112840,
+    "jersey_number": 15,
+    "position_group": null
+  },
+  {
+    "id": 48722523522840,
+    "full_name": "LLANO, E.",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/48722523522840",
+    "team_id": 112840,
+    "jersey_number": 18,
+    "position_group": null
+  },
+  {
+    "id": 110060596667943,
+    "full_name": "CATTINI, F.",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/110060596667943",
+    "team_id": 112559,
+    "jersey_number": 35,
+    "position_group": null
+  },
+  {
+    "id": 220376,
+    "full_name": "MEDINA, LUCIEN",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/220376",
+    "team_id": 112545,
+    "jersey_number": 20,
+    "position_group": null
+  },
+  {
+    "id": 433105,
+    "full_name": "CAVE, ELIAS SALVADOR",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/433105",
+    "team_id": 114733,
+    "jersey_number": 2,
+    "position_group": null
+  },
+  {
+    "id": 38304301719365,
+    "full_name": "GENTINI, B.",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/38304301719365",
+    "team_id": 114985,
+    "jersey_number": 15,
+    "position_group": null
+  },
+  {
+    "id": 130638629775412,
+    "full_name": "FELCARO, M.",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/130638629775412",
+    "team_id": 114179,
+    "jersey_number": 5,
+    "position_group": null
+  },
+  {
+    "id": 3567052854069,
+    "full_name": "VIVES, E.",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/3567052854069",
+    "team_id": 114179,
+    "jersey_number": 10,
+    "position_group": null
+  },
+  {
+    "id": 410661,
+    "full_name": "HERRERA PAEZ, SANTIAGO",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/410661",
+    "team_id": 112811,
+    "jersey_number": 8,
+    "position_group": null
+  },
+  {
+    "id": 373752,
+    "full_name": "LEZANO, JUAN IGNACIO",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/373752",
+    "team_id": 112811,
+    "jersey_number": 9,
+    "position_group": null
+  },
+  {
+    "id": 413459,
+    "full_name": "GONZALEZ, JEREMIAS ISMAEL",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/413459",
+    "team_id": 112811,
+    "jersey_number": 33,
+    "position_group": null
+  },
+  {
+    "id": 306122,
+    "full_name": "QUAGLIOTTI, MAXIMILIANO GABRIEL",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/306122",
+    "team_id": 112811,
+    "jersey_number": 44,
+    "position_group": null
+  },
+  {
+    "id": 433128,
+    "full_name": "JONES III, NATHANIEL AVAUN",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/433128",
+    "team_id": 112840,
+    "jersey_number": 1,
+    "position_group": null
+  },
+  {
+    "id": 6610091004308,
+    "full_name": "LAMBRISCA, M.",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/6610091004308",
+    "team_id": 114446,
+    "jersey_number": 11,
+    "position_group": null
+  },
+  {
+    "id": 386926,
+    "full_name": "BERENBROEK, MATIAS",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/386926",
+    "team_id": 114766,
+    "jersey_number": 9,
+    "position_group": null
+  },
+  {
+    "id": 152774,
+    "full_name": "ROSSI, JONAS",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/152774",
+    "team_id": 114733,
+    "jersey_number": 30,
+    "position_group": null
+  },
+  {
+    "id": 93928391787840,
+    "full_name": "AMAN, S.",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/93928391787840",
+    "team_id": 112559,
+    "jersey_number": 0,
+    "position_group": null
+  },
+  {
+    "id": 230325672032102,
+    "full_name": "LABRADOR, T.",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/230325672032102",
+    "team_id": 112559,
+    "jersey_number": 22,
+    "position_group": null
+  },
+  {
+    "id": 221743,
+    "full_name": "AMICUCCI, LORENZO",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/221743",
+    "team_id": 114369,
+    "jersey_number": 22,
+    "position_group": null
+  },
+  {
+    "id": 432347,
+    "full_name": "SOSA PORRES, AGUSTIN EZEQUIEL",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/432347",
+    "team_id": 114919,
+    "jersey_number": 1,
+    "position_group": null
+  },
+  {
+    "id": 89417648359208,
+    "full_name": "BONFIGLI, F.",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/89417648359208",
+    "team_id": 114919,
+    "jersey_number": 7,
+    "position_group": null
+  },
+  {
+    "id": 344762,
+    "full_name": "PORTA CUELLO, IGNACIO",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/344762",
+    "team_id": 114919,
+    "jersey_number": 9,
+    "position_group": null
+  },
+  {
+    "id": 388279,
+    "full_name": "MARTINEZ STUPFLER, FEDERICO",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/388279",
+    "team_id": 113741,
+    "jersey_number": 12,
+    "position_group": null
+  },
+  {
+    "id": 110901179442485,
+    "full_name": "ROSSAROLA, F.",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/110901179442485",
+    "team_id": 114179,
+    "jersey_number": 6,
+    "position_group": null
+  },
+  {
+    "id": 248745624085816,
+    "full_name": "LAPHITZBORDE, T.",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/248745624085816",
+    "team_id": 114897,
+    "jersey_number": 7,
+    "position_group": null
+  },
+  {
+    "id": 155405669996079,
+    "full_name": "DALPINO, F.",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/155405669996079",
+    "team_id": 114897,
+    "jersey_number": 10,
+    "position_group": null
+  },
+  {
+    "id": 29469097491712,
+    "full_name": "ORTIZ, L.",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/29469097491712",
+    "team_id": 114446,
+    "jersey_number": 13,
+    "position_group": null
+  },
+  {
+    "id": 212876,
+    "full_name": "MERCADO, LUCAS EZEKIEL",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/212876",
+    "team_id": 115104,
+    "jersey_number": 8,
+    "position_group": null
+  },
+  {
+    "id": 191274618526702,
+    "full_name": "CORSO, M.",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/191274618526702",
+    "team_id": 115104,
+    "jersey_number": 11,
+    "position_group": null
+  },
+  {
+    "id": 344240,
+    "full_name": "LARA, ENZO SANTIAGO",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/344240",
+    "team_id": 114689,
+    "jersey_number": 12,
+    "position_group": null
+  },
+  {
+    "id": 326988,
+    "full_name": "LOPEZ, MATIAS EZEQUIEL",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/326988",
+    "team_id": 114689,
+    "jersey_number": 14,
+    "position_group": null
+  },
+  {
+    "id": 281048,
+    "full_name": "MACIEL, TOMAS AGUSTIN",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/281048",
+    "team_id": 113230,
+    "jersey_number": 16,
+    "position_group": null
+  },
+  {
+    "id": 76214017835021,
+    "full_name": "SOSA, A.",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/76214017835021",
+    "team_id": 114919,
+    "jersey_number": 1,
+    "position_group": null
+  },
+  {
+    "id": 433184,
+    "full_name": "CARDENAS ZAMORA, JORDAN ISRAEL",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/433184",
+    "team_id": 114918,
+    "jersey_number": 9,
+    "position_group": null
+  },
+  {
+    "id": 433143,
+    "full_name": "FINO, GASTON ALEJANDRO",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/433143",
+    "team_id": 113545,
+    "jersey_number": 91,
+    "position_group": null
+  },
+  {
+    "id": 236908,
+    "full_name": "BOSSO, SANTIAGO",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/236908",
+    "team_id": 114853,
+    "jersey_number": 14,
+    "position_group": null
+  },
+  {
+    "id": 223375,
+    "full_name": "ANGEL CELIS, ALFREDO",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/223375",
+    "team_id": 112674,
+    "jersey_number": 9,
+    "position_group": null
+  },
+  {
+    "id": 416283,
+    "full_name": "MORALES, SANTIAGO",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/416283",
+    "team_id": 112674,
+    "jersey_number": 33,
+    "position_group": null
+  },
+  {
+    "id": 136082,
+    "full_name": "GENTINI, BAUTISTA",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/136082",
+    "team_id": 114985,
+    "jersey_number": 7,
+    "position_group": null
+  },
+  {
+    "id": 175071495742442,
+    "full_name": "AMPRIMO, F.",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/175071495742442",
+    "team_id": 114985,
+    "jersey_number": 14,
+    "position_group": null
+  },
+  {
+    "id": 126571999575450,
+    "full_name": "SOMBRA, E.",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/126571999575450",
+    "team_id": 112530,
+    "jersey_number": 6,
+    "position_group": null
+  },
+  {
+    "id": 47208373471535,
+    "full_name": "MARCOS, M.",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/47208373471535",
+    "team_id": 112530,
+    "jersey_number": 18,
+    "position_group": null
+  },
+  {
+    "id": 115349585579685,
+    "full_name": "GARCIA, I.",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/115349585579685",
+    "team_id": 113925,
+    "jersey_number": 22,
+    "position_group": null
+  },
+  {
+    "id": 433205,
+    "full_name": "BRITOS, ALEJO",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/433205",
+    "team_id": 113925,
+    "jersey_number": 23,
+    "position_group": null
+  },
+  {
+    "id": 385898,
+    "full_name": "MUJICA, MARTINIANO",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/385898",
+    "team_id": 114689,
+    "jersey_number": 2,
+    "position_group": null
+  },
+  {
+    "id": 423084,
+    "full_name": "AHUMADA, FACUNDO ALBERTO",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/423084",
+    "team_id": 114142,
+    "jersey_number": 1,
+    "position_group": null
+  },
+  {
+    "id": 327531,
+    "full_name": "RUEDA CERUTI, LORENZO",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/327531",
+    "team_id": 114369,
+    "jersey_number": 21,
+    "position_group": null
+  },
+  {
+    "id": 35085392221647,
+    "full_name": "CIMPERMAN, B.",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/35085392221647",
+    "team_id": 113230,
+    "jersey_number": 8,
+    "position_group": null
+  },
+  {
+    "id": 433256,
+    "full_name": "CERRUTI, MATEO",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/433256",
+    "team_id": 113230,
+    "jersey_number": 11,
+    "position_group": null
+  },
+  {
+    "id": 186343756653804,
+    "full_name": "MENNICHELLI, P.",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/186343756653804",
+    "team_id": 114919,
+    "jersey_number": 7,
+    "position_group": null
+  },
+  {
+    "id": 164224536566734,
+    "full_name": "GONZALEZ, J.",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/164224536566734",
+    "team_id": 112811,
+    "jersey_number": 33,
+    "position_group": null
+  },
+  {
+    "id": 327883,
+    "full_name": "SCARAMUZZINO, CRISTIAN JOSÉ",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/327883",
+    "team_id": 112840,
+    "jersey_number": 19,
+    "position_group": null
+  },
+  {
+    "id": 113319,
+    "full_name": "MORRA, MATIAS JOAQUIN",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/113319",
+    "team_id": 114369,
+    "jersey_number": 6,
+    "position_group": null
+  },
+  {
+    "id": 50479745882982,
+    "full_name": "ROUMEC, J.",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/50479745882982",
+    "team_id": 114369,
+    "jersey_number": 13,
+    "position_group": null
+  },
+  {
+    "id": 80190357935015,
+    "full_name": "ROSAS, M.",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/80190357935015",
+    "team_id": 114897,
+    "jersey_number": 15,
+    "position_group": null
+  },
+  {
+    "id": 43223255931228,
+    "full_name": "PINETTI, S.",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/43223255931228",
+    "team_id": 112679,
+    "jersey_number": 8,
+    "position_group": null
+  },
+  {
+    "id": 196435702513579,
+    "full_name": "VERGARA, M.",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/196435702513579",
+    "team_id": 115104,
+    "jersey_number": 6,
+    "position_group": null
+  },
+  {
+    "id": 254841,
+    "full_name": "PONCE FERNANDEZ, PABLO UZIEL",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/254841",
+    "team_id": 115104,
+    "jersey_number": 16,
+    "position_group": null
+  },
+  {
+    "id": 15915558941606,
+    "full_name": "NISTAL, T.",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/15915558941606",
+    "team_id": 112674,
+    "jersey_number": 12,
+    "position_group": null
+  },
+  {
+    "id": 117591210893650,
+    "full_name": "JAIME, J.",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/117591210893650",
+    "team_id": 112545,
+    "jersey_number": 34,
+    "position_group": null
+  },
+  {
+    "id": 55094773777879,
+    "full_name": "LINO, B.",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/55094773777879",
+    "team_id": 113655,
+    "jersey_number": 22,
+    "position_group": null
+  },
+  {
+    "id": 38861743759503,
+    "full_name": "AZUCAR, A.",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/38861743759503",
+    "team_id": 112811,
+    "jersey_number": 15,
+    "position_group": null
+  },
+  {
+    "id": 142700735465499,
+    "full_name": "MUSSI, F.",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/142700735465499",
+    "team_id": 114733,
+    "jersey_number": 16,
+    "position_group": null
+  },
+  {
+    "id": 148535,
+    "full_name": "TORTONESI, LEONARDO DANIEL",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/148535",
+    "team_id": 114918,
+    "jersey_number": 18,
+    "position_group": null
+  },
+  {
+    "id": 89824,
+    "full_name": "FERREYRA BONNIN, FRANCO",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/89824",
+    "team_id": 112972,
+    "jersey_number": 9,
+    "position_group": null
+  },
+  {
+    "id": 60712614725116,
+    "full_name": "NUÑEZ, M.",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/60712614725116",
+    "team_id": 113741,
+    "jersey_number": 8,
+    "position_group": null
+  },
+  {
+    "id": 433283,
+    "full_name": "GUASCO PASQUINI, SANTIAGO",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/433283",
+    "team_id": 115104,
+    "jersey_number": 44,
+    "position_group": null
+  },
+  {
+    "id": 432027,
+    "full_name": "TORRES MERCADO, MATEO",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/432027",
+    "team_id": 115104,
+    "jersey_number": 16,
+    "position_group": null
+  },
+  {
+    "id": 324641,
+    "full_name": "LUGLI, ANDRES",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/324641",
+    "team_id": 112559,
+    "jersey_number": 26,
+    "position_group": null
+  },
+  {
+    "id": 78598,
+    "full_name": "GRASSI PACCOT, BAUTÍSTA",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/78598",
+    "team_id": 113925,
+    "jersey_number": 5,
+    "position_group": null
+  },
+  {
+    "id": 166909,
+    "full_name": "ANDRIOLI BLANC, MAXIMO",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/166909",
+    "team_id": 113925,
+    "jersey_number": 77,
+    "position_group": null
+  },
+  {
+    "id": 384442,
+    "full_name": "NAVARRO SHUFFLER, GUILLERMO ARIEL",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/384442",
+    "team_id": 115029,
+    "jersey_number": 8,
+    "position_group": null
+  },
+  {
+    "id": 77657,
+    "full_name": "MENNICHELLI, PABLO GABRIEL",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/77657",
+    "team_id": 114919,
+    "jersey_number": 4,
+    "position_group": null
+  },
+  {
+    "id": 103252517431669,
+    "full_name": "NOBLEGA, J.",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/103252517431669",
+    "team_id": 114919,
+    "jersey_number": 8,
+    "position_group": null
+  },
+  {
+    "id": 243699,
+    "full_name": "GILES, ALEJO GEREMIAS",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/243699",
+    "team_id": 112548,
+    "jersey_number": 7,
+    "position_group": null
+  },
+  {
+    "id": 195276,
+    "full_name": "OTADUY ARRECHE, FELIPE",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/195276",
+    "team_id": 112548,
+    "jersey_number": 13,
+    "position_group": null
+  },
+  {
+    "id": 88749,
+    "full_name": "MANGIONI, BAUTISTA",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/88749",
+    "team_id": 112972,
+    "jersey_number": 12,
+    "position_group": null
+  },
+  {
+    "id": 94869,
+    "full_name": "CORDEIRO, AGUSTIN",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/94869",
+    "team_id": 115029,
+    "jersey_number": 0,
+    "position_group": null
+  },
+  {
+    "id": 195067396374658,
+    "full_name": "DOMINE, M.",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/195067396374658",
+    "team_id": 112559,
+    "jersey_number": 44,
+    "position_group": null
+  },
+  {
+    "id": 329561,
+    "full_name": "BERNA, VALENTINO",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/329561",
+    "team_id": 113317,
+    "jersey_number": 13,
+    "position_group": null
+  },
+  {
+    "id": 16534756450255,
+    "full_name": "CORROTO, E.",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/16534756450255",
+    "team_id": 115029,
+    "jersey_number": 55,
+    "position_group": null
+  },
+  {
+    "id": 253763,
+    "full_name": "CORBALAN VALDEZ, SANTIAGO AUGUSTO",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/253763",
+    "team_id": 112674,
+    "jersey_number": 4,
+    "position_group": null
+  },
+  {
+    "id": 287613,
+    "full_name": "BASUALDO, FRANCO",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/287613",
+    "team_id": 112530,
+    "jersey_number": 13,
+    "position_group": null
+  },
+  {
+    "id": 263890623599970,
+    "full_name": "AMPRIMO, R.",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/263890623599970",
+    "team_id": 115054,
+    "jersey_number": 1,
+    "position_group": null
+  },
+  {
+    "id": 151984098510499,
+    "full_name": "IBARRA, M.",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/151984098510499",
+    "team_id": 112548,
+    "jersey_number": 13,
+    "position_group": null
+  }
+]

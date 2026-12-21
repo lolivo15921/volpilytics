@@ -1,0 +1,308 @@
+[
+  {
+    "id": 112811,
+    "name": "AMANCAY (LR)",
+    "slug": "amancay-lr",
+    "conference": "Liga Argentina",
+    "logo_url": "https://www.laliganacional.com.ar/escudos/2168/112811",
+    "is_client": false,
+    "is_tracked": true
+  },
+  {
+    "id": 114142,
+    "name": "BARRIO JARDIN (T)",
+    "slug": "barrio-jardin-t",
+    "conference": "Liga Argentina",
+    "logo_url": "https://www.laliganacional.com.ar/escudos/2501/114142",
+    "is_client": false,
+    "is_tracked": true
+  },
+  {
+    "id": 113655,
+    "name": "BARRIO PARQUE",
+    "slug": "barrio-parque",
+    "conference": "Liga Argentina",
+    "logo_url": "https://www.laliganacional.com.ar/escudos/1670/113655",
+    "is_client": false,
+    "is_tracked": true
+  },
+  {
+    "id": 113545,
+    "name": "BOCHAS (CC)",
+    "slug": "bochas-cc",
+    "conference": "Liga Argentina",
+    "logo_url": "https://www.laliganacional.com.ar/escudos/1672/113545",
+    "is_client": false,
+    "is_tracked": true
+  },
+  {
+    "id": 112888,
+    "name": "CENTENARIO (VT)",
+    "slug": "centenario-vt",
+    "conference": "Liga Argentina",
+    "logo_url": "https://www.laliganacional.com.ar/escudos/1926/112888",
+    "is_client": false,
+    "is_tracked": true
+  },
+  {
+    "id": 113317,
+    "name": "CENTRAL ENTRERRIANO",
+    "slug": "central-entrerriano",
+    "conference": "Liga Argentina",
+    "logo_url": "https://www.laliganacional.com.ar/escudos/1458/113317",
+    "is_client": false,
+    "is_tracked": true
+  },
+  {
+    "id": 115445,
+    "name": "CICLISTA (J)",
+    "slug": "ciclista-j",
+    "conference": "Liga Argentina",
+    "logo_url": "https://www.laliganacional.com.ar/escudos/1937/115445",
+    "is_client": false,
+    "is_tracked": true
+  },
+  {
+    "id": 112548,
+    "name": "COMUNICACIONES",
+    "slug": "comunicaciones",
+    "conference": "Liga Argentina",
+    "logo_url": "https://www.laliganacional.com.ar/escudos/1435/112548",
+    "is_client": false,
+    "is_tracked": true
+  },
+  {
+    "id": 114179,
+    "name": "DEP. NORTE",
+    "slug": "dep-norte",
+    "conference": "Liga Argentina",
+    "logo_url": "https://www.laliganacional.com.ar/escudos/1640/114179",
+    "is_client": false,
+    "is_tracked": true
+  },
+  {
+    "id": 114689,
+    "name": "DEP. VIEDMA",
+    "slug": "dep-viedma",
+    "conference": "Liga Argentina",
+    "logo_url": "https://www.laliganacional.com.ar/escudos/2173/114689",
+    "is_client": false,
+    "is_tracked": true
+  },
+  {
+    "id": 114853,
+    "name": "EL CEIBO (SF)",
+    "slug": "el-ceibo-sf",
+    "conference": "Liga Argentina",
+    "logo_url": "https://www.laliganacional.com.ar/escudos/2039/114853",
+    "is_client": false,
+    "is_tracked": true
+  },
+  {
+    "id": 113230,
+    "name": "GIMNASIA (LP)",
+    "slug": "gimnasia-lp",
+    "conference": "Liga Argentina",
+    "logo_url": "https://www.laliganacional.com.ar/escudos/2420/113230",
+    "is_client": false,
+    "is_tracked": true
+  },
+  {
+    "id": 114045,
+    "name": "HINDU (C)",
+    "slug": "hindu-c",
+    "conference": "Liga Argentina",
+    "logo_url": "https://www.laliganacional.com.ar/escudos/1789/114045",
+    "is_client": false,
+    "is_tracked": true
+  },
+  {
+    "id": 114369,
+    "name": "INDEPENDIENTE (SDE)",
+    "slug": "independiente-sde",
+    "conference": "Liga Argentina",
+    "logo_url": "https://www.laliganacional.com.ar/escudos/1883/114369",
+    "is_client": false,
+    "is_tracked": true
+  },
+  {
+    "id": 112674,
+    "name": "JUJUY BASQUET",
+    "slug": "jujuy-basquet",
+    "conference": "Liga Argentina",
+    "logo_url": "https://www.laliganacional.com.ar/escudos/2729/112674",
+    "is_client": false,
+    "is_tracked": true
+  },
+  {
+    "id": 113925,
+    "name": "LA UNIÓN (C)",
+    "slug": "la-union-c",
+    "conference": "Liga Argentina",
+    "logo_url": "https://www.laliganacional.com.ar/escudos/1420/113925",
+    "is_client": false,
+    "is_tracked": true
+  },
+  {
+    "id": 115054,
+    "name": "MITRE (POSADAS)",
+    "slug": "mitre-posadas",
+    "conference": "Liga Argentina",
+    "logo_url": "https://www.laliganacional.com.ar/escudos/1725/115054",
+    "is_client": false,
+    "is_tracked": true
+  },
+  {
+    "id": 114918,
+    "name": "PERGAMINO BASQUET",
+    "slug": "pergamino-basquet",
+    "conference": "Liga Argentina",
+    "logo_url": "https://www.laliganacional.com.ar/escudos/2254/114918",
+    "is_client": false,
+    "is_tracked": true
+  },
+  {
+    "id": 114919,
+    "name": "PICO FC",
+    "slug": "pico-fc",
+    "conference": "Liga Argentina",
+    "logo_url": "https://www.laliganacional.com.ar/escudos/1503/114919",
+    "is_client": false,
+    "is_tracked": true
+  },
+  {
+    "id": 114897,
+    "name": "PROVINCIAL (R)",
+    "slug": "provincial-r",
+    "conference": "Liga Argentina",
+    "logo_url": "https://www.laliganacional.com.ar/escudos/1761/114897",
+    "is_client": false,
+    "is_tracked": true
+  },
+  {
+    "id": 112559,
+    "name": "QUILMES (MDP)",
+    "slug": "quilmes-mdp",
+    "conference": "Liga Argentina",
+    "logo_url": "https://www.laliganacional.com.ar/escudos/2377/112559",
+    "is_client": false,
+    "is_tracked": true
+  },
+  {
+    "id": 113741,
+    "name": "RACING (A)",
+    "slug": "racing-a",
+    "conference": "Liga Argentina",
+    "logo_url": "https://www.laliganacional.com.ar/escudos/83/113741",
+    "is_client": false,
+    "is_tracked": true
+  },
+  {
+    "id": 114733,
+    "name": "REGATAS (SN)",
+    "slug": "regatas-sn",
+    "conference": "Liga Argentina",
+    "logo_url": "https://www.laliganacional.com.ar/escudos/2149/114733",
+    "is_client": false,
+    "is_tracked": true
+  },
+  {
+    "id": 115104,
+    "name": "RIACHUELO (LR)",
+    "slug": "riachuelo-lr",
+    "conference": "Liga Argentina",
+    "logo_url": "https://www.laliganacional.com.ar/escudos/1903/115104",
+    "is_client": false,
+    "is_tracked": true
+  },
+  {
+    "id": 114766,
+    "name": "RIVER",
+    "slug": "river",
+    "conference": "Liga Argentina",
+    "logo_url": "https://www.laliganacional.com.ar/escudos/85/114766",
+    "is_client": false,
+    "is_tracked": true
+  },
+  {
+    "id": 112972,
+    "name": "ROCAMORA",
+    "slug": "rocamora",
+    "conference": "Liga Argentina",
+    "logo_url": "https://www.laliganacional.com.ar/escudos/1385/112972",
+    "is_client": false,
+    "is_tracked": true
+  },
+  {
+    "id": 112545,
+    "name": "SALTA BASKET",
+    "slug": "salta-basket",
+    "conference": "Liga Argentina",
+    "logo_url": "https://www.laliganacional.com.ar/escudos/2641/112545",
+    "is_client": false,
+    "is_tracked": true
+  },
+  {
+    "id": 114446,
+    "name": "SAN ISIDRO",
+    "slug": "san-isidro",
+    "conference": "Liga Argentina",
+    "logo_url": "https://www.laliganacional.com.ar/escudos/2043/114446",
+    "is_client": false,
+    "is_tracked": true
+  },
+  {
+    "id": 114985,
+    "name": "SANTA PAULA (G)",
+    "slug": "santa-paula-g",
+    "conference": "Liga Argentina",
+    "logo_url": "https://www.laliganacional.com.ar/escudos/1691/114985",
+    "is_client": false,
+    "is_tracked": true
+  },
+  {
+    "id": 112679,
+    "name": "SP. SUARDI",
+    "slug": "sp-suardi",
+    "conference": "Liga Argentina",
+    "logo_url": "https://www.laliganacional.com.ar/escudos/1654/112679",
+    "is_client": false,
+    "is_tracked": true
+  },
+  {
+    "id": 115314,
+    "name": "UNION (SF)",
+    "slug": "union-sf",
+    "conference": "Liga Argentina",
+    "logo_url": "https://www.laliganacional.com.ar/escudos/1913/115314",
+    "is_client": false,
+    "is_tracked": true
+  },
+  {
+    "id": 115029,
+    "name": "UNIÓN (MDP)",
+    "slug": "union-mdp",
+    "conference": "Liga Argentina",
+    "logo_url": "https://www.laliganacional.com.ar/escudos/2378/115029",
+    "is_client": false,
+    "is_tracked": true
+  },
+  {
+    "id": 112530,
+    "name": "VILLA MITRE (BB)",
+    "slug": "villa-mitre-bb",
+    "conference": "Liga Argentina",
+    "logo_url": "https://www.laliganacional.com.ar/escudos/2371/112530",
+    "is_client": false,
+    "is_tracked": true
+  },
+  {
+    "id": 112840,
+    "name": "VILLA SAN MARTÍN",
+    "slug": "villa-san-martin",
+    "conference": "Liga Argentina",
+    "logo_url": "https://www.laliganacional.com.ar/escudos/1836/112840",
+    "is_client": false,
+    "is_tracked": true
+  }
+]

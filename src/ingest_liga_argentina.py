@@ -1,0 +1,321 @@
+"""Ingesta completa de La Liga Argentina 2026 (equipos, escudos, fotos de roster y partidos)."""
+
+from __future__ import annotations
+
+import json
+import re
+from collections import defaultdict
+from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
+from typing import Any
+from urllib.parse import urljoin
+
+import httpx
+from bs4 import BeautifulSoup
+
+from src.analytics import (
+    compute_player_advanced_metrics,
+    compute_team_advanced_metrics,
+    extract_pbp_deep_metrics,
+    reconstruct_lineup_stints,
+)
+from src.config import BASE_DIR, DEFAULT_HEADERS
+from src.scraper import FixtureMatch, LigaFederalScraper
+from src.sync_daily import _aggregate_team_box
+
+LA_BASE = "https://www.laliganacional.com.ar"
+LA_COMP_URL = f"{LA_BASE}/laligaargentina/estadisticas/comparativa-equipos"
+LA_FIXTURE_URL = f"{LA_BASE}/laligaargentina/fixture"
+LA_DATA_DIR = BASE_DIR / "data_la"
+
+
+def fetch_la_teams_and_photos() -> tuple[list[dict[str, Any]], dict[int, dict[str, str]]]:
+    """Extrae los 34 equipos de Liga Argentina, sus escudos y las fotos desde /roster."""
+    client = httpx.Client(headers=DEFAULT_HEADERS, timeout=20.0, follow_redirects=True)
+    teams_map: dict[int, dict[str, Any]] = {}
+    player_roster_meta: dict[int, dict[str, str]] = {}
+    try:
+        r = client.get(LA_COMP_URL)
+        r.raise_for_status()
+        soup = BeautifulSoup(r.text, "lxml")
+
+        # Mapear escudos por team_id
+        logos: dict[int, str] = {}
+        for img in soup.select("img"):
+            src = img.get("src") or img.get("data-src") or ""
+            m = re.search(r"/escudos/\d+/(\d+)", src)
+            if m:
+                logos[int(m.group(1))] = urljoin(LA_BASE, src)
+
+        # Extraer equipos desde la tabla de comparativa
+        for row in soup.select("table tbody tr"):
+            link = row.select_one("a[href*='/equipo/']")
+            if not link:
+                continue
+            href = link.get("href", "")
+            m = re.search(r"/equipo/\d+/(\d+)/([^/]+)/", href)
+            if not m:
+                continue
+            tid = int(m.group(1))
+            slug = m.group(2)
+            name = link.get_text(" ", strip=True).upper()
+            roster_url = urljoin(LA_BASE, re.sub(r"/inicio$", "/roster", href))
+            teams_map[tid] = {
+                "id": tid,
+                "name": name,
+                "slug": slug,
+                "conference": "Liga Argentina",
+                "logo_url": logos.get(tid, ""),
+                "roster_url": roster_url,
+                "is_client": False,
+                "is_tracked": True,
+            }
+
+        # Intentar extraer conferencia/zona si existe en posiciones
+        for pos_url in [f"{LA_BASE}/laligaargentina/posiciones", f"{LA_BASE}/laligaargentina"]:
+            try:
+                rp = client.get(pos_url)
+                if rp.status_code != 200:
+                    continue
+                sp = BeautifulSoup(rp.text, "lxml")
+                for hdr in sp.select("h2, h3, h4, .titulo-grupo"):
+                    htxt = hdr.get_text(" ", strip=True)
+                    if any(k in htxt.upper() for k in ("NORTE", "SUR")):
+                        tbl = hdr.find_next("table")
+                        if tbl:
+                            conf = "Conferencia Norte" if "NORTE" in htxt.upper() else "Conferencia Sur"
+                            for a in tbl.select("a[href*='/equipo/']"):
+                                mm = re.search(r"/equipo/\d+/(\d+)/", a.get("href", ""))
+                                if mm and int(mm.group(1)) in teams_map:
+                                    teams_map[int(mm.group(1))]["conference"] = conf
+            except Exception:
+                pass
+
+        # Extraer fotos y nombres desde /roster de cada equipo
+        def _fetch_roster(t: dict[str, Any]) -> list[tuple[int, str, str]]:
+            out: list[tuple[int, str, str]] = []
+            try:
+                rr = httpx.get(t["roster_url"], headers=DEFAULT_HEADERS, timeout=20.0, follow_redirects=True)
+                if rr.status_code != 200:
+                    return out
+                sr = BeautifulSoup(rr.text, "lxml")
+                for a in sr.select("a[href*='/jugador/']"):
+                    jm = re.search(r"/jugador/\d+/\d+/(\d+)/", a.get("href", ""))
+                    if not jm:
+                        continue
+                    pid = int(jm.group(1))
+                    pname = " ".join(a.get_text(" ", strip=True).split())
+                    photo_url = f"{LA_BASE}/fotos/{pid}"
+                    out.append((pid, pname, photo_url))
+            except Exception:
+                pass
+            return out
+
+        with ThreadPoolExecutor(max_workers=8) as pool:
+            for plist in pool.map(_fetch_roster, list(teams_map.values())):
+                for pid, pname, purl in plist:
+                    player_roster_meta[pid] = {"full_name": pname, "photo_url": purl}
+    finally:
+        client.close()
+
+    teams_out = [{k: v for k, v in t.items() if k != "roster_url"} for t in teams_map.values()]
+    return teams_out, player_roster_meta
+
+
+def fetch_la_2026_matches() -> list[FixtureMatch]:
+    """Descarga los partidos finalizados de Liga Argentina en 2026."""
+    client = httpx.Client(headers=DEFAULT_HEADERS, timeout=25.0, follow_redirects=True)
+    seen_urls: set[str] = set()
+    matches: list[FixtureMatch] = []
+    try:
+        # La temporada 2026/27 tiene partidos Oct-Dic 2026; consultamos todo 2026 por mes
+        for month in range(1, 13):
+            d1 = f"2026-{month:02d}-01"
+            d2 = f"2026-{month:02d}-28" if month == 2 else (f"2026-{month:02d}-30" if month in (4, 6, 9, 11) else f"2026-{month:02d}-31")
+            r = client.get(LA_FIXTURE_URL, params={"handler": "ProximosPartidos", "fechaInicio": d1, "fechaFin": d2})
+            if r.status_code != 200:
+                continue
+            soup = BeautifulSoup(r.text, "lxml")
+            for tr in soup.select("tr"):
+                m_link = tr.select_one("a[href*='/partido/']")
+                if not m_link:
+                    continue
+                m_url = urljoin(LA_BASE, m_link["href"])
+                if m_url in seen_urls:
+                    continue
+
+                # Deduplicar equipos manteniendo orden local vs visitante
+                t_entries: list[tuple[int, str]] = []
+                seen_tid: set[int] = set()
+                for a in tr.select("a[href*='/equipo/']"):
+                    tm = re.search(r"/equipo/\d+/(\d+)/", a.get("href", ""))
+                    if not tm:
+                        continue
+                    tid = int(tm.group(1))
+                    txt = a.get_text(" ", strip=True).upper()
+                    if tid not in seen_tid:
+                        seen_tid.add(tid)
+                        t_entries.append((tid, txt))
+                    elif txt and not t_entries[-1][1]:
+                        t_entries[-1] = (tid, txt)
+                if len(t_entries) < 2:
+                    continue
+
+                cells = [c.get_text(" ", strip=True) for c in tr.select("td")]
+                scores = [int(c) for c in cells if c.isdigit() and 20 <= int(c) <= 180]
+                if len(scores) < 2:
+                    continue
+                h_score, a_score = scores[0], scores[1]
+                date_str = next((c for c in cells if re.search(r"\d{2}/\d{2}/\d{4}", c)), f"2026-{month:02d}-01")
+                m_date = re.search(r"(\d{2})/(\d{2})/(\d{4})", date_str)
+                iso_date = f"{m_date.group(3)}-{m_date.group(2)}-{m_date.group(1)}" if m_date else f"2026-{month:02d}-01"
+
+                seen_urls.add(m_url)
+                gid = f"la_{len(matches) + 1:04d}"
+                matches.append(FixtureMatch(
+                    game_id=gid,
+                    home_team_id=t_entries[0][0],
+                    home_team_name=t_entries[0][1] or f"Equipo {t_entries[0][0]}",
+                    away_team_id=t_entries[1][0],
+                    away_team_name=t_entries[1][1] or f"Equipo {t_entries[1][0]}",
+                    home_score=h_score,
+                    away_score=a_score,
+                    game_date=iso_date,
+                    venue="",
+                    status="finished",
+                    match_url=m_url,
+                ))
+    finally:
+        client.close()
+    return matches
+
+
+def run_la_ingest() -> None:
+    LA_DATA_DIR.mkdir(parents=True, exist_ok=True)
+    print("[1/3] Descargando equipos, escudos y fotos (/roster) de La Liga Argentina...")
+    teams_out, roster_meta = fetch_la_teams_and_photos()
+    print(f"    -> {len(teams_out)} equipos | {len(roster_meta)} fotos de jugadores en roster")
+
+    print("[2/3] Descargando fixture 2026 de La Liga Argentina...")
+    matches = fetch_la_2026_matches()
+    print(f"    -> {len(matches)} partidos finalizados encontrados en 2026")
+
+    def _fetch_one(m: FixtureMatch) -> tuple[FixtureMatch, dict[str, Any]]:
+        sc = LigaFederalScraper(delay_seconds=0.05)
+        try:
+            return m, sc.fetch_match_details(m)
+        except Exception as exc:
+            print(f"    ! Error en {m.game_id}: {exc}")
+            return m, {"box_scores": [], "play_by_play": [], "shots": []}
+        finally:
+            sc.close()
+
+    print("[3/3] Procesando box scores, play-by-play, quintetos y mapas de tiro...")
+    with ThreadPoolExecutor(max_workers=12) as pool:
+        results = list(pool.map(_fetch_one, matches))
+
+    all_players: dict[int, dict[str, Any]] = {}
+    pbp_player_names: dict[str, str] = {}
+    team_stats_rows: list[dict[str, Any]] = []
+    player_stats_rows: list[dict[str, Any]] = []
+    shots_rows: list[dict[str, Any]] = []
+    lineup_stints_rows: list[dict[str, Any]] = []
+    deep_metrics_rows: list[dict[str, Any]] = []
+    games_rows: list[dict[str, Any]] = []
+
+    for match, details in results:
+        box = details.get("box_scores", [])
+        if not box:
+            continue
+        shots_rows.extend(details.get("shots", []))
+        pbp = details.get("play_by_play", [])
+        jersey_map: dict[tuple[int, int], tuple[int, str]] = {}
+        for ev in pbp:
+            if ev.get("player_id") and ev.get("player_name"):
+                pbp_player_names[str(ev["player_id"])] = ev["player_name"]
+                if ev.get("team_id") and ev.get("jersey_number", -1) >= 0:
+                    jersey_map[(int(ev["team_id"]), int(ev["jersey_number"]))] = (
+                        int(ev["player_id"]),
+                        str(ev["player_name"]),
+                    )
+
+        games_rows.append({
+            "id": match.game_id,
+            "game_date": match.game_date,
+            "venue": match.venue,
+            "home_team_id": match.home_team_id,
+            "home_team_name": match.home_team_name,
+            "away_team_id": match.away_team_id,
+            "away_team_name": match.away_team_name,
+            "home_score": match.home_score,
+            "away_score": match.away_score,
+            "match_url": match.match_url,
+        })
+
+        by_team: dict[int, list[dict[str, Any]]] = defaultdict(list)
+        for row in box:
+            mapped = jersey_map.get((int(row["team_id"]), int(row["jersey_number"])))
+            if mapped:
+                row["player_id"] = mapped[0]
+                row["full_name"] = mapped[1]
+            by_team[int(row["team_id"])].append(row)
+            pid = int(row["player_id"])
+            rmeta = roster_meta.get(pid, {})
+            all_players[pid] = {
+                "id": pid,
+                "full_name": rmeta.get("full_name") or row["full_name"],
+                "photo_url": rmeta.get("photo_url") or f"{LA_BASE}/fotos/{pid}",
+                "team_id": int(row["team_id"]),
+                "jersey_number": row["jersey_number"],
+                "position_group": None,
+            }
+
+        home_players = by_team.get(match.home_team_id, [])
+        away_players = by_team.get(match.away_team_id, [])
+        if not home_players or not away_players:
+            continue
+
+        h_score = match.home_score if match.home_score is not None else sum(p["pts"] for p in home_players)
+        a_score = match.away_score if match.away_score is not None else sum(p["pts"] for p in away_players)
+        home_agg = _aggregate_team_box(home_players, match.home_team_id, h_score, a_score, True, match.away_team_id)
+        away_agg = _aggregate_team_box(away_players, match.away_team_id, a_score, h_score, False, match.home_team_id)
+
+        home_adv = compute_team_advanced_metrics(home_agg, away_agg)
+        away_adv = compute_team_advanced_metrics(away_agg, home_agg)
+        team_stats_rows.append({"game_id": match.game_id, **home_agg, **home_adv})
+        team_stats_rows.append({"game_id": match.game_id, **away_agg, **away_adv})
+
+        for p in home_players:
+            padv = compute_player_advanced_metrics(p, home_agg, away_agg)
+            player_stats_rows.append({"game_id": match.game_id, "player_id": p["player_id"], "team_id": p["team_id"], "starter": p["starter"], "seconds_played": p["seconds_played"], "pts": p["pts"], "fg2_made": p["fg2_made"], "fg2_att": p["fg2_att"], "fg3_made": p["fg3_made"], "fg3_att": p["fg3_att"], "ft_made": p["ft_made"], "ft_att": p["ft_att"], "orb": p["orb"], "drb": p["drb"], "trb": p["trb"], "ast": p["ast"], "stl": p["stl"], "blk": p["blk"], "tov": p["tov"], "pf": p["pf"], "pfd": p["pfd"], "plus_minus": p["plus_minus"], "val": p["val"], **padv})
+        for p in away_players:
+            padv = compute_player_advanced_metrics(p, away_agg, home_agg)
+            player_stats_rows.append({"game_id": match.game_id, "player_id": p["player_id"], "team_id": p["team_id"], "starter": p["starter"], "seconds_played": p["seconds_played"], "pts": p["pts"], "fg2_made": p["fg2_made"], "fg2_att": p["fg2_att"], "fg3_made": p["fg3_made"], "fg3_att": p["fg3_att"], "ft_made": p["ft_made"], "ft_att": p["ft_att"], "orb": p["orb"], "drb": p["drb"], "trb": p["trb"], "ast": p["ast"], "stl": p["stl"], "blk": p["blk"], "tov": p["tov"], "pf": p["pf"], "pfd": p["pfd"], "plus_minus": p["plus_minus"], "val": p["val"], **padv})
+
+        if pbp:
+            deep = extract_pbp_deep_metrics(pbp, match.game_id, match.home_team_id, match.away_team_id, shots=details.get("shots", []))
+            if deep:
+                deep_metrics_rows.append(deep)
+            lineup_stints_rows.extend(reconstruct_lineup_stints(pbp, game_id=match.game_id, home_team_id=match.home_team_id, away_team_id=match.away_team_id))
+
+    for pid, pinfo in all_players.items():
+        if str(pid) in pbp_player_names and not roster_meta.get(pid):
+            pinfo["full_name"] = pbp_player_names[str(pid)]
+
+    files = {
+        "teams.json": teams_out,
+        "players.json": list(all_players.values()),
+        "games_meta.json": games_rows,
+        "team_game_stats.json": team_stats_rows,
+        "player_game_stats.json": player_stats_rows,
+        "team_deep_metrics.json": deep_metrics_rows,
+        "shots.json": shots_rows,
+        "lineup_stints.json": lineup_stints_rows,
+    }
+    for fname, obj in files.items():
+        (LA_DATA_DIR / fname).write_text(json.dumps(obj, ensure_ascii=False, indent=2), encoding="utf-8")
+    print(f"Ingesta Liga Argentina lista en {LA_DATA_DIR}: {len(games_rows)} partidos, {len(all_players)} jugadores, {len(shots_rows)} tiros, {len(lineup_stints_rows)} stints.")
+
+
+if __name__ == "__main__":
+    run_la_ingest()

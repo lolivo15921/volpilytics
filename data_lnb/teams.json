@@ -1,0 +1,164 @@
+[
+  {
+    "id": 115240,
+    "name": "ARGENTINO (J)",
+    "slug": "argentino-j",
+    "conference": "Liga Nacional",
+    "logo_url": "https://www.laliganacional.com.ar/escudos/1932/115240",
+    "is_client": false,
+    "is_tracked": true
+  },
+  {
+    "id": 112793,
+    "name": "ATENAS (C)",
+    "slug": "atenas-c",
+    "conference": "Liga Nacional",
+    "logo_url": "https://www.laliganacional.com.ar/escudos/1498/112793",
+    "is_client": false,
+    "is_tracked": true
+  },
+  {
+    "id": 114735,
+    "name": "BOCA",
+    "slug": "boca",
+    "conference": "Liga Nacional",
+    "logo_url": "https://www.laliganacional.com.ar/escudos/19/114735",
+    "is_client": false,
+    "is_tracked": true
+  },
+  {
+    "id": 112566,
+    "name": "FERRO",
+    "slug": "ferro",
+    "conference": "Liga Nacional",
+    "logo_url": "https://www.laliganacional.com.ar/escudos/46/112566",
+    "is_client": false,
+    "is_tracked": true
+  },
+  {
+    "id": 112553,
+    "name": "GIMNASIA (CR)",
+    "slug": "gimnasia-cr",
+    "conference": "Liga Nacional",
+    "logo_url": "https://www.laliganacional.com.ar/escudos/1474/112553",
+    "is_client": false,
+    "is_tracked": true
+  },
+  {
+    "id": 114628,
+    "name": "INDEPENDIENTE (O)",
+    "slug": "independiente-o",
+    "conference": "Liga Nacional",
+    "logo_url": "https://www.laliganacional.com.ar/escudos/2025/114628",
+    "is_client": false,
+    "is_tracked": true
+  },
+  {
+    "id": 112809,
+    "name": "INSTITUTO",
+    "slug": "instituto",
+    "conference": "Liga Nacional",
+    "logo_url": "https://www.laliganacional.com.ar/escudos/1790/112809",
+    "is_client": false,
+    "is_tracked": true
+  },
+  {
+    "id": 114763,
+    "name": "LA UNION FSA",
+    "slug": "la-union-fsa",
+    "conference": "Liga Nacional",
+    "logo_url": "https://www.laliganacional.com.ar/escudos/1541/114763",
+    "is_client": false,
+    "is_tracked": true
+  },
+  {
+    "id": 112600,
+    "name": "LANÚS",
+    "slug": "lanus",
+    "conference": "Liga Nacional",
+    "logo_url": "https://www.laliganacional.com.ar/escudos/63/112600",
+    "is_client": false,
+    "is_tracked": true
+  },
+  {
+    "id": 113652,
+    "name": "OBERÁ",
+    "slug": "obera",
+    "conference": "Liga Nacional",
+    "logo_url": "https://www.laliganacional.com.ar/escudos/2305/113652",
+    "is_client": false,
+    "is_tracked": true
+  },
+  {
+    "id": 113870,
+    "name": "OLIMPICO (LB)",
+    "slug": "olimpico-lb",
+    "conference": "Liga Nacional",
+    "logo_url": "https://www.laliganacional.com.ar/escudos/1882/113870",
+    "is_client": false,
+    "is_tracked": true
+  },
+  {
+    "id": 114902,
+    "name": "PEÑAROL (MDP)",
+    "slug": "penarol-mdp",
+    "conference": "Liga Nacional",
+    "logo_url": "https://www.laliganacional.com.ar/escudos/2376/114902",
+    "is_client": false,
+    "is_tracked": true
+  },
+  {
+    "id": 112549,
+    "name": "PLATENSE",
+    "slug": "platense",
+    "conference": "Liga Nacional",
+    "logo_url": "https://www.laliganacional.com.ar/escudos/80/112549",
+    "is_client": false,
+    "is_tracked": true
+  },
+  {
+    "id": 112657,
+    "name": "QUIMSA",
+    "slug": "quimsa",
+    "conference": "Liga Nacional",
+    "logo_url": "https://www.laliganacional.com.ar/escudos/1869/112657",
+    "is_client": false,
+    "is_tracked": true
+  },
+  {
+    "id": 114607,
+    "name": "RACING (CH)",
+    "slug": "racing-ch",
+    "conference": "Liga Nacional",
+    "logo_url": "https://www.laliganacional.com.ar/escudos/1992/114607",
+    "is_client": false,
+    "is_tracked": true
+  },
+  {
+    "id": 114561,
+    "name": "REGATAS (C)",
+    "slug": "regatas-c",
+    "conference": "Liga Nacional",
+    "logo_url": "https://www.laliganacional.com.ar/escudos/1424/114561",
+    "is_client": false,
+    "is_tracked": true
+  },
+  {
+    "id": 113373,
+    "name": "SAN LORENZO",
+    "slug": "san-lorenzo",
+    "conference": "Liga Nacional",
+    "logo_url": "https://www.laliganacional.com.ar/escudos/88/113373",
+    "is_client": false,
+    "is_tracked": true
+  },
+  {
+    "id": 113546,
+    "name": "SAN MARTÍN (C)",
+    "slug": "san-martin-c",
+    "conference": "Liga Nacional",
+    "logo_url": "https://www.laliganacional.com.ar/escudos/1426/113546",
+    "is_client": false,
+    "is_tracked": true
+  }
+]
