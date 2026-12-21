@@ -2084,7 +2084,7 @@
     "full_name": "ROSSI, TOMAS",
     "photo_url": "https://www.laliganacional.com.ar/fotos/429703",
     "team_id": 114733,
-    "jersey_number": 3,
+    "jersey_number": 30,
     "position_group": null
   },
   {
@@ -2876,7 +2876,7 @@
     "full_name": "PORTELA, AUGUSTO",
     "photo_url": "https://www.laliganacional.com.ar/fotos/386705",
     "team_id": 113317,
-    "jersey_number": 13,
+    "jersey_number": 11,
     "position_group": null
   },
   {
@@ -4388,7 +4388,7 @@
     "full_name": "ROSSI, JONAS",
     "photo_url": "https://www.laliganacional.com.ar/fotos/152774",
     "team_id": 114733,
-    "jersey_number": 30,
+    "jersey_number": 3,
     "position_group": null
   },
   {
@@ -4660,7 +4660,7 @@
     "full_name": "MENNICHELLI, P.",
     "photo_url": "https://www.laliganacional.com.ar/fotos/186343756653804",
     "team_id": 114919,
-    "jersey_number": 7,
+    "jersey_number": 4,
     "position_group": null
   },
   {
@@ -4941,6 +4941,102 @@
     "photo_url": "https://www.laliganacional.com.ar/fotos/151984098510499",
     "team_id": 112548,
     "jersey_number": 13,
+    "position_group": null
+  },
+  {
+    "id": 339737,
+    "full_name": "PERTICARARI, VALENTINO",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/339737",
+    "team_id": 112530,
+    "jersey_number": 13,
+    "position_group": null
+  },
+  {
+    "id": 91640828277614,
+    "full_name": "LADO, B.",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/91640828277614",
+    "team_id": 113317,
+    "jersey_number": 14,
+    "position_group": null
+  },
+  {
+    "id": 95010084880407,
+    "full_name": "RUEDA, L.",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/95010084880407",
+    "team_id": 114369,
+    "jersey_number": 21,
+    "position_group": null
+  },
+  {
+    "id": 12255056217813,
+    "full_name": "LLANEZA, G.",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/12255056217813",
+    "team_id": 113230,
+    "jersey_number": 2,
+    "position_group": null
+  },
+  {
+    "id": 427486,
+    "full_name": "SANZ, FACUNDO NICOLAS",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/427486",
+    "team_id": 113230,
+    "jersey_number": 15,
+    "position_group": null
+  },
+  {
+    "id": 340570,
+    "full_name": "MARCOS, MIRKO",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/340570",
+    "team_id": 112530,
+    "jersey_number": 13,
+    "position_group": null
+  },
+  {
+    "id": 158451204082754,
+    "full_name": "YEGROS, E.",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/158451204082754",
+    "team_id": 114689,
+    "jersey_number": 4,
+    "position_group": null
+  },
+  {
+    "id": 29700548820621,
+    "full_name": "LEMME, N.",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/29700548820621",
+    "team_id": 114733,
+    "jersey_number": 4,
+    "position_group": null
+  },
+  {
+    "id": 388702,
+    "full_name": "SALAZAR, LAUTARO GABRIEL",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/388702",
+    "team_id": 112545,
+    "jersey_number": 32,
+    "position_group": null
+  },
+  {
+    "id": 67413382667551,
+    "full_name": "CASTRO, J.",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/67413382667551",
+    "team_id": 112811,
+    "jersey_number": 23,
+    "position_group": null
+  },
+  {
+    "id": 394656,
+    "full_name": "MARTINA , DANTE ANTONIO",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/394656",
+    "team_id": 114446,
+    "jersey_number": 34,
+    "position_group": null
+  },
+  {
+    "id": 57824348783506,
+    "full_name": "SANZ, M.",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/57824348783506",
+    "team_id": 113230,
+    "jersey_number": 9,
     "position_group": null
   }
 ]

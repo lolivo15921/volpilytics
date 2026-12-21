@@ -1044,7 +1044,7 @@
     "full_name": "MARTINEZ VARELA, NICOLAS DHARMA",
     "photo_url": "https://www.laliganacional.com.ar/fotos/426284",
     "team_id": 112657,
-    "jersey_number": 30,
+    "jersey_number": 20,
     "position_group": null
   },
   {
@@ -2765,6 +2765,46 @@
     "photo_url": "https://www.laliganacional.com.ar/fotos/113050933485751",
     "team_id": 114902,
     "jersey_number": 33,
+    "position_group": null
+  },
+  {
+    "id": 146791256712990,
+    "full_name": "WHELAN, G.",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/146791256712990",
+    "team_id": 112809,
+    "jersey_number": 5,
+    "position_group": null
+  },
+  {
+    "id": 130468922648348,
+    "full_name": "BONO, J.",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/130468922648348",
+    "team_id": 114628,
+    "jersey_number": 15,
+    "position_group": null
+  },
+  {
+    "id": 54629312869489,
+    "full_name": "PEREZ, L.",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/54629312869489",
+    "team_id": 113870,
+    "jersey_number": 4,
+    "position_group": null
+  },
+  {
+    "id": 70691223301728,
+    "full_name": "BALBO, G.",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/70691223301728",
+    "team_id": 112553,
+    "jersey_number": 88,
+    "position_group": null
+  },
+  {
+    "id": 248821950847447,
+    "full_name": "ALMOZNI, J.",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/248821950847447",
+    "team_id": 114561,
+    "jersey_number": 9,
     "position_group": null
   }
 ]

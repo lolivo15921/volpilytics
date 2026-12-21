@@ -5,8 +5,7 @@
     "slug": "el-ceibo-(san-francisco)",
     "conference": "Centro A",
     "is_client": false,
-    "is_tracked": true,
-    "logo_url": "https://argentina.basketball/escudos/2039/94813"
+    "is_tracked": true
   },
   {
     "id": 95125,
@@ -14,8 +13,7 @@
     "slug": "unión-central-(villa-maría)",
     "conference": "Centro A",
     "is_client": false,
-    "is_tracked": true,
-    "logo_url": "https://argentina.basketball/escudos/2056/95125"
+    "is_tracked": true
   },
   {
     "id": 95525,
@@ -23,8 +21,7 @@
     "slug": "matienzo",
     "conference": "Centro A",
     "is_client": false,
-    "is_tracked": true,
-    "logo_url": "https://argentina.basketball/escudos/1794/95525"
+    "is_tracked": true
   },
   {
     "id": 94789,
@@ -32,8 +29,7 @@
     "slug": "sparta-(villa-maría)",
     "conference": "Centro A",
     "is_client": false,
-    "is_tracked": true,
-    "logo_url": "https://argentina.basketball/escudos/2051/94789"
+    "is_tracked": true
   },
   {
     "id": 95443,
@@ -41,8 +37,7 @@
     "slug": "urquiza-(san-juan)",
     "conference": "Centro A",
     "is_client": false,
-    "is_tracked": true,
-    "logo_url": "https://argentina.basketball/escudos/1763/95443"
+    "is_tracked": true
   },
   {
     "id": 94903,
@@ -50,8 +45,7 @@
     "slug": "banda-norte-(rio-iv)",
     "conference": "Centro A",
     "is_client": false,
-    "is_tracked": true,
-    "logo_url": "https://argentina.basketball/escudos/2037/94903"
+    "is_tracked": true
   },
   {
     "id": 94591,
@@ -59,8 +53,7 @@
     "slug": "unión-(oncativo)",
     "conference": "Centro A",
     "is_client": false,
-    "is_tracked": true,
-    "logo_url": "https://argentina.basketball/escudos/2023/94591"
+    "is_tracked": true
   },
   {
     "id": 95538,
@@ -68,8 +61,7 @@
     "slug": "sanjustino-(san-justo)",
     "conference": "Centro B",
     "is_client": false,
-    "is_tracked": true,
-    "logo_url": "https://argentina.basketball/escudos/1909/95538"
+    "is_tracked": true
   },
   {
     "id": 100161,
@@ -77,8 +69,7 @@
     "slug": "union-y-juventud-(bandera)",
     "conference": "Centro B",
     "is_client": false,
-    "is_tracked": true,
-    "logo_url": "https://argentina.basketball/escudos/2961/100161"
+    "is_tracked": true
   },
   {
     "id": 95699,
@@ -86,8 +77,7 @@
     "slug": "almagro-(esperanza)",
     "conference": "Centro B",
     "is_client": false,
-    "is_tracked": true,
-    "logo_url": "https://argentina.basketball/escudos/2784/95699"
+    "is_tracked": true
   },
   {
     "id": 102555,
@@ -95,8 +85,7 @@
     "slug": "maria-juana",
     "conference": "Centro B",
     "is_client": false,
-    "is_tracked": true,
-    "logo_url": "https://argentina.basketball/escudos/1688/102555"
+    "is_tracked": true
   },
   {
     "id": 95592,
@@ -104,8 +93,7 @@
     "slug": "atl.-tostado",
     "conference": "Centro B",
     "is_client": false,
-    "is_tracked": true,
-    "logo_url": "https://argentina.basketball/escudos/1649/95592"
+    "is_tracked": true
   },
   {
     "id": 96201,
@@ -113,8 +101,7 @@
     "slug": "atl.-sastre",
     "conference": "Centro B",
     "is_client": false,
-    "is_tracked": true,
-    "logo_url": "https://argentina.basketball/escudos/1692/96201"
+    "is_tracked": true
   },
   {
     "id": 94884,
@@ -122,8 +109,7 @@
     "slug": "atl.-rafaela",
     "conference": "Centro B",
     "is_client": false,
-    "is_tracked": true,
-    "logo_url": "https://argentina.basketball/escudos/1661/94884"
+    "is_tracked": true
   },
   {
     "id": 95184,
@@ -131,8 +117,7 @@
     "slug": "alma-jrs.-(esperanza)",
     "conference": "Centro B",
     "is_client": false,
-    "is_tracked": true,
-    "logo_url": "https://argentina.basketball/escudos/1888/95184"
+    "is_tracked": true
   },
   {
     "id": 94788,
@@ -140,8 +125,7 @@
     "slug": "urquiza-(santa-elena)",
     "conference": "Litoral A",
     "is_client": false,
-    "is_tracked": true,
-    "logo_url": "https://argentina.basketball/escudos/1387/94788"
+    "is_tracked": true
   },
   {
     "id": 95607,
@@ -149,8 +133,7 @@
     "slug": "rivadavia-jrs.-(santa-fe)",
     "conference": "Litoral A",
     "is_client": false,
-    "is_tracked": true,
-    "logo_url": "https://argentina.basketball/escudos/1908/95607"
+    "is_tracked": true
   },
   {
     "id": 95018,
@@ -158,8 +141,7 @@
     "slug": "sionista-(parana)",
     "conference": "Litoral A",
     "is_client": false,
-    "is_tracked": true,
-    "logo_url": "https://argentina.basketball/escudos/1525/95018"
+    "is_tracked": true
   },
   {
     "id": 95258,
@@ -167,8 +149,7 @@
     "slug": "recreativo-(parana)",
     "conference": "Litoral A",
     "is_client": false,
-    "is_tracked": true,
-    "logo_url": "https://argentina.basketball/escudos/1450/95258"
+    "is_tracked": true
   },
   {
     "id": 94768,
@@ -176,8 +157,7 @@
     "slug": "gimnasia-(santa-fe)",
     "conference": "Litoral A",
     "is_client": false,
-    "is_tracked": true,
-    "logo_url": "https://argentina.basketball/escudos/1900/94768"
+    "is_tracked": true
   },
   {
     "id": 95561,
@@ -185,8 +165,7 @@
     "slug": "la-armonia-(colon)",
     "conference": "Litoral A",
     "is_client": false,
-    "is_tracked": true,
-    "logo_url": "https://argentina.basketball/escudos/1415/95561"
+    "is_tracked": true
   },
   {
     "id": 95221,
@@ -194,8 +173,7 @@
     "slug": "quique-(parana)",
     "conference": "Litoral A",
     "is_client": false,
-    "is_tracked": true,
-    "logo_url": "https://argentina.basketball/escudos/1506/95221"
+    "is_tracked": true
   },
   {
     "id": 95219,
@@ -203,8 +181,7 @@
     "slug": "temperley-(rosario)",
     "conference": "Litoral B",
     "is_client": false,
-    "is_tracked": true,
-    "logo_url": "https://argentina.basketball/escudos/1776/95219"
+    "is_tracked": true
   },
   {
     "id": 97019,
@@ -212,8 +189,7 @@
     "slug": "olimpia-(venado-tuerto)",
     "conference": "Litoral B",
     "is_client": false,
-    "is_tracked": true,
-    "logo_url": "https://argentina.basketball/escudos/1930/97019"
+    "is_tracked": true
   },
   {
     "id": 95266,
@@ -221,8 +197,7 @@
     "slug": "rosario-central",
     "conference": "Litoral B",
     "is_client": false,
-    "is_tracked": true,
-    "logo_url": "https://argentina.basketball/escudos/1740/95266"
+    "is_tracked": true
   },
   {
     "id": 94805,
@@ -230,8 +205,7 @@
     "slug": "gimnasia-(rosario)",
     "conference": "Litoral B",
     "is_client": false,
-    "is_tracked": true,
-    "logo_url": "https://argentina.basketball/escudos/1751/94805"
+    "is_tracked": true
   },
   {
     "id": 96283,
@@ -239,8 +213,7 @@
     "slug": "san-martín-(marcos-juárez)",
     "conference": "Litoral B",
     "is_client": false,
-    "is_tracked": true,
-    "logo_url": "https://argentina.basketball/escudos/2063/96283"
+    "is_tracked": true
   },
   {
     "id": 95673,
@@ -248,8 +221,7 @@
     "slug": "argentino-(marcos-juárez)",
     "conference": "Litoral B",
     "is_client": false,
-    "is_tracked": true,
-    "logo_url": "https://argentina.basketball/escudos/2062/95673"
+    "is_tracked": true
   },
   {
     "id": 94695,
@@ -257,8 +229,7 @@
     "slug": "náutico-(rosario)",
     "conference": "Litoral B",
     "is_client": false,
-    "is_tracked": true,
-    "logo_url": "https://argentina.basketball/escudos/1758/94695"
+    "is_tracked": true
   },
   {
     "id": 94568,
@@ -266,8 +237,7 @@
     "slug": "caza-y-pesca",
     "conference": "Metro A",
     "is_client": false,
-    "is_tracked": true,
-    "logo_url": "https://argentina.basketball/escudos/120/94568"
+    "is_tracked": true
   },
   {
     "id": 94659,
@@ -275,8 +245,7 @@
     "slug": "pinocho",
     "conference": "Metro A",
     "is_client": false,
-    "is_tracked": true,
-    "logo_url": "https://argentina.basketball/escudos/79/94659"
+    "is_tracked": true
   },
   {
     "id": 94536,
@@ -284,8 +253,7 @@
     "slug": "sp.-escobar",
     "conference": "Metro A",
     "is_client": false,
-    "is_tracked": true,
-    "logo_url": "https://argentina.basketball/escudos/2330/94536"
+    "is_tracked": true
   },
   {
     "id": 94377,
@@ -293,8 +261,7 @@
     "slug": "estudiantil-porteño",
     "conference": "Metro A",
     "is_client": false,
-    "is_tracked": true,
-    "logo_url": "https://argentina.basketball/escudos/43/94377"
+    "is_tracked": true
   },
   {
     "id": 94514,
@@ -302,8 +269,7 @@
     "slug": "los-indios-(moreno)",
     "conference": "Metro A",
     "is_client": false,
-    "is_tracked": true,
-    "logo_url": "https://argentina.basketball/escudos/66/94514"
+    "is_tracked": true
   },
   {
     "id": 95565,
@@ -311,8 +277,7 @@
     "slug": "jose-hernandez",
     "conference": "Metro A",
     "is_client": false,
-    "is_tracked": true,
-    "logo_url": "https://argentina.basketball/escudos/62/95565"
+    "is_tracked": true
   },
   {
     "id": 95193,
@@ -320,8 +285,7 @@
     "slug": "san-miguel",
     "conference": "Metro A",
     "is_client": false,
-    "is_tracked": true,
-    "logo_url": "https://argentina.basketball/escudos/89/95193"
+    "is_tracked": true
   },
   {
     "id": 95598,
@@ -329,8 +293,7 @@
     "slug": "san-andres",
     "conference": "Metro A",
     "is_client": false,
-    "is_tracked": true,
-    "logo_url": "https://argentina.basketball/escudos/40/95598"
+    "is_tracked": true
   },
   {
     "id": 94689,
@@ -338,8 +301,7 @@
     "slug": "tres-de-febrero",
     "conference": "Metro B",
     "is_client": false,
-    "is_tracked": true,
-    "logo_url": "https://argentina.basketball/escudos/101/94689"
+    "is_tracked": true
   },
   {
     "id": 94593,
@@ -347,8 +309,7 @@
     "slug": "independiente-(avellaneda)",
     "conference": "Metro B",
     "is_client": false,
-    "is_tracked": true,
-    "logo_url": "https://argentina.basketball/escudos/58/94593"
+    "is_tracked": true
   },
   {
     "id": 94911,
@@ -356,8 +317,7 @@
     "slug": "apv",
     "conference": "Metro B",
     "is_client": false,
-    "is_tracked": true,
-    "logo_url": "https://argentina.basketball/escudos/9/94911"
+    "is_tracked": true
   },
   {
     "id": 95073,
@@ -365,8 +325,7 @@
     "slug": "midland",
     "conference": "Metro B",
     "is_client": false,
-    "is_tracked": true,
-    "logo_url": "https://argentina.basketball/escudos/70/95073"
+    "is_tracked": true
   },
   {
     "id": 95244,
@@ -374,8 +333,7 @@
     "slug": "alejandro-korn",
     "conference": "Metro B",
     "is_client": false,
-    "is_tracked": true,
-    "logo_url": "https://argentina.basketball/escudos/2289/95244"
+    "is_tracked": true
   },
   {
     "id": 94881,
@@ -383,8 +341,7 @@
     "slug": "gevp",
     "conference": "Metro B",
     "is_client": false,
-    "is_tracked": true,
-    "logo_url": "https://argentina.basketball/escudos/51/94881"
+    "is_tracked": true
   },
   {
     "id": 95033,
@@ -392,8 +349,7 @@
     "slug": "nautico-hacoaj",
     "conference": "Metro B",
     "is_client": false,
-    "is_tracked": true,
-    "logo_url": "https://argentina.basketball/escudos/53/95033"
+    "is_tracked": true
   },
   {
     "id": 94966,
@@ -401,8 +357,7 @@
     "slug": "cepa",
     "conference": "Metro B",
     "is_client": false,
-    "is_tracked": true,
-    "logo_url": "https://argentina.basketball/escudos/209/94966"
+    "is_tracked": true
   },
   {
     "id": 94687,
@@ -410,8 +365,7 @@
     "slug": "river",
     "conference": "Metro C",
     "is_client": false,
-    "is_tracked": true,
-    "logo_url": "https://argentina.basketball/escudos/85/94687"
+    "is_tracked": true
   },
   {
     "id": 94542,
@@ -419,8 +373,7 @@
     "slug": "pte.-derqui",
     "conference": "Metro C",
     "is_client": false,
-    "is_tracked": true,
-    "logo_url": "https://argentina.basketball/escudos/2324/94542"
+    "is_tracked": true
   },
   {
     "id": 94641,
@@ -428,8 +381,7 @@
     "slug": "sp.-pilar",
     "conference": "Metro C",
     "is_client": false,
-    "is_tracked": true,
-    "logo_url": "https://argentina.basketball/escudos/2331/94641"
+    "is_tracked": true
   },
   {
     "id": 95499,
@@ -437,8 +389,7 @@
     "slug": "casa-(padua)",
     "conference": "Metro C",
     "is_client": false,
-    "is_tracked": true,
-    "logo_url": "https://argentina.basketball/escudos/86/95499"
+    "is_tracked": true
   },
   {
     "id": 94876,
@@ -446,8 +397,7 @@
     "slug": "gimnasia-(ituzaingo)",
     "conference": "Metro C",
     "is_client": false,
-    "is_tracked": true,
-    "logo_url": "https://argentina.basketball/escudos/49/94876"
+    "is_tracked": true
   },
   {
     "id": 95539,
@@ -455,8 +405,7 @@
     "slug": "claridad",
     "conference": "Metro C",
     "is_client": false,
-    "is_tracked": true,
-    "logo_url": "https://argentina.basketball/escudos/28/95539"
+    "is_tracked": true
   },
   {
     "id": 95558,
@@ -464,8 +413,7 @@
     "slug": "moron",
     "conference": "Metro C",
     "is_client": false,
-    "is_tracked": true,
-    "logo_url": "https://argentina.basketball/escudos/72/95558"
+    "is_tracked": true
   },
   {
     "id": 95011,
@@ -473,8 +421,7 @@
     "slug": "unión-vecinal-(munro)",
     "conference": "Metro C",
     "is_client": false,
-    "is_tracked": true,
-    "logo_url": "https://argentina.basketball/escudos/118/95011"
+    "is_tracked": true
   },
   {
     "id": 94678,
@@ -482,8 +429,7 @@
     "slug": "mitre-(posadas)",
     "conference": "NEA",
     "is_client": false,
-    "is_tracked": true,
-    "logo_url": "https://argentina.basketball/escudos/1725/94678"
+    "is_tracked": true
   },
   {
     "id": 95351,
@@ -491,8 +437,7 @@
     "slug": "hindu-(resistencia)",
     "conference": "NEA",
     "is_client": false,
-    "is_tracked": true,
-    "logo_url": "https://argentina.basketball/escudos/1838/95351"
+    "is_tracked": true
   },
   {
     "id": 95562,
@@ -500,8 +445,7 @@
     "slug": "san-lorenzo-(monte-caseros)",
     "conference": "NEA",
     "is_client": false,
-    "is_tracked": true,
-    "logo_url": "https://argentina.basketball/escudos/1488/95562"
+    "is_tracked": true
   },
   {
     "id": 94396,
@@ -509,8 +453,7 @@
     "slug": "tokio-(posadas)",
     "conference": "NEA",
     "is_client": false,
-    "is_tracked": true,
-    "logo_url": "https://argentina.basketball/escudos/1563/94396"
+    "is_tracked": true
   },
   {
     "id": 97391,
@@ -518,8 +461,7 @@
     "slug": "hercules-(charata)",
     "conference": "NEA",
     "is_client": false,
-    "is_tracked": true,
-    "logo_url": "https://argentina.basketball/escudos/1841/97391"
+    "is_tracked": true
   },
   {
     "id": 95679,
@@ -527,8 +469,7 @@
     "slug": "capri-(posadas)",
     "conference": "NEA",
     "is_client": false,
-    "is_tracked": true,
-    "logo_url": "https://argentina.basketball/escudos/1568/95679"
+    "is_tracked": true
   },
   {
     "id": 95660,
@@ -536,8 +477,7 @@
     "slug": "cultural-(santa-sylvina)",
     "conference": "NEA",
     "is_client": false,
-    "is_tracked": true,
-    "logo_url": "https://argentina.basketball/escudos/1845/95660"
+    "is_tracked": true
   },
   {
     "id": 96085,
@@ -545,8 +485,7 @@
     "slug": "don-bosco-(resistencia)",
     "conference": "NEA",
     "is_client": false,
-    "is_tracked": true,
-    "logo_url": "https://argentina.basketball/escudos/1829/96085"
+    "is_tracked": true
   },
   {
     "id": 95593,
@@ -554,8 +493,7 @@
     "slug": "regatas-(resistencia)",
     "conference": "NEA",
     "is_client": false,
-    "is_tracked": true,
-    "logo_url": "https://argentina.basketball/escudos/1833/95593"
+    "is_tracked": true
   },
   {
     "id": 97257,
@@ -563,8 +501,7 @@
     "slug": "cordoba-(corrientes)",
     "conference": "NEA",
     "is_client": false,
-    "is_tracked": true,
-    "logo_url": "https://argentina.basketball/escudos/1406/97257"
+    "is_tracked": true
   },
   {
     "id": 95548,
@@ -572,8 +509,7 @@
     "slug": "el-carmen-(jujuy)",
     "conference": "NOA",
     "is_client": false,
-    "is_tracked": true,
-    "logo_url": "https://argentina.basketball/escudos/3033/95548"
+    "is_tracked": true
   },
   {
     "id": 94930,
@@ -581,8 +517,7 @@
     "slug": "belgrano-(tucuman)",
     "conference": "NOA",
     "is_client": false,
-    "is_tracked": true,
-    "logo_url": "https://argentina.basketball/escudos/1555/94930"
+    "is_tracked": true
   },
   {
     "id": 95503,
@@ -590,8 +525,7 @@
     "slug": "talleres-(tafí-viejo)",
     "conference": "NOA",
     "is_client": false,
-    "is_tracked": true,
-    "logo_url": "https://argentina.basketball/escudos/1561/95503"
+    "is_tracked": true
   },
   {
     "id": 96310,
@@ -599,8 +533,7 @@
     "slug": "concepcion-(tucumán)",
     "conference": "NOA",
     "is_client": false,
-    "is_tracked": true,
-    "logo_url": "https://argentina.basketball/escudos/2506/96310"
+    "is_tracked": true
   },
   {
     "id": 95547,
@@ -608,8 +541,7 @@
     "slug": "red-star-(catamarca)",
     "conference": "NOA",
     "is_client": false,
-    "is_tracked": true,
-    "logo_url": "https://argentina.basketball/escudos/1609/95547"
+    "is_tracked": true
   },
   {
     "id": 96131,
@@ -617,8 +549,7 @@
     "slug": "asoc.-mitre-(tucumán)",
     "conference": "NOA",
     "is_client": false,
-    "is_tracked": true,
-    "logo_url": "https://argentina.basketball/escudos/1553/96131"
+    "is_tracked": true
   },
   {
     "id": 95594,
@@ -626,8 +557,7 @@
     "slug": "9-de-julio-(salta)",
     "conference": "NOA",
     "is_client": false,
-    "is_tracked": true,
-    "logo_url": "https://argentina.basketball/escudos/2212/95594"
+    "is_tracked": true
   },
   {
     "id": 95694,
@@ -635,8 +565,7 @@
     "slug": "montmartre",
     "conference": "NOA",
     "is_client": false,
-    "is_tracked": true,
-    "logo_url": "https://argentina.basketball/escudos/1611/95694"
+    "is_tracked": true
   },
   {
     "id": 95488,
@@ -644,8 +573,7 @@
     "slug": "ferro-(gral.-pico)",
     "conference": "Sudeste A",
     "is_client": false,
-    "is_tracked": true,
-    "logo_url": "https://argentina.basketball/escudos/1444/95488"
+    "is_tracked": true
   },
   {
     "id": 95228,
@@ -653,8 +581,7 @@
     "slug": "all-boys-(santa-rosa)",
     "conference": "Sudeste A",
     "is_client": false,
-    "is_tracked": true,
-    "logo_url": "https://argentina.basketball/escudos/1504/95228"
+    "is_tracked": true
   },
   {
     "id": 95218,
@@ -662,8 +589,7 @@
     "slug": "independiente-(gral.-pico)",
     "conference": "Sudeste A",
     "is_client": false,
-    "is_tracked": true,
-    "logo_url": "https://argentina.basketball/escudos/1446/95218"
+    "is_tracked": true
   },
   {
     "id": 95570,
@@ -671,8 +597,7 @@
     "slug": "racing-(olavarría)",
     "conference": "Sudeste A",
     "is_client": false,
-    "is_tracked": true,
-    "logo_url": "https://argentina.basketball/escudos/2229/95570"
+    "is_tracked": true
   },
   {
     "id": 95909,
@@ -680,8 +605,7 @@
     "slug": "independiente-(tandil)",
     "conference": "Sudeste A",
     "is_client": false,
-    "is_tracked": true,
-    "logo_url": "https://argentina.basketball/escudos/2132/95909"
+    "is_tracked": true
   },
   {
     "id": 95635,
@@ -689,8 +613,7 @@
     "slug": "estudiantes-(olavarria)",
     "conference": "Sudeste A",
     "is_client": false,
-    "is_tracked": true,
-    "logo_url": "https://argentina.basketball/escudos/2228/95635"
+    "is_tracked": true
   },
   {
     "id": 94439,
@@ -698,8 +621,7 @@
     "slug": "belgrano-(san-nicolas)",
     "conference": "Sudeste B",
     "is_client": false,
-    "is_tracked": true,
-    "logo_url": "https://argentina.basketball/escudos/2145/94439"
+    "is_tracked": true
   },
   {
     "id": 94349,
@@ -707,8 +629,7 @@
     "slug": "regatas-(san-nicolas)",
     "conference": "Sudeste B",
     "is_client": false,
-    "is_tracked": true,
-    "logo_url": "https://argentina.basketball/escudos/2149/94349"
+    "is_tracked": true
   },
   {
     "id": 95500,
@@ -716,8 +637,7 @@
     "slug": "somisa-(san-nicolás)",
     "conference": "Sudeste B",
     "is_client": false,
-    "is_tracked": true,
-    "logo_url": "https://argentina.basketball/escudos/2177/95500"
+    "is_tracked": true
   },
   {
     "id": 95252,
@@ -725,8 +645,7 @@
     "slug": "estudiantes-(la-plata)",
     "conference": "Sudeste B",
     "is_client": false,
-    "is_tracked": true,
-    "logo_url": "https://argentina.basketball/escudos/2419/95252"
+    "is_tracked": true
   },
   {
     "id": 95300,
@@ -734,8 +653,7 @@
     "slug": "atenas-(la-plata)",
     "conference": "Sudeste B",
     "is_client": false,
-    "is_tracked": true,
-    "logo_url": "https://argentina.basketball/escudos/2406/95300"
+    "is_tracked": true
   },
   {
     "id": 96327,
@@ -743,8 +661,7 @@
     "slug": "atl.-pilar",
     "conference": "Sudeste B",
     "is_client": false,
-    "is_tracked": true,
-    "logo_url": "https://argentina.basketball/escudos/2320/96327"
+    "is_tracked": true
   },
   {
     "id": 96206,
@@ -752,8 +669,7 @@
     "slug": "san-fernando",
     "conference": "Sudeste B",
     "is_client": false,
-    "is_tracked": true,
-    "logo_url": "https://argentina.basketball/escudos/87/96206"
+    "is_tracked": true
   },
   {
     "id": 95670,
@@ -761,8 +677,7 @@
     "slug": "ciudad-campana",
     "conference": "Sudeste B",
     "is_client": false,
-    "is_tracked": true,
-    "logo_url": "https://argentina.basketball/escudos/2327/95670"
+    "is_tracked": true
   },
   {
     "id": 95504,
@@ -770,8 +685,7 @@
     "slug": "pérfora-(plaza-huincul)",
     "conference": "Sur",
     "is_client": false,
-    "is_tracked": true,
-    "logo_url": "https://argentina.basketball/escudos/1513/95504"
+    "is_tracked": true
   },
   {
     "id": 94545,
@@ -779,8 +693,7 @@
     "slug": "independiente-(neuquén)",
     "conference": "Sur",
     "is_client": false,
-    "is_tracked": true,
-    "logo_url": "https://argentina.basketball/escudos/1510/94545"
+    "is_tracked": true
   },
   {
     "id": 96378,
@@ -788,8 +701,7 @@
     "slug": "centro-español-(plottier)",
     "conference": "Sur",
     "is_client": false,
-    "is_tracked": true,
-    "logo_url": "https://argentina.basketball/escudos/1515/96378"
+    "is_tracked": true
   },
   {
     "id": 96178,
@@ -797,8 +709,7 @@
     "slug": "plottier",
     "conference": "Sur",
     "is_client": false,
-    "is_tracked": true,
-    "logo_url": "https://argentina.basketball/escudos/1517/96178"
+    "is_tracked": true
   },
   {
     "id": 95186,
@@ -806,8 +717,7 @@
     "slug": "pacífico-(neuquén)",
     "conference": "Sur",
     "is_client": false,
-    "is_tracked": true,
-    "logo_url": "https://argentina.basketball/escudos/1511/95186"
+    "is_tracked": true
   },
   {
     "id": 95154,
@@ -815,8 +725,7 @@
     "slug": "atl.-regina",
     "conference": "Sur",
     "is_client": false,
-    "is_tracked": true,
-    "logo_url": "https://argentina.basketball/escudos/2171/95154"
+    "is_tracked": true
   },
   {
     "id": 95027,
@@ -824,8 +733,7 @@
     "slug": "dep.-roca",
     "conference": "Sur",
     "is_client": false,
-    "is_tracked": true,
-    "logo_url": "https://argentina.basketball/escudos/2172/95027"
+    "is_tracked": true
   },
   {
     "id": 97153,
@@ -833,7 +741,6 @@
     "slug": "petrolero-(plaza-huincul)",
     "conference": "Sur",
     "is_client": false,
-    "is_tracked": true,
-    "logo_url": "https://argentina.basketball/escudos/1512/97153"
+    "is_tracked": true
   }
 ]

@@ -1,222 +1,152 @@
 [
   {
     "id": "lnb_up_0001",
-    "game_date": "2026-12-18T20:05:00",
-    "venue": "",
-    "home_team_id": 112809,
-    "home_team_name": "INSTITUTO",
-    "away_team_id": 112549,
-    "away_team_name": "PLATENSE",
-    "match_url": "https://www.laliganacional.com.ar/laliga/partido/v2kPQ__2vS-b_-OETlPx8_U3Z-BEVY1jP1Az4801lzK3IXRJHvfKK3UA==/instituto-vs-platense"
-  },
-  {
-    "id": "lnb_up_0002",
-    "game_date": "2026-12-18T21:00:00",
-    "venue": "",
-    "home_team_id": 113652,
-    "home_team_name": "OBERÁ",
-    "away_team_id": 112657,
-    "away_team_name": "QUIMSA",
-    "match_url": "https://www.laliganacional.com.ar/laliga/partido/v2nHBe1TdX5iK8V_uIEvGit0qgbUeN8WlET3T_KzjkmgeviqWErMI2Ig==/obera-vs-quimsa"
-  },
-  {
-    "id": "lnb_up_0003",
-    "game_date": "2026-12-18T21:00:00",
-    "venue": "",
-    "home_team_id": 114607,
-    "home_team_name": "RACING (CH)",
-    "away_team_id": 113373,
-    "away_team_name": "SAN LORENZO",
-    "match_url": "https://www.laliganacional.com.ar/laliga/partido/v2SIKGBwL9A-Ols_BjuHO6zHViEWpMesbY0RDaiqe58OBexnmcL314cA==/racing-ch-vs-san-lorenzo"
-  },
-  {
-    "id": "lnb_up_0004",
-    "game_date": "2026-12-18T21:30:00",
-    "venue": "",
-    "home_team_id": 114561,
-    "home_team_name": "REGATAS (C)",
-    "away_team_id": 114628,
-    "away_team_name": "INDEPENDIENTE (O)",
-    "match_url": "https://www.laliganacional.com.ar/laliga/partido/v28T8C5MptF-AFvSpVXpYDmssLpIq8JoBfni8BC0uZHTLwJSZM9XboVg==/regatas-c-vs-independiente-o"
-  },
-  {
-    "id": "lnb_up_0005",
-    "game_date": "2026-12-19T11:30:00",
-    "venue": "",
-    "home_team_id": 113870,
-    "home_team_name": "OLIMPICO (LB)",
-    "away_team_id": 112553,
-    "away_team_name": "GIMNASIA (CR)",
-    "match_url": "https://www.laliganacional.com.ar/laliga/partido/v222aSexRcYJbHleEKuPzPQI3sq5cV_CjK41nZkxOICjAWqufO6qdySw==/olimpico-lb-vs-gimnasia-cr"
-  },
-  {
-    "id": "lnb_up_0006",
-    "game_date": "2026-12-20T20:30:00",
-    "venue": "",
-    "home_team_id": 112793,
-    "home_team_name": "ATENAS (C)",
-    "away_team_id": 112549,
-    "away_team_name": "PLATENSE",
-    "match_url": "https://www.laliganacional.com.ar/laliga/partido/v2UT0Ff68QGmBFAW68217p_7w_ZtejZfitWT7Lyx42Yj8HnussrWRHkQ==/atenas-c-vs-platense"
-  },
-  {
-    "id": "lnb_up_0007",
-    "game_date": "2026-12-20T21:00:00",
-    "venue": "",
-    "home_team_id": 114561,
-    "home_team_name": "REGATAS (C)",
-    "away_team_id": 114763,
-    "away_team_name": "LA UNION FSA",
-    "match_url": "https://www.laliganacional.com.ar/laliga/partido/v2nTzrLcb5Rq_L305VSTrOTrkKHszX0YvNQc-9AwH3rLQrpDACO0XlcQ==/regatas-c-vs-la-union-fsa"
-  },
-  {
-    "id": "lnb_up_0008",
     "game_date": "2026-12-21T20:05:00",
     "venue": "",
     "home_team_id": 114735,
     "home_team_name": "BOCA",
     "away_team_id": 112566,
     "away_team_name": "FERRO",
-    "match_url": "https://www.laliganacional.com.ar/laliga/partido/v2HRQ2xGoy11yv9aISBXdSSGVocCDZ6ja6CyaGoyROQcWRcnWNN7c_rA==/boca-vs-ferro"
+    "match_url": "https://www.laliganacional.com.ar/laliga/partido/v20ddpHBVh0a0ilKjoktcsPPrcydcuni8uA-DvvKKaENqSpoGD3P7pzg==/boca-vs-ferro"
   },
   {
-    "id": "lnb_up_0009",
+    "id": "lnb_up_0002",
     "game_date": "2026-12-21T21:30:00",
     "venue": "",
     "home_team_id": 112657,
     "home_team_name": "QUIMSA",
     "away_team_id": 112553,
     "away_team_name": "GIMNASIA (CR)",
-    "match_url": "https://www.laliganacional.com.ar/laliga/partido/v2s_GWnqJ1MNqXiQyaOFwxBWzXZKEhcIuguONrw81IF_k9JXThsk0Sng==/quimsa-vs-gimnasia-cr"
+    "match_url": "https://www.laliganacional.com.ar/laliga/partido/v2d8Sb7atVE_O32aL0S3YUpOBvNe55VWsUXR1BodryV3knALjKSvuWMw==/quimsa-vs-gimnasia-cr"
   },
   {
-    "id": "lnb_up_0010",
+    "id": "lnb_up_0003",
     "game_date": "2026-12-22T21:00:00",
     "venue": "",
     "home_team_id": 114628,
     "home_team_name": "INDEPENDIENTE (O)",
     "away_team_id": 112549,
     "away_team_name": "PLATENSE",
-    "match_url": "https://www.laliganacional.com.ar/laliga/partido/v2zVWZBl93yoZIXhdcNWobDPFfQo1eZwDoZAeCEQyWz9iROqPI-pH7Ag==/independiente-o-vs-platense"
+    "match_url": "https://www.laliganacional.com.ar/laliga/partido/v2WHjVUHpd4Cnf4i1zPXP9KJkqQeDf0ig1k6ZNpmf79EVSBA0JfUv50w==/independiente-o-vs-platense"
   },
   {
-    "id": "lnb_up_0011",
+    "id": "lnb_up_0004",
     "game_date": "2026-12-22T21:00:00",
     "venue": "",
     "home_team_id": 114902,
     "home_team_name": "PEÑAROL (MDP)",
     "away_team_id": 115240,
     "away_team_name": "ARGENTINO (J)",
-    "match_url": "https://www.laliganacional.com.ar/laliga/partido/v2xRCQ3Ebyx4BlesOBOYMTK_sOWNHC3tGS4iY5n95Bu7HfDfPpKTVMSA==/penarol-mdp-vs-argentino-j"
+    "match_url": "https://www.laliganacional.com.ar/laliga/partido/v27JBqu54w5wfWs1zDv-5TfCehUzJqDd2bpv9MHN1H8JxMoKB_z_ufNg==/penarol-mdp-vs-argentino-j"
   },
   {
-    "id": "lnb_up_0012",
+    "id": "lnb_up_0005",
     "game_date": "2026-12-22T21:30:00",
     "venue": "",
     "home_team_id": 113546,
     "home_team_name": "SAN MARTÍN (C)",
     "away_team_id": 114763,
     "away_team_name": "LA UNION FSA",
-    "match_url": "https://www.laliganacional.com.ar/laliga/partido/v2d0XX5TqBKHyaqIPp3jSIkm9CY3n3aAJKtPTHCjlBi-MX3aGNWSyRPw==/san-martin-c-vs-la-union-fsa"
+    "match_url": "https://www.laliganacional.com.ar/laliga/partido/v2Bwt0p-GKfed_D3-TqWTxdzuINlWcXzrk65hqegA5KfAW06ix-i7hZw==/san-martin-c-vs-la-union-fsa"
   },
   {
-    "id": "lnb_up_0013",
+    "id": "lnb_up_0006",
     "game_date": "2026-12-22T22:05:00",
     "venue": "",
     "home_team_id": 112600,
     "home_team_name": "LANÚS",
     "away_team_id": 113373,
     "away_team_name": "SAN LORENZO",
-    "match_url": "https://www.laliganacional.com.ar/laliga/partido/v2SQAHBqc8ARZmokjJbE9E-9gKKxO0MGoQVAK4GMVBvWHzAC7gLBO3rA==/lanus-vs-san-lorenzo"
+    "match_url": "https://www.laliganacional.com.ar/laliga/partido/v2S2HdFReq-hbEMB_fKzBfyMVVMPGUIBYSD20dBiEc07c_lukOgN3nkQ==/lanus-vs-san-lorenzo"
   },
   {
-    "id": "lnb_up_0014",
+    "id": "lnb_up_0007",
     "game_date": "2026-12-27T21:00:00",
     "venue": "",
     "home_team_id": 114628,
     "home_team_name": "INDEPENDIENTE (O)",
     "away_team_id": 112793,
     "away_team_name": "ATENAS (C)",
-    "match_url": "https://www.laliganacional.com.ar/laliga/partido/v2W_aNhdE1oTxdha9tzHiCT3cnEkqOZOivD1VfKOuocIHqSWKR54xgBg==/independiente-o-vs-atenas-c"
+    "match_url": "https://www.laliganacional.com.ar/laliga/partido/v24VZbniRDNLZMOv-DohoI1EWABD7w--HdjYcbuUmCMMB-bv0OdKKoEQ==/independiente-o-vs-atenas-c"
   },
   {
-    "id": "lnb_up_0015",
+    "id": "lnb_up_0008",
     "game_date": "2026-12-27T21:00:00",
     "venue": "",
     "home_team_id": 113652,
     "home_team_name": "OBERÁ",
     "away_team_id": 114561,
     "away_team_name": "REGATAS (C)",
-    "match_url": "https://www.laliganacional.com.ar/laliga/partido/v2NAkhO_P4MiUlh05-IFsK1X5I2Wzf2rPeoYXi-VhTZMiwryrlhpGAxg==/obera-vs-regatas-c"
+    "match_url": "https://www.laliganacional.com.ar/laliga/partido/v2Ueptu2b5owMiArqOWZ39xEiWwZWESZ99qLoyfAWGTjSuvHdjKQXELg==/obera-vs-regatas-c"
   },
   {
-    "id": "lnb_up_0016",
+    "id": "lnb_up_0009",
     "game_date": "2026-12-27T22:05:00",
     "venue": "",
     "home_team_id": 113870,
     "home_team_name": "OLIMPICO (LB)",
     "away_team_id": 112657,
     "away_team_name": "QUIMSA",
-    "match_url": "https://www.laliganacional.com.ar/laliga/partido/v2HAWSoiOyaj-qR5FpiJX36Pj5M-r4rmV15OuoIgaUG5oh4ZlnnAPuGA==/olimpico-lb-vs-quimsa"
+    "match_url": "https://www.laliganacional.com.ar/laliga/partido/v2Tw8Svp8BqQ-6_4br11qntXL0j5ah9j1pQf6OTFjNARMJiyPAEzuVuQ==/olimpico-lb-vs-quimsa"
   },
   {
-    "id": "lnb_up_0017",
+    "id": "lnb_up_0010",
     "game_date": "2026-12-28T20:05:00",
     "venue": "",
     "home_team_id": 112566,
     "home_team_name": "FERRO",
     "away_team_id": 113373,
     "away_team_name": "SAN LORENZO",
-    "match_url": "https://www.laliganacional.com.ar/laliga/partido/v272rfzWHbvqdXP7xs7nU6brWtdXJmNXKq892r3ozzItZn2AfSFVUwjQ==/ferro-vs-san-lorenzo"
+    "match_url": "https://www.laliganacional.com.ar/laliga/partido/v2Mn3NLtJBz_oKFAY-nYkVZFBB4hoL_J-h_Sr6MK6XOKp0NKyZD3Yjkw==/ferro-vs-san-lorenzo"
   },
   {
-    "id": "lnb_up_0018",
+    "id": "lnb_up_0011",
     "game_date": "2026-12-28T21:00:00",
     "venue": "",
     "home_team_id": 114607,
     "home_team_name": "RACING (CH)",
     "away_team_id": 115240,
     "away_team_name": "ARGENTINO (J)",
-    "match_url": "https://www.laliganacional.com.ar/laliga/partido/v22I3v5hHkwUAq_VRc1FxZP9PVJ5PwpRvweL0unYsgReXvapeZgJ1yNg==/racing-ch-vs-argentino-j"
+    "match_url": "https://www.laliganacional.com.ar/laliga/partido/v2eVxzcjnfqaPLGJctvst_LnqP61RTPPawqVz_cNQ3NG9yt6zE7ecFzw==/racing-ch-vs-argentino-j"
   },
   {
-    "id": "lnb_up_0019",
+    "id": "lnb_up_0012",
     "game_date": "2026-12-28T22:05:00",
     "venue": "",
     "home_team_id": 112549,
     "home_team_name": "PLATENSE",
     "away_team_id": 114735,
     "away_team_name": "BOCA",
-    "match_url": "https://www.laliganacional.com.ar/laliga/partido/v2ebRcwxkt24ZmArzvz1eF5nqt3EwVT1lknGAr6d7Kyz9rXoPJIXqyog==/platense-vs-boca"
+    "match_url": "https://www.laliganacional.com.ar/laliga/partido/v2Ajt0emn_1q70uKkq_jpJVQoNhe9bwZwm-kVIxGsbc5oZBkkw5UECQg==/platense-vs-boca"
   },
   {
-    "id": "lnb_up_0020",
+    "id": "lnb_up_0013",
     "game_date": "2026-12-29T21:00:00",
     "venue": "",
     "home_team_id": 113652,
     "home_team_name": "OBERÁ",
     "away_team_id": 114763,
     "away_team_name": "LA UNION FSA",
-    "match_url": "https://www.laliganacional.com.ar/laliga/partido/v2iTfBHLM_XXKbEufJMBCIrHX7ENcoz8Nx3Iv4BunNKhD2-rvLELtbwA==/obera-vs-la-union-fsa"
+    "match_url": "https://www.laliganacional.com.ar/laliga/partido/v2MhLvUbC5nMqpJvLyV9ZSkQn0-19v5E-UFwU5mwMXInPPS9MaDm3HSA==/obera-vs-la-union-fsa"
   },
   {
-    "id": "lnb_up_0021",
+    "id": "lnb_up_0014",
     "game_date": "2026-12-29T21:00:00",
     "venue": "",
     "home_team_id": 112809,
     "home_team_name": "INSTITUTO",
     "away_team_id": 114628,
     "away_team_name": "INDEPENDIENTE (O)",
-    "match_url": "https://www.laliganacional.com.ar/laliga/partido/v2buivEjmj5fkI7em2kwfwd0bTNGhIiUF00CW_i_XkFReLj7v1nYvrxw==/instituto-vs-independiente-o"
+    "match_url": "https://www.laliganacional.com.ar/laliga/partido/v2m_9qD-66FO3LZ6eLfD-A7tIlrj0nZsBsW1DMkZurm3zcDmvECXkmEg==/instituto-vs-independiente-o"
   },
   {
-    "id": "lnb_up_0022",
+    "id": "lnb_up_0015",
     "game_date": "2026-12-29T22:05:00",
     "venue": "",
     "home_team_id": 113546,
     "home_team_name": "SAN MARTÍN (C)",
     "away_team_id": 114561,
     "away_team_name": "REGATAS (C)",
-    "match_url": "https://www.laliganacional.com.ar/laliga/partido/v2zvwdBgwKmOmHBxrYoJ8uR0l1vVog9lsKIrpdtmWalOhGTMjtTnpAPw==/san-martin-c-vs-regatas-c"
+    "match_url": "https://www.laliganacional.com.ar/laliga/partido/v2KVaQbh6NblhKneMEsiMtf9xh8Jx3DS_Y9InBkbolCxiIVdsFqsitdw==/san-martin-c-vs-regatas-c"
   }
 ]
