@@ -47,6 +47,12 @@ def run_daily_sync(max_games_per_run: int | None = None, only_tracked: bool = Fa
 
     try:
         print("[1/4] Sincronizando equipos y zonas oficiales (La Liga Federal)...")
+        existing_teams = load_json(DATA_DIR / "teams.json", [])
+        existing_logos = {int(t["id"]): t["logo_url"] for t in existing_teams if t.get("id") and t.get("logo_url")}
+        try:
+            logo_map = scraper.fetch_team_logos()
+        except Exception:
+            logo_map = {}
         conf_map = scraper.fetch_team_conferences()
         tracked_by_id = {t.team_id: t for t in TRACKED_TEAMS if t.team_id is not None}
         team_rows_map: dict[int, dict[str, Any]] = {}
@@ -59,6 +65,7 @@ def run_daily_sync(max_games_per_run: int | None = None, only_tracked: bool = Fa
                 "name": info["name"],
                 "slug": info["name"].lower().replace(" ", "-"),
                 "conference": conf_clean,
+                "logo_url": logo_map.get(tid) or existing_logos.get(tid, ""),
                 "is_client": t_cfg.is_client if t_cfg else False,
                 "is_tracked": True,
             }
@@ -70,13 +77,13 @@ def run_daily_sync(max_games_per_run: int | None = None, only_tracked: bool = Fa
                     "name": t.name,
                     "slug": t.name.lower().replace(" ", "-"),
                     "conference": "Metropolitana",
+                    "logo_url": logo_map.get(t.team_id) or existing_logos.get(t.team_id, ""),
                     "is_client": t.is_client,
                     "is_tracked": True,
                 }
         team_rows = list(team_rows_map.values())
         if storage.enabled:
             storage.upsert("teams", team_rows, on_conflict="id")
-        existing_teams = load_json(DATA_DIR / "teams.json", [])
         save_json(DATA_DIR / "teams.json", merge_rows(existing_teams, team_rows, lambda r: r["id"]))
 
         print("[2/4] Descargando fixture de La Liga Federal...")
