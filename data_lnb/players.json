@@ -1044,7 +1044,7 @@
     "full_name": "MARTINEZ VARELA, NICOLAS DHARMA",
     "photo_url": "https://www.laliganacional.com.ar/fotos/426284",
     "team_id": 112657,
-    "jersey_number": 20,
+    "jersey_number": 30,
     "position_group": null
   },
   {
@@ -2805,6 +2805,14 @@
     "photo_url": "https://www.laliganacional.com.ar/fotos/248821950847447",
     "team_id": 114561,
     "jersey_number": 9,
+    "position_group": null
+  },
+  {
+    "id": 201393595936564,
+    "full_name": "DINZA, Y.",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/201393595936564",
+    "team_id": 112553,
+    "jersey_number": 1,
     "position_group": null
   }
 ]
