@@ -7,46 +7,6 @@
     "home_team_name": "COMUNICACIONES",
     "away_team_id": 114446,
     "away_team_name": "SAN ISIDRO",
-    "match_url": "https://www.laliganacional.com.ar/laligaargentina/partido/v2ObfA4yXdbnENpv-PcdprglvEhylYApTnybHBoK1utfYRRN4JYcKvxA==/comunicaciones-vs-san-isidro"
-  },
-  {
-    "id": "la_up_0002",
-    "game_date": "2026-12-21T21:00:00",
-    "venue": "",
-    "home_team_id": 114897,
-    "home_team_name": "PROVINCIAL (R)",
-    "away_team_id": 114918,
-    "away_team_name": "PERGAMINO BASQUET",
-    "match_url": "https://www.laliganacional.com.ar/laligaargentina/partido/v2ej8UB34cPqSkOiskG7O2FupRSm1Cz0PIZ_nE3Urm4LG26n3abJzGPg==/provincial-r-vs-pergamino-basquet"
-  },
-  {
-    "id": "la_up_0003",
-    "game_date": "2026-12-21T21:00:00",
-    "venue": "",
-    "home_team_id": 114689,
-    "home_team_name": "DEP. VIEDMA",
-    "away_team_id": 113317,
-    "away_team_name": "CENTRAL ENTRERRIANO",
-    "match_url": "https://www.laliganacional.com.ar/laligaargentina/partido/v2NUW41c1MpLKkjZZeeUfEHmrt2nzSm6oTDHJl9pJ0fQKUt0eVjutSCA==/dep-viedma-vs-central-entrerriano"
-  },
-  {
-    "id": "la_up_0004",
-    "game_date": "2026-12-21T21:30:00",
-    "venue": "",
-    "home_team_id": 113655,
-    "home_team_name": "BARRIO PARQUE",
-    "away_team_id": 113545,
-    "away_team_name": "BOCHAS (CC)",
-    "match_url": "https://www.laliganacional.com.ar/laligaargentina/partido/v2vueuU_Q-gsHdMRSNVv521uHELu6njpJciL0EsH--t_K9KTWE6_Fctg==/barrio-parque-vs-bochas-cc"
-  },
-  {
-    "id": "la_up_0005",
-    "game_date": "2026-12-21T22:00:00",
-    "venue": "",
-    "home_team_id": 114142,
-    "home_team_name": "BARRIO JARDIN (T)",
-    "away_team_id": 114853,
-    "away_team_name": "EL CEIBO (SF)",
-    "match_url": "https://www.laliganacional.com.ar/laligaargentina/partido/v2jN2vwdYkjCc9uLjhG1A70vo9qkhQOoEWH9spSj9nF71dh0mT_G-F7w==/barrio-jardin-t-vs-el-ceibo-sf"
+    "match_url": "https://www.laliganacional.com.ar/laligaargentina/partido/v2Of44hU9TU_xd3z9szEeaXWzxle9wmOEOB2EEEZW441lYI4QpANOdYw==/comunicaciones-vs-san-isidro"
   }
 ]

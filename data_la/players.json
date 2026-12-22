@@ -5038,5 +5038,37 @@
     "team_id": 113230,
     "jersey_number": 9,
     "position_group": null
+  },
+  {
+    "id": 34970991608183,
+    "full_name": "SIMON, S.",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/34970991608183",
+    "team_id": 114897,
+    "jersey_number": 33,
+    "position_group": null
+  },
+  {
+    "id": 433372,
+    "full_name": "MORERA, MATIAS",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/433372",
+    "team_id": 114918,
+    "jersey_number": 6,
+    "position_group": null
+  },
+  {
+    "id": 214332697097240,
+    "full_name": "GONZALEZ, L.",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/214332697097240",
+    "team_id": 114689,
+    "jersey_number": 8,
+    "position_group": null
+  },
+  {
+    "id": 378760,
+    "full_name": "GUTIERREZ, DIEGO MARTIN",
+    "photo_url": "https://www.laliganacional.com.ar/fotos/378760",
+    "team_id": 114689,
+    "jersey_number": 15,
+    "position_group": null
   }
 ]
