@@ -1,0 +1,164 @@
+[
+  {
+    "id": 115241,
+    "name": "ARGENTINO (J)",
+    "slug": "argentino-j",
+    "conference": "Liga de Desarrollo",
+    "logo_url": "https://www.laliganacional.com.ar/escudos/1932/115241",
+    "is_client": false,
+    "is_tracked": true
+  },
+  {
+    "id": 113924,
+    "name": "ATENAS (C)",
+    "slug": "atenas-c",
+    "conference": "Liga de Desarrollo",
+    "logo_url": "https://www.laliganacional.com.ar/escudos/1498/113924",
+    "is_client": false,
+    "is_tracked": true
+  },
+  {
+    "id": 114736,
+    "name": "BOCA",
+    "slug": "boca",
+    "conference": "Liga de Desarrollo",
+    "logo_url": "https://www.laliganacional.com.ar/escudos/19/114736",
+    "is_client": false,
+    "is_tracked": true
+  },
+  {
+    "id": 114905,
+    "name": "FERRO",
+    "slug": "ferro",
+    "conference": "Liga de Desarrollo",
+    "logo_url": "https://www.laliganacional.com.ar/escudos/46/114905",
+    "is_client": false,
+    "is_tracked": true
+  },
+  {
+    "id": 112555,
+    "name": "GIMNASIA (CR)",
+    "slug": "gimnasia-cr",
+    "conference": "Liga de Desarrollo",
+    "logo_url": "https://www.laliganacional.com.ar/escudos/1474/112555",
+    "is_client": false,
+    "is_tracked": true
+  },
+  {
+    "id": 114714,
+    "name": "INDEPENDIENTE (O)",
+    "slug": "independiente-o",
+    "conference": "Liga de Desarrollo",
+    "logo_url": "https://www.laliganacional.com.ar/escudos/2025/114714",
+    "is_client": false,
+    "is_tracked": true
+  },
+  {
+    "id": 115088,
+    "name": "INSTITUTO",
+    "slug": "instituto",
+    "conference": "Liga de Desarrollo",
+    "logo_url": "https://www.laliganacional.com.ar/escudos/1790/115088",
+    "is_client": false,
+    "is_tracked": true
+  },
+  {
+    "id": 114764,
+    "name": "LA UNION FSA.",
+    "slug": "la-union-fsa",
+    "conference": "Liga de Desarrollo",
+    "logo_url": "https://www.laliganacional.com.ar/escudos/1541/114764",
+    "is_client": false,
+    "is_tracked": true
+  },
+  {
+    "id": 112601,
+    "name": "LANÚS",
+    "slug": "lanus",
+    "conference": "Liga de Desarrollo",
+    "logo_url": "https://www.laliganacional.com.ar/escudos/63/112601",
+    "is_client": false,
+    "is_tracked": true
+  },
+  {
+    "id": 113653,
+    "name": "OBERÁ",
+    "slug": "obera",
+    "conference": "Liga de Desarrollo",
+    "logo_url": "https://www.laliganacional.com.ar/escudos/2305/113653",
+    "is_client": false,
+    "is_tracked": true
+  },
+  {
+    "id": 113871,
+    "name": "OLIMPICO (LB)",
+    "slug": "olimpico-lb",
+    "conference": "Liga de Desarrollo",
+    "logo_url": "https://www.laliganacional.com.ar/escudos/1882/113871",
+    "is_client": false,
+    "is_tracked": true
+  },
+  {
+    "id": 114904,
+    "name": "PEÑAROL (MDP)",
+    "slug": "penarol-mdp",
+    "conference": "Liga de Desarrollo",
+    "logo_url": "https://www.laliganacional.com.ar/escudos/2376/114904",
+    "is_client": false,
+    "is_tracked": true
+  },
+  {
+    "id": 112550,
+    "name": "PLATENSE",
+    "slug": "platense",
+    "conference": "Liga de Desarrollo",
+    "logo_url": "https://www.laliganacional.com.ar/escudos/80/112550",
+    "is_client": false,
+    "is_tracked": true
+  },
+  {
+    "id": 113869,
+    "name": "QUIMSA",
+    "slug": "quimsa",
+    "conference": "Liga de Desarrollo",
+    "logo_url": "https://www.laliganacional.com.ar/escudos/1869/113869",
+    "is_client": false,
+    "is_tracked": true
+  },
+  {
+    "id": 114802,
+    "name": "RACING (CH)",
+    "slug": "racing-ch",
+    "conference": "Liga de Desarrollo",
+    "logo_url": "https://www.laliganacional.com.ar/escudos/1992/114802",
+    "is_client": false,
+    "is_tracked": true
+  },
+  {
+    "id": 114564,
+    "name": "REGATAS (C)",
+    "slug": "regatas-c",
+    "conference": "Liga de Desarrollo",
+    "logo_url": "https://www.laliganacional.com.ar/escudos/1424/114564",
+    "is_client": false,
+    "is_tracked": true
+  },
+  {
+    "id": 113374,
+    "name": "SAN LORENZO",
+    "slug": "san-lorenzo",
+    "conference": "Liga de Desarrollo",
+    "logo_url": "https://www.laliganacional.com.ar/escudos/88/113374",
+    "is_client": false,
+    "is_tracked": true
+  },
+  {
+    "id": 115053,
+    "name": "SAN MARTÍN (C)",
+    "slug": "san-martin-c",
+    "conference": "Liga de Desarrollo",
+    "logo_url": "https://www.laliganacional.com.ar/escudos/1426/115053",
+    "is_client": false,
+    "is_tracked": true
+  }
+]

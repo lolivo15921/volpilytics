@@ -1506,7 +1506,7 @@ def build_talar_analytics_html(
             if candidate.startswith("{") and candidate.endswith("}") and len(candidate) > 1000:
                 if single_file:
                     datasets_json = candidate
-                    for key in ("lnb", "argentina", "federal"):
+                    for key in ("lnb", "argentina", "desarrollo", "federal"):
                         if f'"{key}":' in candidate:
                             datasets[key] = True
                 else:
@@ -1533,6 +1533,15 @@ def build_talar_analytics_html(
                 "La Liga Argentina",
                 "Asociación de Clubes (AdC) · Temporada 2026",
                 logo_arg_uri,
+            )
+        ldd_dir = BASE_DIR / "data_ldd"
+        if (ldd_dir / "teams.json").exists():
+            datasets["desarrollo"] = _build_league_payload(
+                ldd_dir,
+                "desarrollo",
+                "Liga de Desarrollo",
+                "Liga Próximo (AdC) · Temporada 2026",
+                logo_lnb_uri,
             )
         datasets["federal"] = _build_league_payload(
             DATA_DIR,
@@ -1616,6 +1625,8 @@ def build_talar_analytics_html(
           <span>·</span>
           <span>La Liga Argentina</span>
           <span>·</span>
+          <span>Liga de Desarrollo</span>
+          <span>·</span>
           <span>La Liga Federal</span>
         </div>
       </div>
@@ -1637,7 +1648,7 @@ def build_talar_analytics_html(
             <h1 class="landing-title">Talar Analytics</h1>
           </div>
         </div>
-        <p class="landing-subtitle">Inteligencia deportiva, evaluación de rivales, mapas de tiro FIBA y scouting de mercado sobre las tres categorías del básquet argentino.</p>
+        <p class="landing-subtitle">Inteligencia deportiva, evaluación de rivales, mapas de tiro FIBA y scouting de mercado sobre las cuatro categorías del básquet argentino.</p>
       </div>
       <div id="landingLeagueCards" class="landing-cards"></div>
       <div class="landing-footnote">
@@ -1670,6 +1681,7 @@ def build_talar_analytics_html(
           <select id="globalLeagueSelect" class="pro-select league-select" onchange="onGlobalLeagueChange()" title="Cambiar torneo">
             {"<option value=\"lnb\">La Liga Nacional</option>" if "lnb" in datasets else ""}
             {"<option value=\"argentina\">La Liga Argentina</option>" if "argentina" in datasets else ""}
+            {"<option value=\"desarrollo\">Liga de Desarrollo</option>" if "desarrollo" in datasets else ""}
             <option value="federal">La Liga Federal</option>
           </select>
         </div>
@@ -2380,7 +2392,7 @@ def build_talar_analytics_html(
     <div class="qs-dialog" role="dialog" aria-label="Búsqueda rápida global">
       <div class="qs-input-row">
         <svg viewBox="0 0 24 24" class="qs-search-ico"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-        <input id="quickSearchInput" type="text" class="qs-input" placeholder="Buscar equipos o jugadores en LNB, Liga Argentina y Liga Federal..." autocomplete="off" oninput="renderQuickSearchResults()" onkeydown="onQuickSearchKeydown(event)" />
+        <input id="quickSearchInput" type="text" class="qs-input" placeholder="Buscar equipos o jugadores en LNB, Liga Argentina, LDD y Liga Federal..." autocomplete="off" oninput="renderQuickSearchResults()" onkeydown="onQuickSearchKeydown(event)" />
         <button class="qs-esc-btn" onclick="closeQuickSearch()">ESC</button>
       </div>
       <div id="quickSearchResults" class="qs-results"></div>

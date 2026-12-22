@@ -876,8 +876,8 @@ function hideDataLoading() {
 function getManifestKeys() {
   const m = typeof LEAGUE_MANIFEST !== 'undefined' ? LEAGUE_MANIFEST : {};
   const keys = Object.keys(m);
-  if (keys.length) return ['lnb', 'argentina', 'federal'].filter(k => m[k]);
-  return ['lnb', 'argentina', 'federal'].filter(k => typeof DATASETS !== 'undefined' && DATASETS[k]);
+  if (keys.length) return ['lnb', 'argentina', 'desarrollo', 'federal'].filter(k => m[k]);
+  return ['lnb', 'argentina', 'desarrollo', 'federal'].filter(k => typeof DATASETS !== 'undefined' && DATASETS[k]);
 }
 
 function getMissingLeagueKeys() {
@@ -957,7 +957,7 @@ async function ensurePhaseLoaded(leagueKey, phase, showUi = true) {
   return _phaseFetchMap[cacheKey];
 }
 
-async function ensureAllLeaguesLoaded(reasonMsg = 'Cargando las 3 ligas…') {
+async function ensureAllLeaguesLoaded(reasonMsg = 'Cargando las 4 ligas…') {
   const missing = getMissingLeagueKeys();
   if (!missing.length) return true;
   showDataLoading(reasonMsg);
@@ -3973,7 +3973,7 @@ function renderSimExplorer() {
   const sameRole = document.getElementById('simSameRole')?.checked ?? true;
   const crossLeague = document.getElementById('simCrossLeague')?.checked ?? false;
   if (crossLeague && getMissingLeagueKeys().length) {
-    ensureAllLeaguesLoaded('Cargando las 3 ligas para Jugadores Similares…').then(() => renderSimExplorer());
+    ensureAllLeaguesLoaded('Cargando las 4 ligas para Jugadores Similares…').then(() => renderSimExplorer());
     return;
   }
   const strictMode = document.getElementById('simStrictMode')?.checked ?? false;
@@ -5129,7 +5129,7 @@ function onFitCandidateInput(openList = true) {
   if (!openList) { box.classList.remove('open'); return; }
   const cross = document.getElementById('fitCrossLeague')?.checked ?? true;
   if (cross && getMissingLeagueKeys().length) {
-    ensureAllLeaguesLoaded('Cargando las 3 ligas para Encaje en Plantel…').then(() => onFitCandidateInput(true));
+    ensureAllLeaguesLoaded('Cargando las 4 ligas para Encaje en Plantel…').then(() => onFitCandidateInput(true));
     return;
   }
   const q = normText(input.value.trim());
@@ -5207,7 +5207,7 @@ function renderFitAnalyzer() {
   if (!out || !teamName) return;
   const cross = document.getElementById('fitCrossLeague')?.checked ?? true;
   if (cross && getMissingLeagueKeys().length) {
-    ensureAllLeaguesLoaded('Cargando las 3 ligas para Encaje en Plantel…').then(() => renderFitAnalyzer());
+    ensureAllLeaguesLoaded('Cargando las 4 ligas para Encaje en Plantel…').then(() => renderFitAnalyzer());
     return;
   }
   const teamObj = (DATA.teams_summary || []).find(t => t.team_name === teamName);
@@ -5428,12 +5428,12 @@ function renderQuickSearchResults() {
   if (!box || !inp) return;
   const q = normText(inp.value.trim());
 
-  const shortLeague = { lnb: 'LNB', argentina: 'Liga Arg.', federal: 'Federal' };
+  const shortLeague = { lnb: 'LNB', argentina: 'Liga Arg.', desarrollo: 'LDD', federal: 'Federal' };
   const teamHits = [];
   const playerHits = [];
 
   if (_searchIndexCache && getMissingLeagueKeys().length) {
-    const rankOrder = [state.leagueKey, 'lnb', 'argentina', 'federal'].filter((k, i, a) => k && a.indexOf(k) === i);
+    const rankOrder = [state.leagueKey, 'lnb', 'argentina', 'desarrollo', 'federal'].filter((k, i, a) => k && a.indexOf(k) === i);
     const byOrder = (a, b) => {
       const ia = rankOrder.indexOf(a.leagueKey);
       const ib = rankOrder.indexOf(b.leagueKey);
@@ -5456,7 +5456,7 @@ function renderQuickSearchResults() {
       if (playerHits.length >= 10) break;
     }
   } else {
-    const leagueOrder = [state.leagueKey, 'lnb', 'argentina', 'federal']
+    const leagueOrder = [state.leagueKey, 'lnb', 'argentina', 'desarrollo', 'federal']
       .filter((k, i, arr) => k && DATASETS[k] && arr.indexOf(k) === i);
     for (const lk of leagueOrder) {
       const ds = DATASETS[lk];

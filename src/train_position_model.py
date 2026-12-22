@@ -314,7 +314,7 @@ def main() -> None:
 
     # 2. Match en LNB, LA y Federal
     dataset_rows: list[dict[str, Any]] = []
-    for dname, lg_label in (("data_lnb", "LNB"), ("data_la", "LA"), ("data", "FED")):
+    for dname, lg_label in (("data_lnb", "LNB"), ("data_la", "LA"), ("data_ldd", "LDD"), ("data", "FED")):
         ddir = BASE_DIR / dname
         feats = _build_player_features(ddir)
         all_players = json.loads((ddir / "players.json").read_text(encoding="utf-8"))
