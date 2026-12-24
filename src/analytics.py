@@ -189,39 +189,11 @@ _POS_MODEL_CACHE: dict[str, Any] | None = None
 
 
 def predict_position_ml(feat: dict[str, float]) -> str | None:
-    """Predice Base / Exterior / Interior usando el ensamble Softmax L2 + Random Forest entrenado en LNB+LA."""
-    global _POS_MODEL_CACHE
-    if _POS_MODEL_CACHE is None:
-        import json
-        from src.config import DATA_DIR
-        mpath = DATA_DIR / "position_model.json"
-        _POS_MODEL_CACHE = json.loads(mpath.read_text(encoding="utf-8")) if mpath.exists() else {}
-    m = _POS_MODEL_CACHE
-    if not m or "features" not in m:
-        return None
-    x = np.array([float(feat.get(f, 0.0)) for f in m["features"]], dtype=float)
-    mean = np.array(m["mean"], dtype=float)
-    std = np.array(m["std"], dtype=float)
-    W = np.array(m["weights"], dtype=float)
-    b = np.array(m["bias"], dtype=float)
-    xz = (x - mean) / std
-    logits = xz @ W + b
-    logits -= logits.max()
-    p_sm = np.exp(logits)
-    p_sm /= p_sm.sum()
-    trees = m.get("trees") or []
-    if trees:
-        p_rf = np.zeros(len(m["classes"]), dtype=float)
-        for node in trees:
-            cur = node
-            while not cur["leaf"]:
-                cur = cur["l"] if x[cur["f"]] <= cur["thr"] else cur["r"]
-            p_rf += np.array(cur["probs"], dtype=float)
-        p_rf /= len(trees)
-        probs = 0.5 * p_sm + 0.5 * p_rf
-    else:
-        probs = p_sm
-    return str(m["classes"][int(np.argmax(probs))])
+    """Predice Base / Exterior / Interior usando el modelo v2 (o fallback legacy) desde data/position_model.json."""
+    from src.position_features import predict_position_cascade
+
+    pos, _conf, _src = predict_position_cascade(feat)
+    return pos
 
 
 def classify_player_archetype(

@@ -1,96 +1,2173 @@
 {
-  "250440808356967": "Base",
-  "126998": "Exterior",
-  "387729": "Interior",
-  "110905": "Interior",
-  "197824": "Interior",
-  "328738": "Base",
-  "379087": "Exterior",
-  "387189": "Base",
-  "386129": "Exterior",
-  "145006975404399": "Base",
-  "386063": "Interior",
-  "386026": "Exterior",
-  "382403": "Exterior",
-  "376858": "Base",
-  "269274044265608": "Base",
-  "386119": "Exterior",
-  "389343": "Base",
-  "210539": "Interior",
-  "153738": "Exterior",
-  "337551": "Interior",
-  "265975": "Interior",
-  "387007": "Base",
-  "175674": "Interior",
-  "386468": "Base",
-  "386291": "Interior",
-  "376735": "Interior",
-  "170174": "Interior",
-  "386253": "Exterior",
-  "386254": "Base",
-  "326003": "Exterior",
-  "148921621387619": "Exterior",
-  "329710": "Base",
-  "376287": "Exterior",
-  "84851476629072": "Base",
-  "387273": "Base",
-  "363245": "Exterior",
-  "222085717584447": "Interior",
-  "81803": "Interior",
-  "81666": "Exterior",
-  "386751": "Exterior",
-  "386001": "Interior",
-  "266073": "Exterior",
-  "129699780601444": "Exterior",
-  "402214": "Exterior",
-  "386510": "Interior",
-  "159244498899774": "Base",
-  "189638964429214": "Interior",
-  "386998": "Base",
-  "321987": "Base",
-  "373840": "Exterior",
-  "381445": "Interior",
-  "118092973733681": "Interior",
-  "387654": "Interior",
-  "391609": "Base",
-  "40738": "Interior",
-  "391077": "Exterior",
-  "16017405363502": "Base",
-  "279220678887622": "Exterior",
-  "230071407590674": "Interior",
-  "174129246104491": "Interior",
-  "163011590696159": "Base",
-  "169999112626275": "Exterior",
-  "86543": "Base",
-  "411845": "Exterior",
-  "411850": "Interior",
-  "409172": "Exterior",
-  "412366": "Interior",
-  "122163720499489": "Exterior",
-  "251777081972875": "Exterior",
-  "329788": "Exterior",
-  "154116": "Interior",
-  "417216": "Interior",
-  "417450": "Interior",
-  "417213": "Exterior",
-  "416796": "Exterior",
-  "103162901137673": "Base",
-  "28812801184573": "Base",
-  "417742": "Exterior",
-  "419326": "Interior",
-  "419214": "Base",
-  "268458041868141": "Exterior",
-  "70460963310015": "Exterior",
-  "419952": "Base",
-  "420546": "Exterior",
-  "420682": "Interior",
-  "76012939082164": "Exterior",
-  "314054": "Exterior",
-  "421072": "Base",
-  "421081": "Exterior",
-  "421229": "Exterior",
-  "421259": "Exterior",
-  "66150800066090": "Exterior",
-  "267264452178362": "Interior",
-  "186413858400790": "Base"
+  "11360": {
+    "position_group": null,
+    "allowed_groups": [
+      "Exterior",
+      "Interior"
+    ],
+    "pos_precision": "partial",
+    "pos_raw": "F",
+    "height_cm": 196,
+    "age": 33,
+    "norm_name": "mariano piaggio",
+    "lb_name": "Mariano Piaggio"
+  },
+  "14723": {
+    "position_group": "Base",
+    "allowed_groups": [
+      "Base"
+    ],
+    "pos_precision": "exact",
+    "pos_raw": "PG",
+    "height_cm": 185,
+    "age": 20,
+    "norm_name": "santiago juarez",
+    "lb_name": "Santiago Juarez"
+  },
+  "19237": {
+    "position_group": "Base",
+    "allowed_groups": [
+      "Base"
+    ],
+    "pos_precision": "exact",
+    "pos_raw": "PG",
+    "height_cm": 172,
+    "age": 21,
+    "norm_name": "matias diorio",
+    "lb_name": "Matias Diorio"
+  },
+  "40738": {
+    "position_group": "Interior",
+    "allowed_groups": [
+      "Interior"
+    ],
+    "pos_precision": "exact",
+    "pos_raw": "PF",
+    "height_cm": 205,
+    "age": 21,
+    "norm_name": "joaquin lopez",
+    "lb_name": "Joaquin Lopez"
+  },
+  "44791": {
+    "position_group": "Base",
+    "allowed_groups": [
+      "Base"
+    ],
+    "pos_precision": "exact",
+    "pos_raw": "PG",
+    "height_cm": 177,
+    "age": 27,
+    "norm_name": "juan martin bello",
+    "lb_name": "Juan Martin Bello"
+  },
+  "45567": {
+    "position_group": "Base",
+    "allowed_groups": [
+      "Base"
+    ],
+    "pos_precision": "exact",
+    "pos_raw": "PG",
+    "height_cm": 177,
+    "age": 27,
+    "norm_name": "juan martin bello",
+    "lb_name": "Juan Martin Bello"
+  },
+  "75614": {
+    "position_group": null,
+    "allowed_groups": [
+      "Base",
+      "Exterior"
+    ],
+    "pos_precision": "partial",
+    "pos_raw": "G",
+    "height_cm": 175,
+    "age": 30,
+    "norm_name": "ignacio romani",
+    "lb_name": "Ignacio Romani"
+  },
+  "81016": {
+    "position_group": "Exterior",
+    "allowed_groups": [
+      "Exterior"
+    ],
+    "pos_precision": "exact",
+    "pos_raw": "SF",
+    "height_cm": 187,
+    "age": 23,
+    "norm_name": "gino veronesi",
+    "lb_name": "Gino Veronesi"
+  },
+  "81666": {
+    "position_group": "Exterior",
+    "allowed_groups": [
+      "Exterior"
+    ],
+    "pos_precision": "exact",
+    "pos_raw": "G/F",
+    "height_cm": 193,
+    "age": 18,
+    "norm_name": "segundo lasarte",
+    "lb_name": "Segundo Lasarte"
+  },
+  "81803": {
+    "position_group": "Exterior",
+    "allowed_groups": [
+      "Exterior"
+    ],
+    "pos_precision": "exact",
+    "pos_raw": "G/F",
+    "height_cm": 192,
+    "age": 21,
+    "norm_name": "drazen sinigoj",
+    "lb_name": "Drazen Sinigoj"
+  },
+  "86543": {
+    "position_group": "Base",
+    "allowed_groups": [
+      "Base"
+    ],
+    "pos_precision": "exact",
+    "pos_raw": "PG",
+    "height_cm": 188,
+    "age": 24,
+    "norm_name": "santiago perez",
+    "lb_name": "Santiago Perez"
+  },
+  "87643": {
+    "position_group": null,
+    "allowed_groups": [
+      "Exterior",
+      "Interior"
+    ],
+    "pos_precision": "partial",
+    "pos_raw": "F",
+    "height_cm": 196,
+    "age": 19,
+    "norm_name": "federico bustos",
+    "lb_name": "Federico Bustos"
+  },
+  "105313": {
+    "position_group": null,
+    "allowed_groups": [
+      "Base",
+      "Exterior"
+    ],
+    "pos_precision": "partial",
+    "pos_raw": "G",
+    "height_cm": 185,
+    "age": 30,
+    "norm_name": "manuel rioyo",
+    "lb_name": "Manuel Rioyo"
+  },
+  "109197": {
+    "position_group": "Base",
+    "allowed_groups": [
+      "Base"
+    ],
+    "pos_precision": "exact",
+    "pos_raw": "PG",
+    "height_cm": 181,
+    "age": 26,
+    "norm_name": "antonio manera",
+    "lb_name": "Antonio Manera"
+  },
+  "109199": {
+    "position_group": "Exterior",
+    "allowed_groups": [
+      "Exterior"
+    ],
+    "pos_precision": "exact",
+    "pos_raw": "SG",
+    "height_cm": 190,
+    "age": 29,
+    "norm_name": "franco zalabardo",
+    "lb_name": "Franco Zalabardo"
+  },
+  "110905": {
+    "position_group": "Interior",
+    "allowed_groups": [
+      "Interior"
+    ],
+    "pos_precision": "exact",
+    "pos_raw": "PF",
+    "height_cm": 195,
+    "age": 37,
+    "norm_name": "nicolas ayala",
+    "lb_name": "Nicolas Ayala"
+  },
+  "126998": {
+    "position_group": "Exterior",
+    "allowed_groups": [
+      "Exterior"
+    ],
+    "pos_precision": "exact",
+    "pos_raw": "SF",
+    "height_cm": 197,
+    "age": 26,
+    "norm_name": "juan delon",
+    "lb_name": "Juan Delon"
+  },
+  "127410": {
+    "position_group": null,
+    "allowed_groups": [
+      "Base",
+      "Exterior"
+    ],
+    "pos_precision": "partial",
+    "pos_raw": "G",
+    "height_cm": 183,
+    "age": 21,
+    "norm_name": "gonzalo garcia",
+    "lb_name": "Gonzalo Garcia"
+  },
+  "131002": {
+    "position_group": "Base",
+    "allowed_groups": [
+      "Base"
+    ],
+    "pos_precision": "exact",
+    "pos_raw": "PG",
+    "height_cm": 178,
+    "age": 24,
+    "norm_name": "juan gonzalez",
+    "lb_name": "Juan Gonzalez"
+  },
+  "131843": {
+    "position_group": "Exterior",
+    "allowed_groups": [
+      "Exterior"
+    ],
+    "pos_precision": "exact",
+    "pos_raw": "SF",
+    "height_cm": 193,
+    "age": 29,
+    "norm_name": "adolfo garcia barros",
+    "lb_name": "Adolfo Garcia Barros"
+  },
+  "144020": {
+    "position_group": "Interior",
+    "allowed_groups": [
+      "Interior"
+    ],
+    "pos_precision": "exact",
+    "pos_raw": "PF",
+    "height_cm": 197,
+    "age": 18,
+    "norm_name": "gaston fredes",
+    "lb_name": "Gaston Fredes"
+  },
+  "146190": {
+    "position_group": null,
+    "allowed_groups": [
+      "Base",
+      "Exterior"
+    ],
+    "pos_precision": "partial",
+    "pos_raw": "G",
+    "height_cm": 188,
+    "age": 33,
+    "norm_name": "jose muruaga",
+    "lb_name": "Jose Muruaga"
+  },
+  "146269": {
+    "position_group": null,
+    "allowed_groups": [
+      "Exterior",
+      "Interior"
+    ],
+    "pos_precision": "partial",
+    "pos_raw": "F",
+    "height_cm": 196,
+    "age": 32,
+    "norm_name": "jeronimo solorzano",
+    "lb_name": "Jeronimo Solorzano"
+  },
+  "147211": {
+    "position_group": "Base",
+    "allowed_groups": [
+      "Base"
+    ],
+    "pos_precision": "exact",
+    "pos_raw": "PG",
+    "height_cm": 174,
+    "age": 18,
+    "norm_name": "martiniano ayusa",
+    "lb_name": "Martiniano Ayusa"
+  },
+  "147978": {
+    "position_group": null,
+    "allowed_groups": [
+      "Exterior",
+      "Interior"
+    ],
+    "pos_precision": "partial",
+    "pos_raw": "F",
+    "height_cm": 192,
+    "age": 29,
+    "norm_name": "juan stegmayer",
+    "lb_name": "Juan Stegmayer"
+  },
+  "148174": {
+    "position_group": "Interior",
+    "allowed_groups": [
+      "Interior"
+    ],
+    "pos_precision": "exact",
+    "pos_raw": "C",
+    "height_cm": 203,
+    "age": 37,
+    "norm_name": "santiago gonzalez",
+    "lb_name": "Santiago Gonzalez"
+  },
+  "148634": {
+    "position_group": "Exterior",
+    "allowed_groups": [
+      "Exterior"
+    ],
+    "pos_precision": "exact",
+    "pos_raw": "G/F",
+    "height_cm": 188,
+    "age": 25,
+    "norm_name": "juan diaz",
+    "lb_name": "Juan Diaz"
+  },
+  "150914": {
+    "position_group": null,
+    "allowed_groups": [
+      "Exterior",
+      "Interior"
+    ],
+    "pos_precision": "partial",
+    "pos_raw": "F",
+    "height_cm": 194,
+    "age": 26,
+    "norm_name": "tomas gomez",
+    "lb_name": "Tomas Gomez"
+  },
+  "152025": {
+    "position_group": "Base",
+    "allowed_groups": [
+      "Base"
+    ],
+    "pos_precision": "exact",
+    "pos_raw": "PG",
+    "height_cm": 177,
+    "age": 20,
+    "norm_name": "matias galligani",
+    "lb_name": "Matias Galligani"
+  },
+  "153738": {
+    "position_group": null,
+    "allowed_groups": [
+      "Base",
+      "Exterior"
+    ],
+    "pos_precision": "partial",
+    "pos_raw": "G",
+    "height_cm": 186,
+    "age": null,
+    "norm_name": "facundo peralta",
+    "lb_name": "Facundo Peralta"
+  },
+  "154116": {
+    "position_group": "Interior",
+    "allowed_groups": [
+      "Interior"
+    ],
+    "pos_precision": "exact",
+    "pos_raw": "F/C",
+    "height_cm": 206,
+    "age": 41,
+    "norm_name": "juan tello palacios",
+    "lb_name": "Juan Tello-Palacios"
+  },
+  "164173": {
+    "position_group": "Interior",
+    "allowed_groups": [
+      "Interior"
+    ],
+    "pos_precision": "exact",
+    "pos_raw": "C",
+    "height_cm": 206,
+    "age": 21,
+    "norm_name": "manuel caratino",
+    "lb_name": "Manuel Caratino"
+  },
+  "168789": {
+    "position_group": "Interior",
+    "allowed_groups": [
+      "Interior"
+    ],
+    "pos_precision": "exact",
+    "pos_raw": "C",
+    "height_cm": 202,
+    "age": 30,
+    "norm_name": "martin delgado",
+    "lb_name": "Martin Delgado"
+  },
+  "170174": {
+    "position_group": "Exterior",
+    "allowed_groups": [
+      "Exterior"
+    ],
+    "pos_precision": "exact",
+    "pos_raw": "SG",
+    "height_cm": 192,
+    "age": 29,
+    "norm_name": "genaro lorio",
+    "lb_name": "Genaro Lorio"
+  },
+  "172334": {
+    "position_group": "Base",
+    "allowed_groups": [
+      "Base"
+    ],
+    "pos_precision": "exact",
+    "pos_raw": "PG",
+    "height_cm": 185,
+    "age": 31,
+    "norm_name": "lucas romera",
+    "lb_name": "Lucas Romera"
+  },
+  "175674": {
+    "position_group": "Interior",
+    "allowed_groups": [
+      "Interior"
+    ],
+    "pos_precision": "exact",
+    "pos_raw": "PF",
+    "height_cm": 200,
+    "age": 29,
+    "norm_name": "lucas nunez",
+    "lb_name": "Lucas Nunez"
+  },
+  "177886": {
+    "position_group": "Base",
+    "allowed_groups": [
+      "Base"
+    ],
+    "pos_precision": "exact",
+    "pos_raw": "PG",
+    "height_cm": 169,
+    "age": 24,
+    "norm_name": "ariel quinonero",
+    "lb_name": "Ariel Quinonero"
+  },
+  "177889": {
+    "position_group": "Base",
+    "allowed_groups": [
+      "Base"
+    ],
+    "pos_precision": "exact",
+    "pos_raw": "PG",
+    "height_cm": 180,
+    "age": 26,
+    "norm_name": "alan vides",
+    "lb_name": "Alan Vides"
+  },
+  "180482": {
+    "position_group": null,
+    "allowed_groups": [
+      "Exterior",
+      "Interior"
+    ],
+    "pos_precision": "partial",
+    "pos_raw": "F",
+    "height_cm": 200,
+    "age": 39,
+    "norm_name": "maximiliano avila",
+    "lb_name": "Maximiliano Avila"
+  },
+  "197824": {
+    "position_group": "Interior",
+    "allowed_groups": [
+      "Interior"
+    ],
+    "pos_precision": "exact",
+    "pos_raw": "C",
+    "height_cm": 200,
+    "age": 20,
+    "norm_name": "angel azucar",
+    "lb_name": "Angel Azucar"
+  },
+  "207666": {
+    "position_group": "Base",
+    "allowed_groups": [
+      "Base"
+    ],
+    "pos_precision": "exact",
+    "pos_raw": "PG",
+    "height_cm": 170,
+    "age": 24,
+    "norm_name": "juan herrera",
+    "lb_name": "Juan Herrera"
+  },
+  "208542": {
+    "position_group": "Interior",
+    "allowed_groups": [
+      "Interior"
+    ],
+    "pos_precision": "exact",
+    "pos_raw": "PF",
+    "height_cm": 202,
+    "age": 34,
+    "norm_name": "pablo walter",
+    "lb_name": "Pablo Walter"
+  },
+  "208572": {
+    "position_group": "Interior",
+    "allowed_groups": [
+      "Interior"
+    ],
+    "pos_precision": "exact",
+    "pos_raw": "C",
+    "height_cm": 202,
+    "age": 20,
+    "norm_name": "joaquin thorp",
+    "lb_name": "Joaquin Thorp"
+  },
+  "210539": {
+    "position_group": "Interior",
+    "allowed_groups": [
+      "Interior"
+    ],
+    "pos_precision": "exact",
+    "pos_raw": "PF",
+    "height_cm": 200,
+    "age": 28,
+    "norm_name": "pablo perez",
+    "lb_name": "Pablo Perez"
+  },
+  "213993": {
+    "position_group": "Interior",
+    "allowed_groups": [
+      "Interior"
+    ],
+    "pos_precision": "exact",
+    "pos_raw": "PF",
+    "height_cm": 202,
+    "age": 34,
+    "norm_name": "pablo walter",
+    "lb_name": "Pablo Walter"
+  },
+  "265975": {
+    "position_group": "Exterior",
+    "allowed_groups": [
+      "Exterior"
+    ],
+    "pos_precision": "exact",
+    "pos_raw": "SF",
+    "height_cm": 195,
+    "age": 21,
+    "norm_name": "santiago aman",
+    "lb_name": "Santiago Aman"
+  },
+  "266073": {
+    "position_group": null,
+    "allowed_groups": [
+      "Base",
+      "Exterior"
+    ],
+    "pos_precision": "partial",
+    "pos_raw": "G",
+    "height_cm": 190,
+    "age": 18,
+    "norm_name": "manuel hernandez",
+    "lb_name": "Manuel Hernandez"
+  },
+  "269010": {
+    "position_group": "Base",
+    "allowed_groups": [
+      "Base"
+    ],
+    "pos_precision": "exact",
+    "pos_raw": "PG",
+    "height_cm": 185,
+    "age": 39,
+    "norm_name": "jonatan treise",
+    "lb_name": "Jonatan Treise"
+  },
+  "270051": {
+    "position_group": "Base",
+    "allowed_groups": [
+      "Base"
+    ],
+    "pos_precision": "exact",
+    "pos_raw": "PG",
+    "height_cm": 178,
+    "age": 21,
+    "norm_name": "damian palacios",
+    "lb_name": "Damian Palacios"
+  },
+  "277655": {
+    "position_group": "Exterior",
+    "allowed_groups": [
+      "Exterior"
+    ],
+    "pos_precision": "exact",
+    "pos_raw": "SG",
+    "height_cm": 182,
+    "age": 19,
+    "norm_name": "agustin sosa",
+    "lb_name": "Agustin Sosa"
+  },
+  "280112": {
+    "position_group": null,
+    "allowed_groups": [
+      "Exterior",
+      "Interior"
+    ],
+    "pos_precision": "partial",
+    "pos_raw": "F",
+    "height_cm": 195,
+    "age": 23,
+    "norm_name": "matias aranda",
+    "lb_name": "Matias Aranda"
+  },
+  "286369": {
+    "position_group": null,
+    "allowed_groups": [
+      "Exterior",
+      "Interior"
+    ],
+    "pos_precision": "partial",
+    "pos_raw": "F",
+    "height_cm": 195,
+    "age": 22,
+    "norm_name": "juan fernandez",
+    "lb_name": "Juan Fernandez"
+  },
+  "314054": {
+    "position_group": "Base",
+    "allowed_groups": [
+      "Base"
+    ],
+    "pos_precision": "exact",
+    "pos_raw": "PG",
+    "height_cm": 185,
+    "age": 35,
+    "norm_name": "milton vittar",
+    "lb_name": "Milton Vittar"
+  },
+  "314952": {
+    "position_group": null,
+    "allowed_groups": [
+      "Exterior",
+      "Interior"
+    ],
+    "pos_precision": "partial",
+    "pos_raw": "F",
+    "height_cm": 202,
+    "age": 23,
+    "norm_name": "ignacio varisco",
+    "lb_name": "Ignacio Varisco"
+  },
+  "318422": {
+    "position_group": null,
+    "allowed_groups": [
+      "Base",
+      "Exterior"
+    ],
+    "pos_precision": "partial",
+    "pos_raw": "G",
+    "height_cm": 188,
+    "age": 22,
+    "norm_name": "francisco vazquez",
+    "lb_name": "Francisco Vazquez"
+  },
+  "319077": {
+    "position_group": null,
+    "allowed_groups": [
+      "Exterior",
+      "Interior"
+    ],
+    "pos_precision": "partial",
+    "pos_raw": "F",
+    "height_cm": 198,
+    "age": 34,
+    "norm_name": "sebastian sevegnani",
+    "lb_name": "Sebastian Sevegnani"
+  },
+  "319908": {
+    "position_group": "Interior",
+    "allowed_groups": [
+      "Interior"
+    ],
+    "pos_precision": "exact",
+    "pos_raw": "C",
+    "height_cm": 203,
+    "age": 20,
+    "norm_name": "ignacio aman",
+    "lb_name": "Ignacio Aman"
+  },
+  "320932": {
+    "position_group": "Interior",
+    "allowed_groups": [
+      "Interior"
+    ],
+    "pos_precision": "exact",
+    "pos_raw": "F/C",
+    "height_cm": 193,
+    "age": 17,
+    "norm_name": "manuel navarro",
+    "lb_name": "Manuel Navarro"
+  },
+  "321987": {
+    "position_group": "Base",
+    "allowed_groups": [
+      "Base"
+    ],
+    "pos_precision": "exact",
+    "pos_raw": "PG",
+    "height_cm": 181,
+    "age": 41,
+    "norm_name": "nicolas ferreyra",
+    "lb_name": "Nicolas Ferreyra"
+  },
+  "324098": {
+    "position_group": null,
+    "allowed_groups": [
+      "Exterior",
+      "Interior"
+    ],
+    "pos_precision": "partial",
+    "pos_raw": "F",
+    "height_cm": 195,
+    "age": 20,
+    "norm_name": "lautaro toranzo",
+    "lb_name": "Lautaro Toranzo"
+  },
+  "324238": {
+    "position_group": null,
+    "allowed_groups": [
+      "Base",
+      "Exterior"
+    ],
+    "pos_precision": "partial",
+    "pos_raw": "G",
+    "height_cm": 178,
+    "age": 21,
+    "norm_name": "franco zandomeni",
+    "lb_name": "Franco Zandomeni"
+  },
+  "325146": {
+    "position_group": "Interior",
+    "allowed_groups": [
+      "Interior"
+    ],
+    "pos_precision": "exact",
+    "pos_raw": "PF",
+    "height_cm": 197,
+    "age": 29,
+    "norm_name": "paolo casale",
+    "lb_name": "Paolo Casale"
+  },
+  "326003": {
+    "position_group": "Exterior",
+    "allowed_groups": [
+      "Exterior"
+    ],
+    "pos_precision": "exact",
+    "pos_raw": "SG",
+    "height_cm": 183,
+    "age": 37,
+    "norm_name": "felipe pais",
+    "lb_name": "Felipe Pais"
+  },
+  "328738": {
+    "position_group": "Base",
+    "allowed_groups": [
+      "Base"
+    ],
+    "pos_precision": "exact",
+    "pos_raw": "PG",
+    "height_cm": 171,
+    "age": 38,
+    "norm_name": "luciano tantos",
+    "lb_name": "Luciano Tantos"
+  },
+  "328838": {
+    "position_group": "Interior",
+    "allowed_groups": [
+      "Interior"
+    ],
+    "pos_precision": "exact",
+    "pos_raw": "PF",
+    "height_cm": 200,
+    "age": 21,
+    "norm_name": "german fernandez",
+    "lb_name": "German Fernandez"
+  },
+  "328903": {
+    "position_group": null,
+    "allowed_groups": [
+      "Exterior",
+      "Interior"
+    ],
+    "pos_precision": "partial",
+    "pos_raw": "F",
+    "height_cm": 191,
+    "age": 29,
+    "norm_name": "walter osores",
+    "lb_name": "Walter Osores"
+  },
+  "329240": {
+    "position_group": "Exterior",
+    "allowed_groups": [
+      "Exterior"
+    ],
+    "pos_precision": "exact",
+    "pos_raw": "SG",
+    "height_cm": 182,
+    "age": 19,
+    "norm_name": "agustin sosa",
+    "lb_name": "Agustin Sosa"
+  },
+  "329710": {
+    "position_group": "Base",
+    "allowed_groups": [
+      "Base"
+    ],
+    "pos_precision": "exact",
+    "pos_raw": "PG",
+    "height_cm": 180,
+    "age": 26,
+    "norm_name": "gabriel rojas",
+    "lb_name": "Gabriel Rojas"
+  },
+  "329788": {
+    "position_group": null,
+    "allowed_groups": [
+      "Base",
+      "Exterior"
+    ],
+    "pos_precision": "partial",
+    "pos_raw": "G",
+    "height_cm": 175,
+    "age": 23,
+    "norm_name": "santiago andrione",
+    "lb_name": "Santiago Andrione"
+  },
+  "330689": {
+    "position_group": "Exterior",
+    "allowed_groups": [
+      "Exterior"
+    ],
+    "pos_precision": "exact",
+    "pos_raw": "F/G",
+    "height_cm": 195,
+    "age": 25,
+    "norm_name": "federico castiarena",
+    "lb_name": "Federico Castiarena"
+  },
+  "330735": {
+    "position_group": null,
+    "allowed_groups": [
+      "Base",
+      "Exterior"
+    ],
+    "pos_precision": "partial",
+    "pos_raw": "G",
+    "height_cm": 188,
+    "age": 30,
+    "norm_name": "joaquin pre",
+    "lb_name": "Joaquin Pre"
+  },
+  "330995": {
+    "position_group": "Exterior",
+    "allowed_groups": [
+      "Exterior"
+    ],
+    "pos_precision": "exact",
+    "pos_raw": "SG",
+    "height_cm": 187,
+    "age": 21,
+    "norm_name": "sebastian cuevas",
+    "lb_name": "Sebastian Cuevas"
+  },
+  "331841": {
+    "position_group": "Base",
+    "allowed_groups": [
+      "Base"
+    ],
+    "pos_precision": "exact",
+    "pos_raw": "PG",
+    "height_cm": 185,
+    "age": 21,
+    "norm_name": "nicolas correnti",
+    "lb_name": "Nicolas Correnti"
+  },
+  "332919": {
+    "position_group": null,
+    "allowed_groups": [
+      "Exterior",
+      "Interior"
+    ],
+    "pos_precision": "partial",
+    "pos_raw": "F",
+    "height_cm": 198,
+    "age": 24,
+    "norm_name": "tomas pereyra",
+    "lb_name": "Tomas Pereyra"
+  },
+  "337551": {
+    "position_group": "Base",
+    "allowed_groups": [
+      "Base"
+    ],
+    "pos_precision": "exact",
+    "pos_raw": "PG",
+    "height_cm": 170,
+    "age": 24,
+    "norm_name": "juan herrera",
+    "lb_name": "Juan Herrera"
+  },
+  "349056": {
+    "position_group": null,
+    "allowed_groups": [
+      "Base",
+      "Exterior"
+    ],
+    "pos_precision": "partial",
+    "pos_raw": "G",
+    "height_cm": 189,
+    "age": 19,
+    "norm_name": "andres alderete",
+    "lb_name": "Andres Alderete"
+  },
+  "360199": {
+    "position_group": "Exterior",
+    "allowed_groups": [
+      "Exterior"
+    ],
+    "pos_precision": "exact",
+    "pos_raw": "G/F",
+    "height_cm": 192,
+    "age": 21,
+    "norm_name": "mauro natta",
+    "lb_name": "Mauro Natta"
+  },
+  "363245": {
+    "position_group": null,
+    "allowed_groups": [
+      "Base",
+      "Exterior"
+    ],
+    "pos_precision": "partial",
+    "pos_raw": "G",
+    "height_cm": 185,
+    "age": 21,
+    "norm_name": "matias stanic",
+    "lb_name": "Matias Stanic"
+  },
+  "372989": {
+    "position_group": "Interior",
+    "allowed_groups": [
+      "Interior"
+    ],
+    "pos_precision": "exact",
+    "pos_raw": "F/C",
+    "height_cm": 202,
+    "age": 29,
+    "norm_name": "leonardo catelotti",
+    "lb_name": "Leonardo Catelotti"
+  },
+  "373186": {
+    "position_group": "Base",
+    "allowed_groups": [
+      "Base"
+    ],
+    "pos_precision": "exact",
+    "pos_raw": "PG",
+    "height_cm": 178,
+    "age": 18,
+    "norm_name": "lautaro cisterna",
+    "lb_name": "Lautaro Cisterna"
+  },
+  "373840": {
+    "position_group": null,
+    "allowed_groups": [
+      "Exterior",
+      "Interior"
+    ],
+    "pos_precision": "partial",
+    "pos_raw": "F",
+    "height_cm": 188,
+    "age": 27,
+    "norm_name": "benjamin levato",
+    "lb_name": "Benjamin Levato"
+  },
+  "374047": {
+    "position_group": "Base",
+    "allowed_groups": [
+      "Base"
+    ],
+    "pos_precision": "exact",
+    "pos_raw": "PG",
+    "height_cm": 180,
+    "age": 21,
+    "norm_name": "pedro lorusso",
+    "lb_name": "Pedro Lorusso"
+  },
+  "376287": {
+    "position_group": null,
+    "allowed_groups": [
+      "Base",
+      "Exterior"
+    ],
+    "pos_precision": "partial",
+    "pos_raw": "G",
+    "height_cm": 205,
+    "age": 21,
+    "norm_name": "ezequiel horen",
+    "lb_name": "Ezequiel Horen"
+  },
+  "376735": {
+    "position_group": "Interior",
+    "allowed_groups": [
+      "Interior"
+    ],
+    "pos_precision": "exact",
+    "pos_raw": "C",
+    "height_cm": 210,
+    "age": 39,
+    "norm_name": "julian aprea",
+    "lb_name": "Julian Aprea"
+  },
+  "376808": {
+    "position_group": "Exterior",
+    "allowed_groups": [
+      "Exterior"
+    ],
+    "pos_precision": "exact",
+    "pos_raw": "SF",
+    "height_cm": 193,
+    "age": 25,
+    "norm_name": "victorio dente",
+    "lb_name": "Victorio Dente"
+  },
+  "376858": {
+    "position_group": "Base",
+    "allowed_groups": [
+      "Base"
+    ],
+    "pos_precision": "exact",
+    "pos_raw": "PG",
+    "height_cm": 179,
+    "age": 15,
+    "norm_name": "juan peral",
+    "lb_name": "Juan Peral"
+  },
+  "377223": {
+    "position_group": null,
+    "allowed_groups": [
+      "Base",
+      "Exterior"
+    ],
+    "pos_precision": "partial",
+    "pos_raw": "G",
+    "height_cm": 194,
+    "age": 20,
+    "norm_name": "jorge mas delfino",
+    "lb_name": "Jorge Mas Delfino"
+  },
+  "379002": {
+    "position_group": "Base",
+    "allowed_groups": [
+      "Base"
+    ],
+    "pos_precision": "exact",
+    "pos_raw": "PG",
+    "height_cm": 176,
+    "age": 20,
+    "norm_name": "facundo orresta",
+    "lb_name": "Facundo Orresta"
+  },
+  "379087": {
+    "position_group": null,
+    "allowed_groups": [
+      "Exterior",
+      "Interior"
+    ],
+    "pos_precision": "partial",
+    "pos_raw": "F",
+    "height_cm": 190,
+    "age": 27,
+    "norm_name": "martin perez",
+    "lb_name": "Martin Perez"
+  },
+  "379871": {
+    "position_group": null,
+    "allowed_groups": [
+      "Exterior",
+      "Interior"
+    ],
+    "pos_precision": "partial",
+    "pos_raw": "F",
+    "height_cm": 202,
+    "age": 26,
+    "norm_name": "matias arias",
+    "lb_name": "Matias Arias"
+  },
+  "381445": {
+    "position_group": null,
+    "allowed_groups": [
+      "Exterior",
+      "Interior"
+    ],
+    "pos_precision": "partial",
+    "pos_raw": "F",
+    "height_cm": 200,
+    "age": 21,
+    "norm_name": "facundo folmer",
+    "lb_name": "Facundo Folmer"
+  },
+  "381690": {
+    "position_group": "Exterior",
+    "allowed_groups": [
+      "Exterior"
+    ],
+    "pos_precision": "exact",
+    "pos_raw": "G/F",
+    "height_cm": 192,
+    "age": 27,
+    "norm_name": "julian fedele",
+    "lb_name": "Julian Fedele"
+  },
+  "381760": {
+    "position_group": null,
+    "allowed_groups": [
+      "Base",
+      "Exterior"
+    ],
+    "pos_precision": "partial",
+    "pos_raw": "G",
+    "height_cm": 185,
+    "age": 23,
+    "norm_name": "julian ruiz",
+    "lb_name": "Julian Ruiz"
+  },
+  "382403": {
+    "position_group": null,
+    "allowed_groups": [
+      "Base",
+      "Exterior"
+    ],
+    "pos_precision": "partial",
+    "pos_raw": "G",
+    "height_cm": 193,
+    "age": 22,
+    "norm_name": "ignacio garcia",
+    "lb_name": "Ignacio Garcia"
+  },
+  "382789": {
+    "position_group": "Exterior",
+    "allowed_groups": [
+      "Exterior"
+    ],
+    "pos_precision": "exact",
+    "pos_raw": "SF",
+    "height_cm": 192,
+    "age": 20,
+    "norm_name": "josko agnic",
+    "lb_name": "Josko Agnic"
+  },
+  "386001": {
+    "position_group": "Interior",
+    "allowed_groups": [
+      "Interior"
+    ],
+    "pos_precision": "exact",
+    "pos_raw": "C",
+    "height_cm": 206,
+    "age": 27,
+    "norm_name": "cristian scaramuzzino",
+    "lb_name": "Cristian Scaramuzzino"
+  },
+  "386063": {
+    "position_group": "Interior",
+    "allowed_groups": [
+      "Interior"
+    ],
+    "pos_precision": "exact",
+    "pos_raw": "PF",
+    "height_cm": 202,
+    "age": 31,
+    "norm_name": "tomas rossi",
+    "lb_name": "Tomas Rossi"
+  },
+  "386108": {
+    "position_group": "Exterior",
+    "allowed_groups": [
+      "Exterior"
+    ],
+    "pos_precision": "exact",
+    "pos_raw": "SF",
+    "height_cm": 192,
+    "age": 25,
+    "norm_name": "francisco gonzalez",
+    "lb_name": "Francisco Gonzalez"
+  },
+  "386126": {
+    "position_group": null,
+    "allowed_groups": [
+      "Base",
+      "Exterior"
+    ],
+    "pos_precision": "partial",
+    "pos_raw": "G",
+    "height_cm": 185,
+    "age": 22,
+    "norm_name": "emilio polese",
+    "lb_name": "Emilio Polese"
+  },
+  "386129": {
+    "position_group": null,
+    "allowed_groups": [
+      "Exterior",
+      "Interior"
+    ],
+    "pos_precision": "partial",
+    "pos_raw": "F",
+    "height_cm": 196,
+    "age": 23,
+    "norm_name": "lucas di muccio",
+    "lb_name": "Lucas Di Muccio"
+  },
+  "386189": {
+    "position_group": null,
+    "allowed_groups": [
+      "Base",
+      "Exterior"
+    ],
+    "pos_precision": "partial",
+    "pos_raw": "G",
+    "height_cm": 183,
+    "age": 21,
+    "norm_name": "juan bono",
+    "lb_name": "Juan Bono"
+  },
+  "386253": {
+    "position_group": "Exterior",
+    "allowed_groups": [
+      "Exterior"
+    ],
+    "pos_precision": "exact",
+    "pos_raw": "SG",
+    "height_cm": 195,
+    "age": 27,
+    "norm_name": "alejo digon",
+    "lb_name": "Alejo Digon"
+  },
+  "386254": {
+    "position_group": "Base",
+    "allowed_groups": [
+      "Base"
+    ],
+    "pos_precision": "exact",
+    "pos_raw": "PG",
+    "height_cm": 182,
+    "age": 20,
+    "norm_name": "nicolas kelman",
+    "lb_name": "Nicolas Kelman"
+  },
+  "386291": {
+    "position_group": "Exterior",
+    "allowed_groups": [
+      "Exterior"
+    ],
+    "pos_precision": "exact",
+    "pos_raw": "SG",
+    "height_cm": 192,
+    "age": 31,
+    "norm_name": "mateo fazzini",
+    "lb_name": "Mateo Fazzini"
+  },
+  "386468": {
+    "position_group": "Base",
+    "allowed_groups": [
+      "Base"
+    ],
+    "pos_precision": "exact",
+    "pos_raw": "PG",
+    "height_cm": 183,
+    "age": 26,
+    "norm_name": "juan venegas",
+    "lb_name": "Juan Venegas"
+  },
+  "386510": {
+    "position_group": "Interior",
+    "allowed_groups": [
+      "Interior"
+    ],
+    "pos_precision": "exact",
+    "pos_raw": "F/C",
+    "height_cm": 202,
+    "age": 32,
+    "norm_name": "matias nunez",
+    "lb_name": "Matias Nunez"
+  },
+  "386749": {
+    "position_group": "Exterior",
+    "allowed_groups": [
+      "Exterior"
+    ],
+    "pos_precision": "exact",
+    "pos_raw": "SG",
+    "height_cm": 195,
+    "age": 19,
+    "norm_name": "ignacio echevarria",
+    "lb_name": "Ignacio Echevarria"
+  },
+  "386751": {
+    "position_group": "Exterior",
+    "allowed_groups": [
+      "Exterior"
+    ],
+    "pos_precision": "exact",
+    "pos_raw": "SF",
+    "height_cm": 200,
+    "age": 23,
+    "norm_name": "esteban caffaro",
+    "lb_name": "Esteban Caffaro"
+  },
+  "386752": {
+    "position_group": null,
+    "allowed_groups": [
+      "Exterior",
+      "Interior"
+    ],
+    "pos_precision": "partial",
+    "pos_raw": "F",
+    "height_cm": 200,
+    "age": 21,
+    "norm_name": "santiago ballarena",
+    "lb_name": "Santiago Ballarena"
+  },
+  "386940": {
+    "position_group": "Base",
+    "allowed_groups": [
+      "Base"
+    ],
+    "pos_precision": "exact",
+    "pos_raw": "PG",
+    "height_cm": null,
+    "age": 18,
+    "norm_name": "julian costa",
+    "lb_name": "Julian Costa"
+  },
+  "386998": {
+    "position_group": "Base",
+    "allowed_groups": [
+      "Base"
+    ],
+    "pos_precision": "exact",
+    "pos_raw": "PG",
+    "height_cm": 165,
+    "age": 24,
+    "norm_name": "agustin sigel",
+    "lb_name": "Agustin Sigel"
+  },
+  "387007": {
+    "position_group": "Base",
+    "allowed_groups": [
+      "Base"
+    ],
+    "pos_precision": "exact",
+    "pos_raw": "PG",
+    "height_cm": 188,
+    "age": 24,
+    "norm_name": "santiago perez",
+    "lb_name": "Santiago Perez"
+  },
+  "387183": {
+    "position_group": "Exterior",
+    "allowed_groups": [
+      "Exterior"
+    ],
+    "pos_precision": "exact",
+    "pos_raw": "F/G",
+    "height_cm": 194,
+    "age": 24,
+    "norm_name": "lahuel silva",
+    "lb_name": "Lahuel Silva"
+  },
+  "387189": {
+    "position_group": "Base",
+    "allowed_groups": [
+      "Base"
+    ],
+    "pos_precision": "exact",
+    "pos_raw": "PG",
+    "height_cm": 180,
+    "age": 20,
+    "norm_name": "maximo koziarski",
+    "lb_name": "Maximo Koziarski"
+  },
+  "387273": {
+    "position_group": "Base",
+    "allowed_groups": [
+      "Base"
+    ],
+    "pos_precision": "exact",
+    "pos_raw": "PG",
+    "height_cm": 190,
+    "age": 27,
+    "norm_name": "adriano maretto",
+    "lb_name": "Adriano Maretto"
+  },
+  "387321": {
+    "position_group": "Base",
+    "allowed_groups": [
+      "Base"
+    ],
+    "pos_precision": "exact",
+    "pos_raw": "PG",
+    "height_cm": null,
+    "age": null,
+    "norm_name": "santiago martinez",
+    "lb_name": "Santiago Martinez"
+  },
+  "387358": {
+    "position_group": "Exterior",
+    "allowed_groups": [
+      "Exterior"
+    ],
+    "pos_precision": "exact",
+    "pos_raw": "SF",
+    "height_cm": 194,
+    "age": 21,
+    "norm_name": "tobias flossi",
+    "lb_name": "Tobias Flossi"
+  },
+  "387389": {
+    "position_group": "Interior",
+    "allowed_groups": [
+      "Interior"
+    ],
+    "pos_precision": "exact",
+    "pos_raw": "PF",
+    "height_cm": 197,
+    "age": 19,
+    "norm_name": "nicolas bravo",
+    "lb_name": "Nicolas Bravo"
+  },
+  "387392": {
+    "position_group": "Base",
+    "allowed_groups": [
+      "Base"
+    ],
+    "pos_precision": "exact",
+    "pos_raw": "PG",
+    "height_cm": 184,
+    "age": 20,
+    "norm_name": "martin gonzalez",
+    "lb_name": "Martin Gonzalez"
+  },
+  "387484": {
+    "position_group": null,
+    "allowed_groups": [
+      "Exterior",
+      "Interior"
+    ],
+    "pos_precision": "partial",
+    "pos_raw": "F",
+    "height_cm": 192,
+    "age": 19,
+    "norm_name": "ivo franzese",
+    "lb_name": "Ivo Franzese"
+  },
+  "387515": {
+    "position_group": null,
+    "allowed_groups": [
+      "Base",
+      "Exterior"
+    ],
+    "pos_precision": "partial",
+    "pos_raw": "G",
+    "height_cm": 189,
+    "age": 20,
+    "norm_name": "juan vigiani",
+    "lb_name": "Juan Vigiani"
+  },
+  "387532": {
+    "position_group": null,
+    "allowed_groups": [
+      "Base",
+      "Exterior"
+    ],
+    "pos_precision": "partial",
+    "pos_raw": "G",
+    "height_cm": 171,
+    "age": 32,
+    "norm_name": "agustin heredia",
+    "lb_name": "Agustin Heredia"
+  },
+  "387581": {
+    "position_group": "Exterior",
+    "allowed_groups": [
+      "Exterior"
+    ],
+    "pos_precision": "exact",
+    "pos_raw": "G/F",
+    "height_cm": 191,
+    "age": 25,
+    "norm_name": "agustin suarez",
+    "lb_name": "Agustin Suarez"
+  },
+  "387583": {
+    "position_group": null,
+    "allowed_groups": [
+      "Exterior",
+      "Interior"
+    ],
+    "pos_precision": "partial",
+    "pos_raw": "F",
+    "height_cm": 194,
+    "age": 26,
+    "norm_name": "tomas gomez",
+    "lb_name": "Tomas Gomez"
+  },
+  "387654": {
+    "position_group": "Exterior",
+    "allowed_groups": [
+      "Exterior"
+    ],
+    "pos_precision": "exact",
+    "pos_raw": "G/F",
+    "height_cm": 195,
+    "age": 23,
+    "norm_name": "matias martinez",
+    "lb_name": "Matias Martinez"
+  },
+  "387729": {
+    "position_group": null,
+    "allowed_groups": [
+      "Exterior",
+      "Interior"
+    ],
+    "pos_precision": "partial",
+    "pos_raw": "F",
+    "height_cm": 198,
+    "age": 25,
+    "norm_name": "f ferraria amici",
+    "lb_name": "F Ferraria-Amici"
+  },
+  "387833": {
+    "position_group": "Interior",
+    "allowed_groups": [
+      "Interior"
+    ],
+    "pos_precision": "exact",
+    "pos_raw": "C",
+    "height_cm": 202,
+    "age": 29,
+    "norm_name": "facundo jerez",
+    "lb_name": "Facundo Jerez"
+  },
+  "388023": {
+    "position_group": "Exterior",
+    "allowed_groups": [
+      "Exterior"
+    ],
+    "pos_precision": "exact",
+    "pos_raw": "SG",
+    "height_cm": 188,
+    "age": 19,
+    "norm_name": "leonardo strack",
+    "lb_name": "Leonardo Strack"
+  },
+  "388272": {
+    "position_group": "Base",
+    "allowed_groups": [
+      "Base"
+    ],
+    "pos_precision": "exact",
+    "pos_raw": "PG",
+    "height_cm": 181,
+    "age": 17,
+    "norm_name": "geronimo brocal",
+    "lb_name": "Geronimo Brocal"
+  },
+  "388309": {
+    "position_group": "Exterior",
+    "allowed_groups": [
+      "Exterior"
+    ],
+    "pos_precision": "exact",
+    "pos_raw": "F/G",
+    "height_cm": 194,
+    "age": 21,
+    "norm_name": "leonel rodriguez",
+    "lb_name": "Leonel Rodriguez"
+  },
+  "388564": {
+    "position_group": null,
+    "allowed_groups": [
+      "Exterior",
+      "Interior"
+    ],
+    "pos_precision": "partial",
+    "pos_raw": "F",
+    "height_cm": 192,
+    "age": 33,
+    "norm_name": "carlos benitez",
+    "lb_name": "Carlos Benitez"
+  },
+  "388680": {
+    "position_group": "Base",
+    "allowed_groups": [
+      "Base"
+    ],
+    "pos_precision": "exact",
+    "pos_raw": "PG",
+    "height_cm": 185,
+    "age": 36,
+    "norm_name": "lucas villalba",
+    "lb_name": "Lucas Villalba"
+  },
+  "389179": {
+    "position_group": "Interior",
+    "allowed_groups": [
+      "Interior"
+    ],
+    "pos_precision": "exact",
+    "pos_raw": "C",
+    "height_cm": 202,
+    "age": 24,
+    "norm_name": "heraldo russo",
+    "lb_name": "Heraldo Russo"
+  },
+  "389343": {
+    "position_group": "Base",
+    "allowed_groups": [
+      "Base"
+    ],
+    "pos_precision": "exact",
+    "pos_raw": "PG",
+    "height_cm": 188,
+    "age": 29,
+    "norm_name": "julian roumec",
+    "lb_name": "Julian Roumec"
+  },
+  "391077": {
+    "position_group": null,
+    "allowed_groups": [
+      "Base",
+      "Exterior"
+    ],
+    "pos_precision": "partial",
+    "pos_raw": "G",
+    "height_cm": 189,
+    "age": 18,
+    "norm_name": "joaquin fernandez",
+    "lb_name": "Joaquin Fernandez"
+  },
+  "395298": {
+    "position_group": null,
+    "allowed_groups": [
+      "Exterior",
+      "Interior"
+    ],
+    "pos_precision": "partial",
+    "pos_raw": "F",
+    "height_cm": 196,
+    "age": 15,
+    "norm_name": "josue santillan",
+    "lb_name": "Josue Santillan"
+  },
+  "398339": {
+    "position_group": "Exterior",
+    "allowed_groups": [
+      "Exterior"
+    ],
+    "pos_precision": "exact",
+    "pos_raw": "F/G",
+    "height_cm": 192,
+    "age": 30,
+    "norm_name": "pablo almendra",
+    "lb_name": "Pablo Almendra"
+  },
+  "402214": {
+    "position_group": null,
+    "allowed_groups": [
+      "Exterior",
+      "Interior"
+    ],
+    "pos_precision": "partial",
+    "pos_raw": "F",
+    "height_cm": 203,
+    "age": 18,
+    "norm_name": "nestor gonzalez",
+    "lb_name": "Nestor Gonzalez"
+  },
+  "406598": {
+    "position_group": "Base",
+    "allowed_groups": [
+      "Base"
+    ],
+    "pos_precision": "exact",
+    "pos_raw": "PG",
+    "height_cm": 185,
+    "age": 21,
+    "norm_name": "gian rossi",
+    "lb_name": "Gian Rossi"
+  },
+  "408637": {
+    "position_group": "Interior",
+    "allowed_groups": [
+      "Interior"
+    ],
+    "pos_precision": "exact",
+    "pos_raw": "PF",
+    "height_cm": 195,
+    "age": 28,
+    "norm_name": "nelson peralta",
+    "lb_name": "Nelson Peralta"
+  },
+  "409172": {
+    "position_group": null,
+    "allowed_groups": [
+      "Base",
+      "Exterior"
+    ],
+    "pos_precision": "partial",
+    "pos_raw": "G",
+    "height_cm": 185,
+    "age": 21,
+    "norm_name": "adrian lange",
+    "lb_name": "Adrian Lange"
+  },
+  "411197": {
+    "position_group": null,
+    "allowed_groups": [
+      "Exterior",
+      "Interior"
+    ],
+    "pos_precision": "partial",
+    "pos_raw": "F",
+    "height_cm": 191,
+    "age": 24,
+    "norm_name": "mateo codigoni",
+    "lb_name": "Mateo Codigoni"
+  },
+  "411845": {
+    "position_group": "Exterior",
+    "allowed_groups": [
+      "Exterior"
+    ],
+    "pos_precision": "exact",
+    "pos_raw": "SF",
+    "height_cm": 203,
+    "age": 20,
+    "norm_name": "alexander wilches",
+    "lb_name": "Alexander Wilches"
+  },
+  "411850": {
+    "position_group": null,
+    "allowed_groups": [
+      "Exterior",
+      "Interior"
+    ],
+    "pos_precision": "partial",
+    "pos_raw": "F",
+    "height_cm": 196,
+    "age": 24,
+    "norm_name": "juan rodriguez",
+    "lb_name": "Juan Rodriguez"
+  },
+  "412366": {
+    "position_group": "Interior",
+    "allowed_groups": [
+      "Interior"
+    ],
+    "pos_precision": "exact",
+    "pos_raw": "F/C",
+    "height_cm": 198,
+    "age": 34,
+    "norm_name": "marco luchi",
+    "lb_name": "Marco Luchi"
+  },
+  "414048": {
+    "position_group": null,
+    "allowed_groups": [
+      "Exterior",
+      "Interior"
+    ],
+    "pos_precision": "partial",
+    "pos_raw": "F",
+    "height_cm": 197,
+    "age": 26,
+    "norm_name": "franco maeso",
+    "lb_name": "Franco Maeso"
+  },
+  "414528": {
+    "position_group": null,
+    "allowed_groups": [
+      "Base",
+      "Exterior"
+    ],
+    "pos_precision": "partial",
+    "pos_raw": "G",
+    "height_cm": 188,
+    "age": 21,
+    "norm_name": "joaquin capurro",
+    "lb_name": "Joaquin Capurro"
+  },
+  "414611": {
+    "position_group": null,
+    "allowed_groups": null,
+    "pos_precision": "none",
+    "pos_raw": "",
+    "height_cm": 200,
+    "age": 21,
+    "norm_name": "facundo mariano",
+    "lb_name": "Facundo Mariano"
+  },
+  "416418": {
+    "position_group": null,
+    "allowed_groups": [
+      "Exterior",
+      "Interior"
+    ],
+    "pos_precision": "partial",
+    "pos_raw": "F",
+    "height_cm": 198,
+    "age": 24,
+    "norm_name": "tomas pereyra",
+    "lb_name": "Tomas Pereyra"
+  },
+  "416796": {
+    "position_group": "Exterior",
+    "allowed_groups": [
+      "Exterior"
+    ],
+    "pos_precision": "exact",
+    "pos_raw": "G/F",
+    "height_cm": 192,
+    "age": 24,
+    "norm_name": "juan conte",
+    "lb_name": "Juan Conte"
+  },
+  "417213": {
+    "position_group": null,
+    "allowed_groups": [
+      "Exterior",
+      "Interior"
+    ],
+    "pos_precision": "partial",
+    "pos_raw": "F",
+    "height_cm": 198,
+    "age": 29,
+    "norm_name": "rafael rosende",
+    "lb_name": "Rafael Rosende"
+  },
+  "417216": {
+    "position_group": "Exterior",
+    "allowed_groups": [
+      "Exterior"
+    ],
+    "pos_precision": "exact",
+    "pos_raw": "F/G",
+    "height_cm": 194,
+    "age": 31,
+    "norm_name": "jose montero",
+    "lb_name": "Jose Montero"
+  },
+  "417450": {
+    "position_group": null,
+    "allowed_groups": [
+      "Exterior",
+      "Interior"
+    ],
+    "pos_precision": "partial",
+    "pos_raw": "F",
+    "height_cm": 206,
+    "age": 20,
+    "norm_name": "octavio donzino",
+    "lb_name": "Octavio Donzino"
+  },
+  "417742": {
+    "position_group": null,
+    "allowed_groups": [
+      "Exterior",
+      "Interior"
+    ],
+    "pos_precision": "partial",
+    "pos_raw": "F",
+    "height_cm": 197,
+    "age": 31,
+    "norm_name": "facundo sanz",
+    "lb_name": "Facundo Sanz"
+  },
+  "419214": {
+    "position_group": "Base",
+    "allowed_groups": [
+      "Base"
+    ],
+    "pos_precision": "exact",
+    "pos_raw": "PG",
+    "height_cm": 184,
+    "age": 20,
+    "norm_name": "jose copesky",
+    "lb_name": "Jose Copesky"
+  },
+  "419326": {
+    "position_group": "Interior",
+    "allowed_groups": [
+      "Interior"
+    ],
+    "pos_precision": "exact",
+    "pos_raw": "C",
+    "height_cm": 207,
+    "age": 19,
+    "norm_name": "martin chapero",
+    "lb_name": "Martin Chapero"
+  },
+  "419952": {
+    "position_group": "Base",
+    "allowed_groups": [
+      "Base"
+    ],
+    "pos_precision": "exact",
+    "pos_raw": "PG",
+    "height_cm": 184,
+    "age": 21,
+    "norm_name": "leonel luna",
+    "lb_name": "Leonel Luna"
+  },
+  "420546": {
+    "position_group": null,
+    "allowed_groups": [
+      "Exterior",
+      "Interior"
+    ],
+    "pos_precision": "partial",
+    "pos_raw": "F",
+    "height_cm": 198,
+    "age": 21,
+    "norm_name": "santiago bilbao",
+    "lb_name": "Santiago Bilbao"
+  },
+  "420682": {
+    "position_group": "Interior",
+    "allowed_groups": [
+      "Interior"
+    ],
+    "pos_precision": "exact",
+    "pos_raw": "F/C",
+    "height_cm": 195,
+    "age": 19,
+    "norm_name": "conrado echevarria",
+    "lb_name": "Conrado Echevarria"
+  },
+  "420947": {
+    "position_group": null,
+    "allowed_groups": [
+      "Base",
+      "Exterior"
+    ],
+    "pos_precision": "partial",
+    "pos_raw": "G",
+    "height_cm": 182,
+    "age": 18,
+    "norm_name": "luka garcia",
+    "lb_name": "Luka Garcia"
+  },
+  "421072": {
+    "position_group": "Base",
+    "allowed_groups": [
+      "Base"
+    ],
+    "pos_precision": "exact",
+    "pos_raw": "PG",
+    "height_cm": 185,
+    "age": 25,
+    "norm_name": "cristian perez",
+    "lb_name": "Cristian Perez"
+  },
+  "421081": {
+    "position_group": "Exterior",
+    "allowed_groups": [
+      "Exterior"
+    ],
+    "pos_precision": "exact",
+    "pos_raw": "SG",
+    "height_cm": 188,
+    "age": null,
+    "norm_name": "juan siboldi",
+    "lb_name": "Juan Siboldi"
+  },
+  "421229": {
+    "position_group": "Exterior",
+    "allowed_groups": [
+      "Exterior"
+    ],
+    "pos_precision": "exact",
+    "pos_raw": "SG",
+    "height_cm": 180,
+    "age": 22,
+    "norm_name": "ignacio eder",
+    "lb_name": "Ignacio Eder"
+  },
+  "421259": {
+    "position_group": "Exterior",
+    "allowed_groups": [
+      "Exterior"
+    ],
+    "pos_precision": "exact",
+    "pos_raw": "SG",
+    "height_cm": 197,
+    "age": 20,
+    "norm_name": "viktor bender",
+    "lb_name": "Viktor Bender"
+  },
+  "34356001021676": {
+    "position_group": null,
+    "allowed_groups": [
+      "Exterior",
+      "Interior"
+    ],
+    "pos_precision": "partial",
+    "pos_raw": "F",
+    "height_cm": 195,
+    "age": 32,
+    "norm_name": "franco zalazar",
+    "lb_name": "Franco Zalazar"
+  },
+  "109670290783152": {
+    "position_group": "Base",
+    "allowed_groups": [
+      "Base"
+    ],
+    "pos_precision": "exact",
+    "pos_raw": "PG",
+    "height_cm": 169,
+    "age": 24,
+    "norm_name": "ariel quinonero",
+    "lb_name": "Ariel Quinonero"
+  },
+  "122163720499489": {
+    "position_group": "Exterior",
+    "allowed_groups": [
+      "Exterior"
+    ],
+    "pos_precision": "exact",
+    "pos_raw": "SG",
+    "height_cm": 183,
+    "age": 37,
+    "norm_name": "felipe pais",
+    "lb_name": "Felipe Pais"
+  },
+  "129699780601444": {
+    "position_group": "Exterior",
+    "allowed_groups": [
+      "Exterior"
+    ],
+    "pos_precision": "exact",
+    "pos_raw": "SF",
+    "height_cm": 192,
+    "age": 23,
+    "norm_name": "joan gutierrez",
+    "lb_name": "Joan Gutierrez"
+  },
+  "148921621387619": {
+    "position_group": null,
+    "allowed_groups": [
+      "Base",
+      "Exterior"
+    ],
+    "pos_precision": "partial",
+    "pos_raw": "G",
+    "height_cm": 175,
+    "age": 23,
+    "norm_name": "santiago andrione",
+    "lb_name": "Santiago Andrione"
+  },
+  "156639160581234": {
+    "position_group": "Base",
+    "allowed_groups": [
+      "Base"
+    ],
+    "pos_precision": "exact",
+    "pos_raw": "PG",
+    "height_cm": 185,
+    "age": 31,
+    "norm_name": "lucas romera",
+    "lb_name": "Lucas Romera"
+  },
+  "186413858400790": {
+    "position_group": "Base",
+    "allowed_groups": [
+      "Base"
+    ],
+    "pos_precision": "exact",
+    "pos_raw": "PG",
+    "height_cm": 182,
+    "age": 20,
+    "norm_name": "nicolas kelman",
+    "lb_name": "Nicolas Kelman"
+  },
+  "207631899998037": {
+    "position_group": "Base",
+    "allowed_groups": [
+      "Base"
+    ],
+    "pos_precision": "exact",
+    "pos_raw": "PG",
+    "height_cm": 177,
+    "age": 20,
+    "norm_name": "matias galligani",
+    "lb_name": "Matias Galligani"
+  },
+  "222085717584447": {
+    "position_group": null,
+    "allowed_groups": [
+      "Exterior",
+      "Interior"
+    ],
+    "pos_precision": "partial",
+    "pos_raw": "F",
+    "height_cm": 193,
+    "age": 17,
+    "norm_name": "jorge sanchez",
+    "lb_name": "Jorge Sanchez"
+  },
+  "229601587496708": {
+    "position_group": null,
+    "allowed_groups": [
+      "Base",
+      "Exterior"
+    ],
+    "pos_precision": "partial",
+    "pos_raw": "G",
+    "height_cm": 178,
+    "age": 21,
+    "norm_name": "franco zandomeni",
+    "lb_name": "Franco Zandomeni"
+  },
+  "260502196309449": {
+    "position_group": "Base",
+    "allowed_groups": [
+      "Base"
+    ],
+    "pos_precision": "exact",
+    "pos_raw": "PG",
+    "height_cm": 184,
+    "age": 20,
+    "norm_name": "martin gonzalez",
+    "lb_name": "Martin Gonzalez"
+  },
+  "267264452178362": {
+    "position_group": "Exterior",
+    "allowed_groups": [
+      "Exterior"
+    ],
+    "pos_precision": "exact",
+    "pos_raw": "SG",
+    "height_cm": 192,
+    "age": 31,
+    "norm_name": "mateo fazzini",
+    "lb_name": "Mateo Fazzini"
+  }
 }

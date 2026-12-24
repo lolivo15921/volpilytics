@@ -1,0 +1,6357 @@
+[
+  {
+    "name": "Martin Gonzalez",
+    "norm_name": "martin gonzalez",
+    "pos_raw": "PG",
+    "position_group": "Base",
+    "allowed_groups": [
+      "Base"
+    ],
+    "pos_precision": "exact",
+    "height_cm": 184,
+    "age": 20,
+    "jersey": "",
+    "team_slug": "3-de-Febrero-San-Andres",
+    "league": "fed"
+  },
+  {
+    "name": "Agustin Heredia",
+    "norm_name": "agustin heredia",
+    "pos_raw": "G",
+    "position_group": null,
+    "allowed_groups": [
+      "Base",
+      "Exterior"
+    ],
+    "pos_precision": "partial",
+    "height_cm": 171,
+    "age": 32,
+    "jersey": "",
+    "team_slug": "3-de-Febrero-San-Andres",
+    "league": "fed"
+  },
+  {
+    "name": "Tomas Gomez",
+    "norm_name": "tomas gomez",
+    "pos_raw": "F",
+    "position_group": null,
+    "allowed_groups": [
+      "Exterior",
+      "Interior"
+    ],
+    "pos_precision": "partial",
+    "height_cm": 194,
+    "age": 26,
+    "jersey": "",
+    "team_slug": "3-de-Febrero-San-Andres",
+    "league": "fed"
+  },
+  {
+    "name": "Santiago Martinez",
+    "norm_name": "santiago martinez",
+    "pos_raw": "PG",
+    "position_group": "Base",
+    "allowed_groups": [
+      "Base"
+    ],
+    "pos_precision": "exact",
+    "height_cm": null,
+    "age": null,
+    "jersey": "",
+    "team_slug": "3-de-Febrero-San-Andres",
+    "league": "fed"
+  },
+  {
+    "name": "Dragan Capitanich",
+    "norm_name": "dragan capitanich",
+    "pos_raw": "G",
+    "position_group": null,
+    "allowed_groups": [
+      "Base",
+      "Exterior"
+    ],
+    "pos_precision": "partial",
+    "height_cm": 189,
+    "age": 22,
+    "jersey": "4",
+    "team_slug": "Alma-Juniors-Esperanza",
+    "league": "fed"
+  },
+  {
+    "name": "Nicolas Correnti",
+    "norm_name": "nicolas correnti",
+    "pos_raw": "PG",
+    "position_group": "Base",
+    "allowed_groups": [
+      "Base"
+    ],
+    "pos_precision": "exact",
+    "height_cm": 185,
+    "age": 21,
+    "jersey": "7",
+    "team_slug": "Alma-Juniors-Esperanza",
+    "league": "fed"
+  },
+  {
+    "name": "Danilo Delset",
+    "norm_name": "danilo delset",
+    "pos_raw": "F",
+    "position_group": null,
+    "allowed_groups": [
+      "Exterior",
+      "Interior"
+    ],
+    "pos_precision": "partial",
+    "height_cm": 198,
+    "age": 39,
+    "jersey": "5",
+    "team_slug": "Alma-Juniors-Esperanza",
+    "league": "fed"
+  },
+  {
+    "name": "Roman Talotti",
+    "norm_name": "roman talotti",
+    "pos_raw": "G",
+    "position_group": null,
+    "allowed_groups": [
+      "Base",
+      "Exterior"
+    ],
+    "pos_precision": "partial",
+    "height_cm": 188,
+    "age": 25,
+    "jersey": "8",
+    "team_slug": "Alma-Juniors-Esperanza",
+    "league": "fed"
+  },
+  {
+    "name": "Ivan Antoniuk",
+    "norm_name": "ivan antoniuk",
+    "pos_raw": "PF",
+    "position_group": "Interior",
+    "allowed_groups": [
+      "Interior"
+    ],
+    "pos_precision": "exact",
+    "height_cm": 202,
+    "age": 20,
+    "jersey": "4",
+    "team_slug": "Alma-Juniors-Esperanza",
+    "league": "fed"
+  },
+  {
+    "name": "Eduardo Nunez",
+    "norm_name": "eduardo nunez",
+    "pos_raw": "C",
+    "position_group": "Interior",
+    "allowed_groups": [
+      "Interior"
+    ],
+    "pos_precision": "exact",
+    "height_cm": 205,
+    "age": 32,
+    "jersey": "12",
+    "team_slug": "Alma-Juniors-Esperanza",
+    "league": "fed"
+  },
+  {
+    "name": "Andres Lugli",
+    "norm_name": "andres lugli",
+    "pos_raw": "PG",
+    "position_group": "Base",
+    "allowed_groups": [
+      "Base"
+    ],
+    "pos_precision": "exact",
+    "height_cm": 188,
+    "age": 17,
+    "jersey": "",
+    "team_slug": "Alma-Juniors-Esperanza",
+    "league": "fed"
+  },
+  {
+    "name": "Leonardo Strack",
+    "norm_name": "leonardo strack",
+    "pos_raw": "SG",
+    "position_group": "Exterior",
+    "allowed_groups": [
+      "Exterior"
+    ],
+    "pos_precision": "exact",
+    "height_cm": 188,
+    "age": 19,
+    "jersey": "",
+    "team_slug": "Alma-Juniors-Esperanza",
+    "league": "fed"
+  },
+  {
+    "name": "Joaquin Deganutti",
+    "norm_name": "joaquin deganutti",
+    "pos_raw": "F/C",
+    "position_group": "Interior",
+    "allowed_groups": [
+      "Interior"
+    ],
+    "pos_precision": "exact",
+    "height_cm": 196,
+    "age": 18,
+    "jersey": "12",
+    "team_slug": "Alma-Juniors-Esperanza",
+    "league": "fed"
+  },
+  {
+    "name": "Manuel Garcia",
+    "norm_name": "manuel garcia",
+    "pos_raw": "PG",
+    "position_group": "Base",
+    "allowed_groups": [
+      "Base"
+    ],
+    "pos_precision": "exact",
+    "height_cm": 183,
+    "age": 18,
+    "jersey": "6",
+    "team_slug": "Alma-Juniors-Esperanza",
+    "league": "fed"
+  },
+  {
+    "name": "Lautaro Bouchet",
+    "norm_name": "lautaro bouchet",
+    "pos_raw": "F",
+    "position_group": null,
+    "allowed_groups": [
+      "Exterior",
+      "Interior"
+    ],
+    "pos_precision": "partial",
+    "height_cm": 197,
+    "age": 22,
+    "jersey": "6",
+    "team_slug": "Alma-Juniors-Esperanza",
+    "league": "fed"
+  },
+  {
+    "name": "Franco Farina",
+    "norm_name": "franco farina",
+    "pos_raw": "C",
+    "position_group": "Interior",
+    "allowed_groups": [
+      "Interior"
+    ],
+    "pos_precision": "exact",
+    "height_cm": 201,
+    "age": 20,
+    "jersey": "13",
+    "team_slug": "Alma-Juniors-Esperanza",
+    "league": "fed"
+  },
+  {
+    "name": "German Fernandez",
+    "norm_name": "german fernandez",
+    "pos_raw": "PF",
+    "position_group": "Interior",
+    "allowed_groups": [
+      "Interior"
+    ],
+    "pos_precision": "exact",
+    "height_cm": 200,
+    "age": 21,
+    "jersey": "5",
+    "team_slug": "Alma-Juniors-Esperanza",
+    "league": "fed"
+  },
+  {
+    "name": "Matias Barberis",
+    "norm_name": "matias barberis",
+    "pos_raw": "F",
+    "position_group": null,
+    "allowed_groups": [
+      "Exterior",
+      "Interior"
+    ],
+    "pos_precision": "partial",
+    "height_cm": 197,
+    "age": 25,
+    "jersey": "10",
+    "team_slug": "Almagro-de-Esperanza",
+    "league": "fed"
+  },
+  {
+    "name": "Juan Zanotti",
+    "norm_name": "juan zanotti",
+    "pos_raw": "G",
+    "position_group": null,
+    "allowed_groups": [
+      "Base",
+      "Exterior"
+    ],
+    "pos_precision": "partial",
+    "height_cm": 175,
+    "age": 24,
+    "jersey": "",
+    "team_slug": "Almagro-de-Esperanza",
+    "league": "fed"
+  },
+  {
+    "name": "Juan Morales",
+    "norm_name": "juan morales",
+    "pos_raw": "F",
+    "position_group": null,
+    "allowed_groups": [
+      "Exterior",
+      "Interior"
+    ],
+    "pos_precision": "partial",
+    "height_cm": 202,
+    "age": 21,
+    "jersey": "11",
+    "team_slug": "Almagro-de-Esperanza",
+    "league": "fed"
+  },
+  {
+    "name": "Leandro Ayala",
+    "norm_name": "leandro ayala",
+    "pos_raw": "F",
+    "position_group": null,
+    "allowed_groups": [
+      "Exterior",
+      "Interior"
+    ],
+    "pos_precision": "partial",
+    "height_cm": 198,
+    "age": 27,
+    "jersey": "",
+    "team_slug": "Almagro-de-Esperanza",
+    "league": "fed"
+  },
+  {
+    "name": "Roy Melchiorre",
+    "norm_name": "roy melchiorre",
+    "pos_raw": "PG",
+    "position_group": "Base",
+    "allowed_groups": [
+      "Base"
+    ],
+    "pos_precision": "exact",
+    "height_cm": 180,
+    "age": 37,
+    "jersey": "10",
+    "team_slug": "Almagro-de-Esperanza",
+    "league": "fed"
+  },
+  {
+    "name": "Maximiliano Tabieres",
+    "norm_name": "maximiliano tabieres",
+    "pos_raw": "PF",
+    "position_group": "Interior",
+    "allowed_groups": [
+      "Interior"
+    ],
+    "pos_precision": "exact",
+    "height_cm": 198,
+    "age": 20,
+    "jersey": "",
+    "team_slug": "Almagro-de-Esperanza",
+    "league": "fed"
+  },
+  {
+    "name": "Sebastian Rodriguez",
+    "norm_name": "sebastian rodriguez",
+    "pos_raw": "F",
+    "position_group": null,
+    "allowed_groups": [
+      "Exterior",
+      "Interior"
+    ],
+    "pos_precision": "partial",
+    "height_cm": 194,
+    "age": 26,
+    "jersey": "",
+    "team_slug": "Almagro-de-Esperanza",
+    "league": "fed"
+  },
+  {
+    "name": "Sebastian Andreoli",
+    "norm_name": "sebastian andreoli",
+    "pos_raw": "F",
+    "position_group": null,
+    "allowed_groups": [
+      "Exterior",
+      "Interior"
+    ],
+    "pos_precision": "partial",
+    "height_cm": 185,
+    "age": 28,
+    "jersey": "",
+    "team_slug": "Almagro-de-Esperanza",
+    "league": "fed"
+  },
+  {
+    "name": "German Oreggioni",
+    "norm_name": "german oreggioni",
+    "pos_raw": "F",
+    "position_group": null,
+    "allowed_groups": [
+      "Exterior",
+      "Interior"
+    ],
+    "pos_precision": "partial",
+    "height_cm": 190,
+    "age": 24,
+    "jersey": "",
+    "team_slug": "Almagro-de-Esperanza",
+    "league": "fed"
+  },
+  {
+    "name": "Alexis Abrate",
+    "norm_name": "alexis abrate",
+    "pos_raw": "F",
+    "position_group": null,
+    "allowed_groups": [
+      "Exterior",
+      "Interior"
+    ],
+    "pos_precision": "partial",
+    "height_cm": 198,
+    "age": 18,
+    "jersey": "",
+    "team_slug": "Almagro-de-Esperanza",
+    "league": "fed"
+  },
+  {
+    "name": "Pablo Fernandez",
+    "norm_name": "pablo fernandez",
+    "pos_raw": "C",
+    "position_group": "Interior",
+    "allowed_groups": [
+      "Interior"
+    ],
+    "pos_precision": "exact",
+    "height_cm": 200,
+    "age": 29,
+    "jersey": "4",
+    "team_slug": "Almagro-de-Esperanza",
+    "league": "fed"
+  },
+  {
+    "name": "Franco Zalabardo",
+    "norm_name": "franco zalabardo",
+    "pos_raw": "SG",
+    "position_group": "Exterior",
+    "allowed_groups": [
+      "Exterior"
+    ],
+    "pos_precision": "exact",
+    "height_cm": 190,
+    "age": 29,
+    "jersey": "4",
+    "team_slug": "All-Boys-Santa-Rosa",
+    "league": "fed"
+  },
+  {
+    "name": "Antonio Manera",
+    "norm_name": "antonio manera",
+    "pos_raw": "PG",
+    "position_group": "Base",
+    "allowed_groups": [
+      "Base"
+    ],
+    "pos_precision": "exact",
+    "height_cm": 181,
+    "age": 26,
+    "jersey": "7",
+    "team_slug": "All-Boys-Santa-Rosa",
+    "league": "fed"
+  },
+  {
+    "name": "Gonzalo Yorio",
+    "norm_name": "gonzalo yorio",
+    "pos_raw": "PG",
+    "position_group": "Base",
+    "allowed_groups": [
+      "Base"
+    ],
+    "pos_precision": "exact",
+    "height_cm": 170,
+    "age": 16,
+    "jersey": "20",
+    "team_slug": "All-Boys-Santa-Rosa",
+    "league": "fed"
+  },
+  {
+    "name": "Vittorio Fazzini",
+    "norm_name": "vittorio fazzini",
+    "pos_raw": "SG",
+    "position_group": "Exterior",
+    "allowed_groups": [
+      "Exterior"
+    ],
+    "pos_precision": "exact",
+    "height_cm": 194,
+    "age": 23,
+    "jersey": "8",
+    "team_slug": "All-Boys-Santa-Rosa",
+    "league": "fed"
+  },
+  {
+    "name": "Mateo Fazzini",
+    "norm_name": "mateo fazzini",
+    "pos_raw": "SG",
+    "position_group": "Exterior",
+    "allowed_groups": [
+      "Exterior"
+    ],
+    "pos_precision": "exact",
+    "height_cm": 192,
+    "age": 25,
+    "jersey": "13",
+    "team_slug": "All-Boys-Santa-Rosa",
+    "league": "fed"
+  },
+  {
+    "name": "Bautista Villalba",
+    "norm_name": "bautista villalba",
+    "pos_raw": "PG",
+    "position_group": "Base",
+    "allowed_groups": [
+      "Base"
+    ],
+    "pos_precision": "exact",
+    "height_cm": 180,
+    "age": 20,
+    "jersey": "77",
+    "team_slug": "All-Boys-Santa-Rosa",
+    "league": "fed"
+  },
+  {
+    "name": "Nicolas Pinciaroli",
+    "norm_name": "nicolas pinciaroli",
+    "pos_raw": "G",
+    "position_group": null,
+    "allowed_groups": [
+      "Base",
+      "Exterior"
+    ],
+    "pos_precision": "partial",
+    "height_cm": 180,
+    "age": 21,
+    "jersey": "10",
+    "team_slug": "All-Boys-Santa-Rosa",
+    "league": "fed"
+  },
+  {
+    "name": "Marcelino Badillo",
+    "norm_name": "marcelino badillo",
+    "pos_raw": "G",
+    "position_group": null,
+    "allowed_groups": [
+      "Base",
+      "Exterior"
+    ],
+    "pos_precision": "partial",
+    "height_cm": 185,
+    "age": 30,
+    "jersey": "5",
+    "team_slug": "All-Boys-Santa-Rosa",
+    "league": "fed"
+  },
+  {
+    "name": "Emanuel Lopez",
+    "norm_name": "emanuel lopez",
+    "pos_raw": "G",
+    "position_group": null,
+    "allowed_groups": [
+      "Base",
+      "Exterior"
+    ],
+    "pos_precision": "partial",
+    "height_cm": 186,
+    "age": 30,
+    "jersey": "10",
+    "team_slug": "Atletico-Regina-de-Rio-Negro",
+    "league": "fed"
+  },
+  {
+    "name": "Gaston Gonzalez",
+    "norm_name": "gaston gonzalez",
+    "pos_raw": "PG",
+    "position_group": "Base",
+    "allowed_groups": [
+      "Base"
+    ],
+    "pos_precision": "exact",
+    "height_cm": 175,
+    "age": 33,
+    "jersey": "9",
+    "team_slug": "Atletico-Regina-de-Rio-Negro",
+    "league": "fed"
+  },
+  {
+    "name": "Rodrigo Pascal",
+    "norm_name": "rodrigo pascal",
+    "pos_raw": "C",
+    "position_group": "Interior",
+    "allowed_groups": [
+      "Interior"
+    ],
+    "pos_precision": "exact",
+    "height_cm": 197,
+    "age": 27,
+    "jersey": "13",
+    "team_slug": "Atletico-Regina-de-Rio-Negro",
+    "league": "fed"
+  },
+  {
+    "name": "Luciano Zupanovich",
+    "norm_name": "luciano zupanovich",
+    "pos_raw": "G",
+    "position_group": null,
+    "allowed_groups": [
+      "Base",
+      "Exterior"
+    ],
+    "pos_precision": "partial",
+    "height_cm": 187,
+    "age": 29,
+    "jersey": "",
+    "team_slug": "Atletico-Regina-de-Rio-Negro",
+    "league": "fed"
+  },
+  {
+    "name": "German Francia",
+    "norm_name": "german francia",
+    "pos_raw": "F",
+    "position_group": null,
+    "allowed_groups": [
+      "Exterior",
+      "Interior"
+    ],
+    "pos_precision": "partial",
+    "height_cm": 195,
+    "age": 24,
+    "jersey": "",
+    "team_slug": "Atletico-Regina-de-Rio-Negro",
+    "league": "fed"
+  },
+  {
+    "name": "Facundo Fillol",
+    "norm_name": "facundo fillol",
+    "pos_raw": "F/G",
+    "position_group": "Exterior",
+    "allowed_groups": [
+      "Exterior"
+    ],
+    "pos_precision": "exact",
+    "height_cm": 194,
+    "age": 26,
+    "jersey": "7",
+    "team_slug": "Atletico-Regina-de-Rio-Negro",
+    "league": "fed"
+  },
+  {
+    "name": "Diego Corazza",
+    "norm_name": "diego corazza",
+    "pos_raw": "G/F",
+    "position_group": "Exterior",
+    "allowed_groups": [
+      "Exterior"
+    ],
+    "pos_precision": "exact",
+    "height_cm": 194,
+    "age": 26,
+    "jersey": "14",
+    "team_slug": "Atletico-Regina-de-Rio-Negro",
+    "league": "fed"
+  },
+  {
+    "name": "Diego Felicevich",
+    "norm_name": "diego felicevich",
+    "pos_raw": "F/C",
+    "position_group": "Interior",
+    "allowed_groups": [
+      "Interior"
+    ],
+    "pos_precision": "exact",
+    "height_cm": 196,
+    "age": 25,
+    "jersey": "4",
+    "team_slug": "Atletico-Regina-de-Rio-Negro",
+    "league": "fed"
+  },
+  {
+    "name": "Manuel Navarro",
+    "norm_name": "manuel navarro",
+    "pos_raw": "F/C",
+    "position_group": "Interior",
+    "allowed_groups": [
+      "Interior"
+    ],
+    "pos_precision": "exact",
+    "height_cm": 193,
+    "age": 17,
+    "jersey": "5",
+    "team_slug": "Atletico-Regina-de-Rio-Negro",
+    "league": "fed"
+  },
+  {
+    "name": "Emiliano Piccinini",
+    "norm_name": "emiliano piccinini",
+    "pos_raw": "F",
+    "position_group": null,
+    "allowed_groups": [
+      "Exterior",
+      "Interior"
+    ],
+    "pos_precision": "partial",
+    "height_cm": 190,
+    "age": 28,
+    "jersey": "11",
+    "team_slug": "Atletico-Regina-de-Rio-Negro",
+    "league": "fed"
+  },
+  {
+    "name": "Marcos Lueg",
+    "norm_name": "marcos lueg",
+    "pos_raw": "F",
+    "position_group": null,
+    "allowed_groups": [
+      "Exterior",
+      "Interior"
+    ],
+    "pos_precision": "partial",
+    "height_cm": 194,
+    "age": 21,
+    "jersey": "7",
+    "team_slug": "Atletico-Regina-de-Rio-Negro",
+    "league": "fed"
+  },
+  {
+    "name": "Tevin Glass",
+    "norm_name": "tevin glass",
+    "pos_raw": "C",
+    "position_group": "Interior",
+    "allowed_groups": [
+      "Interior"
+    ],
+    "pos_precision": "exact",
+    "height_cm": 203,
+    "age": 23,
+    "jersey": "",
+    "team_slug": "Asociacion-Mitre-Tucuman",
+    "league": "fed"
+  },
+  {
+    "name": "Lenny Daniel",
+    "norm_name": "lenny daniel",
+    "pos_raw": "C",
+    "position_group": "Interior",
+    "allowed_groups": [
+      "Interior"
+    ],
+    "pos_precision": "exact",
+    "height_cm": 203,
+    "age": 30,
+    "jersey": "2",
+    "team_slug": "Asociacion-Mitre-Tucuman",
+    "league": "fed"
+  },
+  {
+    "name": "Jose Muruaga",
+    "norm_name": "jose muruaga",
+    "pos_raw": "G",
+    "position_group": null,
+    "allowed_groups": [
+      "Base",
+      "Exterior"
+    ],
+    "pos_precision": "partial",
+    "height_cm": 188,
+    "age": 33,
+    "jersey": "4",
+    "team_slug": "Asociacion-Mitre-Tucuman",
+    "league": "fed"
+  },
+  {
+    "name": "Joaquin Giordana",
+    "norm_name": "joaquin giordana",
+    "pos_raw": "PG",
+    "position_group": "Base",
+    "allowed_groups": [
+      "Base"
+    ],
+    "pos_precision": "exact",
+    "height_cm": 182,
+    "age": 27,
+    "jersey": "6",
+    "team_slug": "Asociacion-Mitre-Tucuman",
+    "league": "fed"
+  },
+  {
+    "name": "Pablo Osores",
+    "norm_name": "pablo osores",
+    "pos_raw": "SF",
+    "position_group": "Exterior",
+    "allowed_groups": [
+      "Exterior"
+    ],
+    "pos_precision": "exact",
+    "height_cm": 194,
+    "age": 31,
+    "jersey": "10",
+    "team_slug": "Asociacion-Mitre-Tucuman",
+    "league": "fed"
+  },
+  {
+    "name": "Luis Arganaraz",
+    "norm_name": "luis arganaraz",
+    "pos_raw": "F/C",
+    "position_group": "Interior",
+    "allowed_groups": [
+      "Interior"
+    ],
+    "pos_precision": "exact",
+    "height_cm": 202,
+    "age": 31,
+    "jersey": "15",
+    "team_slug": "Asociacion-Mitre-Tucuman",
+    "league": "fed"
+  },
+  {
+    "name": "Matias Martinez",
+    "norm_name": "matias martinez",
+    "pos_raw": "G/F",
+    "position_group": "Exterior",
+    "allowed_groups": [
+      "Exterior"
+    ],
+    "pos_precision": "exact",
+    "height_cm": 195,
+    "age": 23,
+    "jersey": "10",
+    "team_slug": "Asociacion-Mitre-Tucuman",
+    "league": "fed"
+  },
+  {
+    "name": "Enzo Amado",
+    "norm_name": "enzo amado",
+    "pos_raw": "PG",
+    "position_group": "Base",
+    "allowed_groups": [
+      "Base"
+    ],
+    "pos_precision": "exact",
+    "height_cm": 183,
+    "age": 22,
+    "jersey": "",
+    "team_slug": "Asociacion-Mitre-Tucuman",
+    "league": "fed"
+  },
+  {
+    "name": "Mateo Battistino",
+    "norm_name": "mateo battistino",
+    "pos_raw": "PG",
+    "position_group": "Base",
+    "allowed_groups": [
+      "Base"
+    ],
+    "pos_precision": "exact",
+    "height_cm": 186,
+    "age": 19,
+    "jersey": "7",
+    "team_slug": "Asociacion-Mitre-Tucuman",
+    "league": "fed"
+  },
+  {
+    "name": "Bruno Ingratta",
+    "norm_name": "bruno ingratta",
+    "pos_raw": "PF",
+    "position_group": "Interior",
+    "allowed_groups": [
+      "Interior"
+    ],
+    "pos_precision": "exact",
+    "height_cm": 202,
+    "age": 32,
+    "jersey": "5",
+    "team_slug": "Asociacion-Mitre-Tucuman",
+    "league": "fed"
+  },
+  {
+    "name": "Wellington Rodrigues",
+    "norm_name": "wellington rodrigues",
+    "pos_raw": "F",
+    "position_group": null,
+    "allowed_groups": [
+      "Exterior",
+      "Interior"
+    ],
+    "pos_precision": "partial",
+    "height_cm": 198,
+    "age": 25,
+    "jersey": "",
+    "team_slug": "Atletico-Sastre",
+    "league": "fed"
+  },
+  {
+    "name": "Jose Fabio",
+    "norm_name": "jose fabio",
+    "pos_raw": "F/C",
+    "position_group": "Interior",
+    "allowed_groups": [
+      "Interior"
+    ],
+    "pos_precision": "exact",
+    "height_cm": 200,
+    "age": 37,
+    "jersey": "12",
+    "team_slug": "Banda-Norte-Rio-Cuarto",
+    "league": "fed"
+  },
+  {
+    "name": "Fernando Titarelli",
+    "norm_name": "fernando titarelli",
+    "pos_raw": "PG",
+    "position_group": "Base",
+    "allowed_groups": [
+      "Base"
+    ],
+    "pos_precision": "exact",
+    "height_cm": 183,
+    "age": 32,
+    "jersey": "8",
+    "team_slug": "Banda-Norte-Rio-Cuarto",
+    "league": "fed"
+  },
+  {
+    "name": "Lucas Barlasina",
+    "norm_name": "lucas barlasina",
+    "pos_raw": "SG",
+    "position_group": "Exterior",
+    "allowed_groups": [
+      "Exterior"
+    ],
+    "pos_precision": "exact",
+    "height_cm": 194,
+    "age": 32,
+    "jersey": "11",
+    "team_slug": "Banda-Norte-Rio-Cuarto",
+    "league": "fed"
+  },
+  {
+    "name": "Matias Ruffino",
+    "norm_name": "matias ruffino",
+    "pos_raw": "F/G",
+    "position_group": "Exterior",
+    "allowed_groups": [
+      "Exterior"
+    ],
+    "pos_precision": "exact",
+    "height_cm": 194,
+    "age": 20,
+    "jersey": "13",
+    "team_slug": "Banda-Norte-Rio-Cuarto",
+    "league": "fed"
+  },
+  {
+    "name": "Al'Lonzo Coleman",
+    "norm_name": "al lonzo coleman",
+    "pos_raw": "F",
+    "position_group": null,
+    "allowed_groups": [
+      "Exterior",
+      "Interior"
+    ],
+    "pos_precision": "partial",
+    "height_cm": 203,
+    "age": 25,
+    "jersey": "34",
+    "team_slug": "Banda-Norte-Rio-Cuarto",
+    "league": "fed"
+  },
+  {
+    "name": "Adrian Forastieri",
+    "norm_name": "adrian forastieri",
+    "pos_raw": "G",
+    "position_group": null,
+    "allowed_groups": [
+      "Base",
+      "Exterior"
+    ],
+    "pos_precision": "partial",
+    "height_cm": 187,
+    "age": 31,
+    "jersey": "14",
+    "team_slug": "Banda-Norte-Rio-Cuarto",
+    "league": "fed"
+  },
+  {
+    "name": "Andres Lugli",
+    "norm_name": "andres lugli",
+    "pos_raw": "PG",
+    "position_group": "Base",
+    "allowed_groups": [
+      "Base"
+    ],
+    "pos_precision": "exact",
+    "height_cm": 188,
+    "age": 19,
+    "jersey": "",
+    "team_slug": "Banda-Norte-Rio-Cuarto",
+    "league": "fed"
+  },
+  {
+    "name": "Javier Ledesma",
+    "norm_name": "javier ledesma",
+    "pos_raw": "G/F",
+    "position_group": "Exterior",
+    "allowed_groups": [
+      "Exterior"
+    ],
+    "pos_precision": "exact",
+    "height_cm": 189,
+    "age": 33,
+    "jersey": "7",
+    "team_slug": "Banda-Norte-Rio-Cuarto",
+    "league": "fed"
+  },
+  {
+    "name": "Ricardo Centeno",
+    "norm_name": "ricardo centeno",
+    "pos_raw": "C",
+    "position_group": "Interior",
+    "allowed_groups": [
+      "Interior"
+    ],
+    "pos_precision": "exact",
+    "height_cm": 204,
+    "age": 35,
+    "jersey": "9",
+    "team_slug": "Banda-Norte-Rio-Cuarto",
+    "league": "fed"
+  },
+  {
+    "name": "Rodrigo Acuna",
+    "norm_name": "rodrigo acuna",
+    "pos_raw": "PF",
+    "position_group": "Interior",
+    "allowed_groups": [
+      "Interior"
+    ],
+    "pos_precision": "exact",
+    "height_cm": 198,
+    "age": 19,
+    "jersey": "28",
+    "team_slug": "Banda-Norte-Rio-Cuarto",
+    "league": "fed"
+  },
+  {
+    "name": "Julian Chiera",
+    "norm_name": "julian chiera",
+    "pos_raw": "G/F",
+    "position_group": "Exterior",
+    "allowed_groups": [
+      "Exterior"
+    ],
+    "pos_precision": "exact",
+    "height_cm": 195,
+    "age": 23,
+    "jersey": "9",
+    "team_slug": "Banda-Norte-Rio-Cuarto",
+    "league": "fed"
+  },
+  {
+    "name": "German Bernhardt",
+    "norm_name": "german bernhardt",
+    "pos_raw": "PG",
+    "position_group": "Base",
+    "allowed_groups": [
+      "Base"
+    ],
+    "pos_precision": "exact",
+    "height_cm": 179,
+    "age": 28,
+    "jersey": "6",
+    "team_slug": "Banda-Norte-Rio-Cuarto",
+    "league": "fed"
+  },
+  {
+    "name": "Federico Ferrero",
+    "norm_name": "federico ferrero",
+    "pos_raw": "G",
+    "position_group": null,
+    "allowed_groups": [
+      "Base",
+      "Exterior"
+    ],
+    "pos_precision": "partial",
+    "height_cm": 188,
+    "age": 19,
+    "jersey": "4",
+    "team_slug": "Banda-Norte-Rio-Cuarto",
+    "league": "fed"
+  },
+  {
+    "name": "Gaston Galfre",
+    "norm_name": "gaston galfre",
+    "pos_raw": "F",
+    "position_group": null,
+    "allowed_groups": [
+      "Exterior",
+      "Interior"
+    ],
+    "pos_precision": "partial",
+    "height_cm": 192,
+    "age": 17,
+    "jersey": "13",
+    "team_slug": "Banda-Norte-Rio-Cuarto",
+    "league": "fed"
+  },
+  {
+    "name": "Lautaro Regis",
+    "norm_name": "lautaro regis",
+    "pos_raw": "F",
+    "position_group": null,
+    "allowed_groups": [
+      "Exterior",
+      "Interior"
+    ],
+    "pos_precision": "partial",
+    "height_cm": 188,
+    "age": 16,
+    "jersey": "13",
+    "team_slug": "Banda-Norte-Rio-Cuarto",
+    "league": "fed"
+  },
+  {
+    "name": "Gregorio Eseverri",
+    "norm_name": "gregorio eseverri",
+    "pos_raw": "F/G",
+    "position_group": "Exterior",
+    "allowed_groups": [
+      "Exterior"
+    ],
+    "pos_precision": "exact",
+    "height_cm": 194,
+    "age": 35,
+    "jersey": "5",
+    "team_slug": "Belgrano-San-Nicolas",
+    "league": "fed"
+  },
+  {
+    "name": "Jose Muruaga",
+    "norm_name": "jose muruaga",
+    "pos_raw": "G",
+    "position_group": null,
+    "allowed_groups": [
+      "Base",
+      "Exterior"
+    ],
+    "pos_precision": "partial",
+    "height_cm": 188,
+    "age": 36,
+    "jersey": "4",
+    "team_slug": "Belgrano-de-Tucuman",
+    "league": "fed"
+  },
+  {
+    "name": "Juan Vigiani",
+    "norm_name": "juan vigiani",
+    "pos_raw": "G",
+    "position_group": null,
+    "allowed_groups": [
+      "Base",
+      "Exterior"
+    ],
+    "pos_precision": "partial",
+    "height_cm": 189,
+    "age": 20,
+    "jersey": "10",
+    "team_slug": "Belgrano-de-Tucuman",
+    "league": "fed"
+  },
+  {
+    "name": "Jose Nacusse",
+    "norm_name": "jose nacusse",
+    "pos_raw": "PG",
+    "position_group": "Base",
+    "allowed_groups": [
+      "Base"
+    ],
+    "pos_precision": "exact",
+    "height_cm": 181,
+    "age": 26,
+    "jersey": "7",
+    "team_slug": "Belgrano-de-Tucuman",
+    "league": "fed"
+  },
+  {
+    "name": "Pablo Walter",
+    "norm_name": "pablo walter",
+    "pos_raw": "PF",
+    "position_group": "Interior",
+    "allowed_groups": [
+      "Interior"
+    ],
+    "pos_precision": "exact",
+    "height_cm": 202,
+    "age": 34,
+    "jersey": "13",
+    "team_slug": "Belgrano-de-Tucuman",
+    "league": "fed"
+  },
+  {
+    "name": "Gabriel Rojas",
+    "norm_name": "gabriel rojas",
+    "pos_raw": "PG",
+    "position_group": "Base",
+    "allowed_groups": [
+      "Base"
+    ],
+    "pos_precision": "exact",
+    "height_cm": 180,
+    "age": 20,
+    "jersey": "6",
+    "team_slug": "Belgrano-de-Tucuman",
+    "league": "fed"
+  },
+  {
+    "name": "Salvador Alvarez",
+    "norm_name": "salvador alvarez",
+    "pos_raw": "G",
+    "position_group": null,
+    "allowed_groups": [
+      "Base",
+      "Exterior"
+    ],
+    "pos_precision": "partial",
+    "height_cm": 180,
+    "age": 18,
+    "jersey": "11",
+    "team_slug": "Belgrano-de-Tucuman",
+    "league": "fed"
+  },
+  {
+    "name": "Amin Juarez",
+    "norm_name": "amin juarez",
+    "pos_raw": "G",
+    "position_group": null,
+    "allowed_groups": [
+      "Base",
+      "Exterior"
+    ],
+    "pos_precision": "partial",
+    "height_cm": 190,
+    "age": 19,
+    "jersey": "12",
+    "team_slug": "Belgrano-de-Tucuman",
+    "league": "fed"
+  },
+  {
+    "name": "Maximo Orfali",
+    "norm_name": "maximo orfali",
+    "pos_raw": "G",
+    "position_group": null,
+    "allowed_groups": [
+      "Base",
+      "Exterior"
+    ],
+    "pos_precision": "partial",
+    "height_cm": 191,
+    "age": 19,
+    "jersey": "15",
+    "team_slug": "Belgrano-de-Tucuman",
+    "league": "fed"
+  },
+  {
+    "name": "Walter Osores",
+    "norm_name": "walter osores",
+    "pos_raw": "F",
+    "position_group": null,
+    "allowed_groups": [
+      "Exterior",
+      "Interior"
+    ],
+    "pos_precision": "partial",
+    "height_cm": 191,
+    "age": 29,
+    "jersey": "5",
+    "team_slug": "Belgrano-de-Tucuman",
+    "league": "fed"
+  },
+  {
+    "name": "Juan Martin Bello",
+    "norm_name": "juan martin bello",
+    "pos_raw": "PG",
+    "position_group": "Base",
+    "allowed_groups": [
+      "Base"
+    ],
+    "pos_precision": "exact",
+    "height_cm": 177,
+    "age": 27,
+    "jersey": "",
+    "team_slug": "Club-Atletico-Caza-y-Pesca",
+    "league": "fed"
+  },
+  {
+    "name": "Juan Venegas",
+    "norm_name": "juan venegas",
+    "pos_raw": "PG",
+    "position_group": "Base",
+    "allowed_groups": [
+      "Base"
+    ],
+    "pos_precision": "exact",
+    "height_cm": 183,
+    "age": 26,
+    "jersey": "2",
+    "team_slug": "Club-Atletico-River-Plate-Buenos-Aires",
+    "league": "fed"
+  },
+  {
+    "name": "Jeremias Cardona",
+    "norm_name": "jeremias cardona",
+    "pos_raw": "G",
+    "position_group": null,
+    "allowed_groups": [
+      "Base",
+      "Exterior"
+    ],
+    "pos_precision": "partial",
+    "height_cm": 188,
+    "age": 24,
+    "jersey": "6",
+    "team_slug": "Club-Atletico-River-Plate-Buenos-Aires",
+    "league": "fed"
+  },
+  {
+    "name": "Julian Aprea",
+    "norm_name": "julian aprea",
+    "pos_raw": "C",
+    "position_group": "Interior",
+    "allowed_groups": [
+      "Interior"
+    ],
+    "pos_precision": "exact",
+    "height_cm": 210,
+    "age": 39,
+    "jersey": "7",
+    "team_slug": "Club-Atletico-River-Plate-Buenos-Aires",
+    "league": "fed"
+  },
+  {
+    "name": "Alejo Digon",
+    "norm_name": "alejo digon",
+    "pos_raw": "SG",
+    "position_group": "Exterior",
+    "allowed_groups": [
+      "Exterior"
+    ],
+    "pos_precision": "exact",
+    "height_cm": 195,
+    "age": 27,
+    "jersey": "17",
+    "team_slug": "Club-Atletico-River-Plate-Buenos-Aires",
+    "league": "fed"
+  },
+  {
+    "name": "Juan Conte",
+    "norm_name": "juan conte",
+    "pos_raw": "G/F",
+    "position_group": "Exterior",
+    "allowed_groups": [
+      "Exterior"
+    ],
+    "pos_precision": "exact",
+    "height_cm": 192,
+    "age": 24,
+    "jersey": "3",
+    "team_slug": "Club-Atletico-River-Plate-Buenos-Aires",
+    "league": "fed"
+  },
+  {
+    "name": "Maximo Milovich",
+    "norm_name": "maximo milovich",
+    "pos_raw": "F",
+    "position_group": null,
+    "allowed_groups": [
+      "Exterior",
+      "Interior"
+    ],
+    "pos_precision": "partial",
+    "height_cm": 203,
+    "age": 25,
+    "jersey": "31",
+    "team_slug": "Club-Atletico-River-Plate-Buenos-Aires",
+    "league": "fed"
+  },
+  {
+    "name": "Felipe Pais",
+    "norm_name": "felipe pais",
+    "pos_raw": "SG",
+    "position_group": "Exterior",
+    "allowed_groups": [
+      "Exterior"
+    ],
+    "pos_precision": "exact",
+    "height_cm": 183,
+    "age": 37,
+    "jersey": "24",
+    "team_slug": "Club-Atletico-River-Plate-Buenos-Aires",
+    "league": "fed"
+  },
+  {
+    "name": "Mateo Fazzini",
+    "norm_name": "mateo fazzini",
+    "pos_raw": "SG",
+    "position_group": "Exterior",
+    "allowed_groups": [
+      "Exterior"
+    ],
+    "pos_precision": "exact",
+    "height_cm": 192,
+    "age": 31,
+    "jersey": "5",
+    "team_slug": "Club-Atletico-River-Plate-Buenos-Aires",
+    "league": "fed"
+  },
+  {
+    "name": "Genaro Lorio",
+    "norm_name": "genaro lorio",
+    "pos_raw": "SG",
+    "position_group": "Exterior",
+    "allowed_groups": [
+      "Exterior"
+    ],
+    "pos_precision": "exact",
+    "height_cm": 192,
+    "age": 29,
+    "jersey": "",
+    "team_slug": "Club-Atletico-River-Plate-Buenos-Aires",
+    "league": "fed"
+  },
+  {
+    "name": "Nicolas Kelman",
+    "norm_name": "nicolas kelman",
+    "pos_raw": "PG",
+    "position_group": "Base",
+    "allowed_groups": [
+      "Base"
+    ],
+    "pos_precision": "exact",
+    "height_cm": 182,
+    "age": 20,
+    "jersey": "23",
+    "team_slug": "Club-Atletico-River-Plate-Buenos-Aires",
+    "league": "fed"
+  },
+  {
+    "name": "Ariel Quinonero",
+    "norm_name": "ariel quinonero",
+    "pos_raw": "PG",
+    "position_group": "Base",
+    "allowed_groups": [
+      "Base"
+    ],
+    "pos_precision": "exact",
+    "height_cm": 169,
+    "age": 24,
+    "jersey": "",
+    "team_slug": "Club-Atletico-9-de-julio-Salta",
+    "league": "fed"
+  },
+  {
+    "name": "Lucas Villalba",
+    "norm_name": "lucas villalba",
+    "pos_raw": "PG",
+    "position_group": "Base",
+    "allowed_groups": [
+      "Base"
+    ],
+    "pos_precision": "exact",
+    "height_cm": 185,
+    "age": 36,
+    "jersey": "",
+    "team_slug": "Club-Atletico-9-de-julio-Salta",
+    "league": "fed"
+  },
+  {
+    "name": "Alan Vides",
+    "norm_name": "alan vides",
+    "pos_raw": "PG",
+    "position_group": "Base",
+    "allowed_groups": [
+      "Base"
+    ],
+    "pos_precision": "exact",
+    "height_cm": 180,
+    "age": 26,
+    "jersey": "",
+    "team_slug": "Club-Atletico-9-de-julio-Salta",
+    "league": "fed"
+  },
+  {
+    "name": "Franco Zalazar",
+    "norm_name": "franco zalazar",
+    "pos_raw": "F",
+    "position_group": null,
+    "allowed_groups": [
+      "Exterior",
+      "Interior"
+    ],
+    "pos_precision": "partial",
+    "height_cm": 195,
+    "age": 32,
+    "jersey": "",
+    "team_slug": "Club-Atletico-9-de-julio-Salta",
+    "league": "fed"
+  },
+  {
+    "name": "Felipe Sanchez",
+    "norm_name": "felipe sanchez",
+    "pos_raw": "PG",
+    "position_group": "Base",
+    "allowed_groups": [
+      "Base"
+    ],
+    "pos_precision": "exact",
+    "height_cm": 188,
+    "age": 21,
+    "jersey": "",
+    "team_slug": "Club-Atletico-Pilar-Zarate",
+    "league": "fed"
+  },
+  {
+    "name": "Facundo Romani",
+    "norm_name": "facundo romani",
+    "pos_raw": "PG",
+    "position_group": "Base",
+    "allowed_groups": [
+      "Base"
+    ],
+    "pos_precision": "exact",
+    "height_cm": 178,
+    "age": 30,
+    "jersey": "6",
+    "team_slug": "Club-Atletico-Pilar-Zarate",
+    "league": "fed"
+  },
+  {
+    "name": "Francisco Dinova",
+    "norm_name": "francisco dinova",
+    "pos_raw": "SF",
+    "position_group": "Exterior",
+    "allowed_groups": [
+      "Exterior"
+    ],
+    "pos_precision": "exact",
+    "height_cm": 189,
+    "age": 26,
+    "jersey": "11",
+    "team_slug": "Club-Atletico-Pilar-Zarate",
+    "league": "fed"
+  },
+  {
+    "name": "Joaquin Thorp",
+    "norm_name": "joaquin thorp",
+    "pos_raw": "C",
+    "position_group": "Interior",
+    "allowed_groups": [
+      "Interior"
+    ],
+    "pos_precision": "exact",
+    "height_cm": 202,
+    "age": 20,
+    "jersey": "",
+    "team_slug": "Club-Atletico-Pilar-Zarate",
+    "league": "fed"
+  },
+  {
+    "name": "Sebastian Sevegnani",
+    "norm_name": "sebastian sevegnani",
+    "pos_raw": "F",
+    "position_group": null,
+    "allowed_groups": [
+      "Exterior",
+      "Interior"
+    ],
+    "pos_precision": "partial",
+    "height_cm": 198,
+    "age": 34,
+    "jersey": "",
+    "team_slug": "Club-Atletico-Pilar-Zarate",
+    "league": "fed"
+  },
+  {
+    "name": "Jonathan Ledesma",
+    "norm_name": "jonathan ledesma",
+    "pos_raw": "G",
+    "position_group": null,
+    "allowed_groups": [
+      "Base",
+      "Exterior"
+    ],
+    "pos_precision": "partial",
+    "height_cm": 187,
+    "age": 28,
+    "jersey": "7",
+    "team_slug": "Club-Atletico-Pilar-Zarate",
+    "league": "fed"
+  },
+  {
+    "name": "Martin Gareis",
+    "norm_name": "martin gareis",
+    "pos_raw": "C",
+    "position_group": "Interior",
+    "allowed_groups": [
+      "Interior"
+    ],
+    "pos_precision": "exact",
+    "height_cm": 202,
+    "age": 25,
+    "jersey": "5",
+    "team_slug": "Club-Atletico-Pilar-Zarate",
+    "league": "fed"
+  },
+  {
+    "name": "Gonzalo Lopez",
+    "norm_name": "gonzalo lopez",
+    "pos_raw": "F/G",
+    "position_group": "Exterior",
+    "allowed_groups": [
+      "Exterior"
+    ],
+    "pos_precision": "exact",
+    "height_cm": 194,
+    "age": 18,
+    "jersey": "13",
+    "team_slug": "Club-Atletico-Pilar-Zarate",
+    "league": "fed"
+  },
+  {
+    "name": "Diego Pena",
+    "norm_name": "diego pena",
+    "pos_raw": "PF",
+    "position_group": "Interior",
+    "allowed_groups": [
+      "Interior"
+    ],
+    "pos_precision": "exact",
+    "height_cm": 195,
+    "age": 21,
+    "jersey": "25",
+    "team_slug": "Club-Atletico-Pilar-Zarate",
+    "league": "fed"
+  },
+  {
+    "name": "Agustin Avalos",
+    "norm_name": "agustin avalos",
+    "pos_raw": "PG",
+    "position_group": "Base",
+    "allowed_groups": [
+      "Base"
+    ],
+    "pos_precision": "exact",
+    "height_cm": 180,
+    "age": 17,
+    "jersey": "14",
+    "team_slug": "Club-Atletico-Pilar-Zarate",
+    "league": "fed"
+  },
+  {
+    "name": "Joel Bianchi",
+    "norm_name": "joel bianchi",
+    "pos_raw": "SG",
+    "position_group": "Exterior",
+    "allowed_groups": [
+      "Exterior"
+    ],
+    "pos_precision": "exact",
+    "height_cm": 193,
+    "age": 18,
+    "jersey": "4",
+    "team_slug": "Club-Atletico-Pilar-Zarate",
+    "league": "fed"
+  },
+  {
+    "name": "Martiniano Ayusa",
+    "norm_name": "martiniano ayusa",
+    "pos_raw": "PG",
+    "position_group": "Base",
+    "allowed_groups": [
+      "Base"
+    ],
+    "pos_precision": "exact",
+    "height_cm": 174,
+    "age": 18,
+    "jersey": "6",
+    "team_slug": "Club-Atletico-Talleres-de-Tafi-Viejo",
+    "league": "fed"
+  },
+  {
+    "name": "Miguel Diaz",
+    "norm_name": "miguel diaz",
+    "pos_raw": "F",
+    "position_group": null,
+    "allowed_groups": [
+      "Exterior",
+      "Interior"
+    ],
+    "pos_precision": "partial",
+    "height_cm": 192,
+    "age": 34,
+    "jersey": "9",
+    "team_slug": "Club-Atletico-Talleres-de-Tafi-Viejo",
+    "league": "fed"
+  },
+  {
+    "name": "Facundo Orresta",
+    "norm_name": "facundo orresta",
+    "pos_raw": "PG",
+    "position_group": "Base",
+    "allowed_groups": [
+      "Base"
+    ],
+    "pos_precision": "exact",
+    "height_cm": 176,
+    "age": 20,
+    "jersey": "14",
+    "team_slug": "Club-Atletico-Talleres-de-Tafi-Viejo",
+    "league": "fed"
+  },
+  {
+    "name": "Matias Bernan",
+    "norm_name": "matias bernan",
+    "pos_raw": "F",
+    "position_group": null,
+    "allowed_groups": [
+      "Exterior",
+      "Interior"
+    ],
+    "pos_precision": "partial",
+    "height_cm": 200,
+    "age": 19,
+    "jersey": "12",
+    "team_slug": "Club-Atletico-Talleres-de-Tafi-Viejo",
+    "league": "fed"
+  },
+  {
+    "name": "Gonzalo Rodriguez",
+    "norm_name": "gonzalo rodriguez",
+    "pos_raw": "G",
+    "position_group": null,
+    "allowed_groups": [
+      "Base",
+      "Exterior"
+    ],
+    "pos_precision": "partial",
+    "height_cm": 182,
+    "age": 20,
+    "jersey": "10",
+    "team_slug": "Club-Atletico-Talleres-de-Tafi-Viejo",
+    "league": "fed"
+  },
+  {
+    "name": "Jeronimo Solorzano",
+    "norm_name": "jeronimo solorzano",
+    "pos_raw": "F",
+    "position_group": null,
+    "allowed_groups": [
+      "Exterior",
+      "Interior"
+    ],
+    "pos_precision": "partial",
+    "height_cm": 196,
+    "age": 32,
+    "jersey": "7",
+    "team_slug": "Club-Atletico-Talleres-de-Tafi-Viejo",
+    "league": "fed"
+  },
+  {
+    "name": "Juan Diaz",
+    "norm_name": "juan diaz",
+    "pos_raw": "G/F",
+    "position_group": "Exterior",
+    "allowed_groups": [
+      "Exterior"
+    ],
+    "pos_precision": "exact",
+    "height_cm": 188,
+    "age": 25,
+    "jersey": "16",
+    "team_slug": "Club-Atletico-Talleres-de-Tafi-Viejo",
+    "league": "fed"
+  },
+  {
+    "name": "Ignacio Oliver",
+    "norm_name": "ignacio oliver",
+    "pos_raw": "F",
+    "position_group": null,
+    "allowed_groups": [
+      "Exterior",
+      "Interior"
+    ],
+    "pos_precision": "partial",
+    "height_cm": null,
+    "age": 20,
+    "jersey": "15",
+    "team_slug": "Club-Atletico-Talleres-de-Tafi-Viejo",
+    "league": "fed"
+  },
+  {
+    "name": "Mateo Codigoni",
+    "norm_name": "mateo codigoni",
+    "pos_raw": "F",
+    "position_group": null,
+    "allowed_groups": [
+      "Exterior",
+      "Interior"
+    ],
+    "pos_precision": "partial",
+    "height_cm": 191,
+    "age": 24,
+    "jersey": "5",
+    "team_slug": "Club-Atletico-Montmartre-de-Catamarca",
+    "league": "fed"
+  },
+  {
+    "name": "Juan Herrera",
+    "norm_name": "juan herrera",
+    "pos_raw": "PG",
+    "position_group": "Base",
+    "allowed_groups": [
+      "Base"
+    ],
+    "pos_precision": "exact",
+    "height_cm": 170,
+    "age": 24,
+    "jersey": "10",
+    "team_slug": "Club-Atletico-Montmartre-de-Catamarca",
+    "league": "fed"
+  },
+  {
+    "name": "Heraldo Russo",
+    "norm_name": "heraldo russo",
+    "pos_raw": "C",
+    "position_group": "Interior",
+    "allowed_groups": [
+      "Interior"
+    ],
+    "pos_precision": "exact",
+    "height_cm": 202,
+    "age": 24,
+    "jersey": "15",
+    "team_slug": "Club-Atletico-Montmartre-de-Catamarca",
+    "league": "fed"
+  },
+  {
+    "name": "Tomas Pereyra",
+    "norm_name": "tomas pereyra",
+    "pos_raw": "F",
+    "position_group": null,
+    "allowed_groups": [
+      "Exterior",
+      "Interior"
+    ],
+    "pos_precision": "partial",
+    "height_cm": 198,
+    "age": 24,
+    "jersey": "20",
+    "team_slug": "Club-Atletico-Montmartre-de-Catamarca",
+    "league": "fed"
+  },
+  {
+    "name": "Nicolas Seventich",
+    "norm_name": "nicolas seventich",
+    "pos_raw": "PG",
+    "position_group": "Base",
+    "allowed_groups": [
+      "Base"
+    ],
+    "pos_precision": "exact",
+    "height_cm": 187,
+    "age": 22,
+    "jersey": "",
+    "team_slug": "Club-Atletico-Montmartre-de-Catamarca",
+    "league": "fed"
+  },
+  {
+    "name": "Facundo Folmer",
+    "norm_name": "facundo folmer",
+    "pos_raw": "F",
+    "position_group": null,
+    "allowed_groups": [
+      "Exterior",
+      "Interior"
+    ],
+    "pos_precision": "partial",
+    "height_cm": 200,
+    "age": 21,
+    "jersey": "41",
+    "team_slug": "Club-Atletico-Montmartre-de-Catamarca",
+    "league": "fed"
+  },
+  {
+    "name": "Maximiliano Avila",
+    "norm_name": "maximiliano avila",
+    "pos_raw": "F",
+    "position_group": null,
+    "allowed_groups": [
+      "Exterior",
+      "Interior"
+    ],
+    "pos_precision": "partial",
+    "height_cm": 200,
+    "age": 39,
+    "jersey": "13",
+    "team_slug": "Club-Atletico-Montmartre-de-Catamarca",
+    "league": "fed"
+  },
+  {
+    "name": "Agustin Suarez",
+    "norm_name": "agustin suarez",
+    "pos_raw": "G/F",
+    "position_group": "Exterior",
+    "allowed_groups": [
+      "Exterior"
+    ],
+    "pos_precision": "exact",
+    "height_cm": 191,
+    "age": 25,
+    "jersey": "22",
+    "team_slug": "Club-Atletico-Montmartre-de-Catamarca",
+    "league": "fed"
+  },
+  {
+    "name": "Facundo Campos",
+    "norm_name": "facundo campos",
+    "pos_raw": "",
+    "position_group": null,
+    "allowed_groups": null,
+    "pos_precision": "none",
+    "height_cm": 187,
+    "age": 19,
+    "jersey": "2",
+    "team_slug": "Club-Atletico-Montmartre-de-Catamarca",
+    "league": "fed"
+  },
+  {
+    "name": "Eric Freeman",
+    "norm_name": "eric freeman",
+    "pos_raw": "C",
+    "position_group": "Interior",
+    "allowed_groups": [
+      "Interior"
+    ],
+    "pos_precision": "exact",
+    "height_cm": 205,
+    "age": 37,
+    "jersey": "8",
+    "team_slug": "Club-San-Justino",
+    "league": "fed"
+  },
+  {
+    "name": "Eduardo Schaab",
+    "norm_name": "eduardo schaab",
+    "pos_raw": "PG",
+    "position_group": "Base",
+    "allowed_groups": [
+      "Base"
+    ],
+    "pos_precision": "exact",
+    "height_cm": 172,
+    "age": 29,
+    "jersey": "",
+    "team_slug": "Club-San-Justino",
+    "league": "fed"
+  },
+  {
+    "name": "Nicolas Morales",
+    "norm_name": "nicolas morales",
+    "pos_raw": "C",
+    "position_group": "Interior",
+    "allowed_groups": [
+      "Interior"
+    ],
+    "pos_precision": "exact",
+    "height_cm": 205,
+    "age": 27,
+    "jersey": "",
+    "team_slug": "Club-San-Justino",
+    "league": "fed"
+  },
+  {
+    "name": "Alvaro Alvarez",
+    "norm_name": "alvaro alvarez",
+    "pos_raw": "G",
+    "position_group": null,
+    "allowed_groups": [
+      "Base",
+      "Exterior"
+    ],
+    "pos_precision": "partial",
+    "height_cm": 185,
+    "age": 22,
+    "jersey": "",
+    "team_slug": "Club-San-Justino",
+    "league": "fed"
+  },
+  {
+    "name": "Cristian Mamondi",
+    "norm_name": "cristian mamondi",
+    "pos_raw": "SG",
+    "position_group": "Exterior",
+    "allowed_groups": [
+      "Exterior"
+    ],
+    "pos_precision": "exact",
+    "height_cm": 193,
+    "age": 25,
+    "jersey": "",
+    "team_slug": "Club-San-Justino",
+    "league": "fed"
+  },
+  {
+    "name": "Gabriel Delbon",
+    "norm_name": "gabriel delbon",
+    "pos_raw": "G",
+    "position_group": null,
+    "allowed_groups": [
+      "Base",
+      "Exterior"
+    ],
+    "pos_precision": "partial",
+    "height_cm": 194,
+    "age": 20,
+    "jersey": "11",
+    "team_slug": "Club-San-Justino",
+    "league": "fed"
+  },
+  {
+    "name": "Lucas Fossatti",
+    "norm_name": "lucas fossatti",
+    "pos_raw": "F",
+    "position_group": null,
+    "allowed_groups": [
+      "Exterior",
+      "Interior"
+    ],
+    "pos_precision": "partial",
+    "height_cm": null,
+    "age": null,
+    "jersey": "",
+    "team_slug": "Club-San-Justino",
+    "league": "fed"
+  },
+  {
+    "name": "Nicolas Lopez Cerdan",
+    "norm_name": "nicolas lopez cerdan",
+    "pos_raw": "SG",
+    "position_group": "Exterior",
+    "allowed_groups": [
+      "Exterior"
+    ],
+    "pos_precision": "exact",
+    "height_cm": null,
+    "age": null,
+    "jersey": "",
+    "team_slug": "Club-San-Justino",
+    "league": "fed"
+  },
+  {
+    "name": "Matias Lopez Cerdan",
+    "norm_name": "matias lopez cerdan",
+    "pos_raw": "PG",
+    "position_group": "Base",
+    "allowed_groups": [
+      "Base"
+    ],
+    "pos_precision": "exact",
+    "height_cm": null,
+    "age": null,
+    "jersey": "",
+    "team_slug": "Club-San-Justino",
+    "league": "fed"
+  },
+  {
+    "name": "Joaquin Luduena",
+    "norm_name": "joaquin luduena",
+    "pos_raw": "SG",
+    "position_group": "Exterior",
+    "allowed_groups": [
+      "Exterior"
+    ],
+    "pos_precision": "exact",
+    "height_cm": null,
+    "age": null,
+    "jersey": "",
+    "team_slug": "Club-San-Justino",
+    "league": "fed"
+  },
+  {
+    "name": "Matias Galligani",
+    "norm_name": "matias galligani",
+    "pos_raw": "PG",
+    "position_group": "Base",
+    "allowed_groups": [
+      "Base"
+    ],
+    "pos_precision": "exact",
+    "height_cm": 177,
+    "age": 20,
+    "jersey": "6",
+    "team_slug": "Club-San-Justino",
+    "league": "fed"
+  },
+  {
+    "name": "Lautaro Toranzo",
+    "norm_name": "lautaro toranzo",
+    "pos_raw": "F",
+    "position_group": null,
+    "allowed_groups": [
+      "Exterior",
+      "Interior"
+    ],
+    "pos_precision": "partial",
+    "height_cm": 195,
+    "age": 20,
+    "jersey": "6",
+    "team_slug": "Club-San-Justino",
+    "league": "fed"
+  },
+  {
+    "name": "Lucas Carreras",
+    "norm_name": "lucas carreras",
+    "pos_raw": "C",
+    "position_group": "Interior",
+    "allowed_groups": [
+      "Interior"
+    ],
+    "pos_precision": "exact",
+    "height_cm": 180,
+    "age": null,
+    "jersey": "",
+    "team_slug": "Club-San-Justino",
+    "league": "fed"
+  },
+  {
+    "name": "Luca Costanzo",
+    "norm_name": "luca costanzo",
+    "pos_raw": "SF",
+    "position_group": "Exterior",
+    "allowed_groups": [
+      "Exterior"
+    ],
+    "pos_precision": "exact",
+    "height_cm": null,
+    "age": null,
+    "jersey": "",
+    "team_slug": "Club-San-Justino",
+    "league": "fed"
+  },
+  {
+    "name": "Federico Castiarena",
+    "norm_name": "federico castiarena",
+    "pos_raw": "F/G",
+    "position_group": "Exterior",
+    "allowed_groups": [
+      "Exterior"
+    ],
+    "pos_precision": "exact",
+    "height_cm": 195,
+    "age": 25,
+    "jersey": "",
+    "team_slug": "Club-Social-de-Alejandro-Korn",
+    "league": "fed"
+  },
+  {
+    "name": "Manuel Rioyo",
+    "norm_name": "manuel rioyo",
+    "pos_raw": "G",
+    "position_group": null,
+    "allowed_groups": [
+      "Base",
+      "Exterior"
+    ],
+    "pos_precision": "partial",
+    "height_cm": 185,
+    "age": 30,
+    "jersey": "",
+    "team_slug": "Club-Social-de-Alejandro-Korn",
+    "league": "fed"
+  },
+  {
+    "name": "Joaquin Pre",
+    "norm_name": "joaquin pre",
+    "pos_raw": "G",
+    "position_group": null,
+    "allowed_groups": [
+      "Base",
+      "Exterior"
+    ],
+    "pos_precision": "partial",
+    "height_cm": 188,
+    "age": 30,
+    "jersey": "",
+    "team_slug": "Club-Social-de-Alejandro-Korn",
+    "league": "fed"
+  },
+  {
+    "name": "Ignacio Varisco",
+    "norm_name": "ignacio varisco",
+    "pos_raw": "F",
+    "position_group": null,
+    "allowed_groups": [
+      "Exterior",
+      "Interior"
+    ],
+    "pos_precision": "partial",
+    "height_cm": 202,
+    "age": 23,
+    "jersey": "95",
+    "team_slug": "Club-Sportivo-Pilar",
+    "league": "fed"
+  },
+  {
+    "name": "Jonatan Treise",
+    "norm_name": "jonatan treise",
+    "pos_raw": "PG",
+    "position_group": "Base",
+    "allowed_groups": [
+      "Base"
+    ],
+    "pos_precision": "exact",
+    "height_cm": 185,
+    "age": 39,
+    "jersey": "10",
+    "team_slug": "Club-Sportivo-Pilar",
+    "league": "fed"
+  },
+  {
+    "name": "Pablo Osores",
+    "norm_name": "pablo osores",
+    "pos_raw": "SF",
+    "position_group": "Exterior",
+    "allowed_groups": [
+      "Exterior"
+    ],
+    "pos_precision": "exact",
+    "height_cm": 194,
+    "age": 38,
+    "jersey": "10",
+    "team_slug": "Club-Sportivo-Pilar",
+    "league": "fed"
+  },
+  {
+    "name": "Facundo Jerez",
+    "norm_name": "facundo jerez",
+    "pos_raw": "C",
+    "position_group": "Interior",
+    "allowed_groups": [
+      "Interior"
+    ],
+    "pos_precision": "exact",
+    "height_cm": 202,
+    "age": 29,
+    "jersey": "14",
+    "team_slug": "Club-Sportivo-Pilar",
+    "league": "fed"
+  },
+  {
+    "name": "Martin Delgado",
+    "norm_name": "martin delgado",
+    "pos_raw": "C",
+    "position_group": "Interior",
+    "allowed_groups": [
+      "Interior"
+    ],
+    "pos_precision": "exact",
+    "height_cm": 202,
+    "age": 30,
+    "jersey": "23",
+    "team_slug": "Club-Sportivo-Pilar",
+    "league": "fed"
+  },
+  {
+    "name": "Bruno Conti",
+    "norm_name": "bruno conti",
+    "pos_raw": "PG",
+    "position_group": "Base",
+    "allowed_groups": [
+      "Base"
+    ],
+    "pos_precision": "exact",
+    "height_cm": 182,
+    "age": 24,
+    "jersey": "10",
+    "team_slug": "Club-Sportivo-Pilar",
+    "league": "fed"
+  },
+  {
+    "name": "Ezequiel Mazzeo",
+    "norm_name": "ezequiel mazzeo",
+    "pos_raw": "PG",
+    "position_group": "Base",
+    "allowed_groups": [
+      "Base"
+    ],
+    "pos_precision": "exact",
+    "height_cm": 180,
+    "age": 20,
+    "jersey": "2",
+    "team_slug": "Club-Sportivo-Pilar",
+    "league": "fed"
+  },
+  {
+    "name": "Emilio Polese",
+    "norm_name": "emilio polese",
+    "pos_raw": "G",
+    "position_group": null,
+    "allowed_groups": [
+      "Base",
+      "Exterior"
+    ],
+    "pos_precision": "partial",
+    "height_cm": 185,
+    "age": 22,
+    "jersey": "77",
+    "team_slug": "Club-Sportivo-Pilar",
+    "league": "fed"
+  },
+  {
+    "name": "Agustin Perez",
+    "norm_name": "agustin perez",
+    "pos_raw": "G",
+    "position_group": null,
+    "allowed_groups": [
+      "Base",
+      "Exterior"
+    ],
+    "pos_precision": "partial",
+    "height_cm": 192,
+    "age": 20,
+    "jersey": "18",
+    "team_slug": "Club-Social-y-Deportivo-Plottier",
+    "league": "fed"
+  },
+  {
+    "name": "Cristian Scaramuzzino",
+    "norm_name": "cristian scaramuzzino",
+    "pos_raw": "C",
+    "position_group": "Interior",
+    "allowed_groups": [
+      "Interior"
+    ],
+    "pos_precision": "exact",
+    "height_cm": 206,
+    "age": 27,
+    "jersey": "8",
+    "team_slug": "Club-Social-y-Deportivo-Plottier",
+    "league": "fed"
+  },
+  {
+    "name": "Nicolas Bravo",
+    "norm_name": "nicolas bravo",
+    "pos_raw": "PF",
+    "position_group": "Interior",
+    "allowed_groups": [
+      "Interior"
+    ],
+    "pos_precision": "exact",
+    "height_cm": 197,
+    "age": 19,
+    "jersey": "",
+    "team_slug": "Club-Social-y-Deportivo-Plottier",
+    "league": "fed"
+  },
+  {
+    "name": "Matias Galligani",
+    "norm_name": "matias galligani",
+    "pos_raw": "PG",
+    "position_group": "Base",
+    "allowed_groups": [
+      "Base"
+    ],
+    "pos_precision": "exact",
+    "height_cm": 177,
+    "age": 23,
+    "jersey": "6",
+    "team_slug": "Club-Social-y-Deportivo-Plottier",
+    "league": "fed"
+  },
+  {
+    "name": "Mario Sepulveda",
+    "norm_name": "mario sepulveda",
+    "pos_raw": "F",
+    "position_group": null,
+    "allowed_groups": [
+      "Exterior",
+      "Interior"
+    ],
+    "pos_precision": "partial",
+    "height_cm": 200,
+    "age": 42,
+    "jersey": "8",
+    "team_slug": "Club-Social-y-Deportivo-Plottier",
+    "league": "fed"
+  },
+  {
+    "name": "Howard Wilkerson",
+    "norm_name": "howard wilkerson",
+    "pos_raw": "C/F",
+    "position_group": "Interior",
+    "allowed_groups": [
+      "Interior"
+    ],
+    "pos_precision": "exact",
+    "height_cm": 198,
+    "age": 35,
+    "jersey": "31",
+    "team_slug": "Club-Social-y-Deportivo-Plottier",
+    "league": "fed"
+  },
+  {
+    "name": "Franco Ruesga",
+    "norm_name": "franco ruesga",
+    "pos_raw": "PG",
+    "position_group": "Base",
+    "allowed_groups": [
+      "Base"
+    ],
+    "pos_precision": "exact",
+    "height_cm": 178,
+    "age": 22,
+    "jersey": "7",
+    "team_slug": "Club-Social-y-Deportivo-Plottier",
+    "league": "fed"
+  },
+  {
+    "name": "Nahuel Martinez",
+    "norm_name": "nahuel martinez",
+    "pos_raw": "SG",
+    "position_group": "Exterior",
+    "allowed_groups": [
+      "Exterior"
+    ],
+    "pos_precision": "exact",
+    "height_cm": 188,
+    "age": 24,
+    "jersey": "",
+    "team_slug": "Club-Social-y-Deportivo-Plottier",
+    "league": "fed"
+  },
+  {
+    "name": "Francisco Gonzalez",
+    "norm_name": "francisco gonzalez",
+    "pos_raw": "SF",
+    "position_group": "Exterior",
+    "allowed_groups": [
+      "Exterior"
+    ],
+    "pos_precision": "exact",
+    "height_cm": 192,
+    "age": 25,
+    "jersey": "33",
+    "team_slug": "Club-Social-y-Deportivo-Plottier",
+    "league": "fed"
+  },
+  {
+    "name": "Julian Fedele",
+    "norm_name": "julian fedele",
+    "pos_raw": "G/F",
+    "position_group": "Exterior",
+    "allowed_groups": [
+      "Exterior"
+    ],
+    "pos_precision": "exact",
+    "height_cm": 192,
+    "age": 27,
+    "jersey": "11",
+    "team_slug": "Club-Social-y-Deportivo-Plottier",
+    "league": "fed"
+  },
+  {
+    "name": "Henry Cornelious",
+    "norm_name": "henry cornelious",
+    "pos_raw": "F",
+    "position_group": null,
+    "allowed_groups": [
+      "Exterior",
+      "Interior"
+    ],
+    "pos_precision": "partial",
+    "height_cm": 193,
+    "age": 24,
+    "jersey": "12",
+    "team_slug": "Club-Social-y-Deportivo-Plottier",
+    "league": "fed"
+  },
+  {
+    "name": "Santiago Assum",
+    "norm_name": "santiago assum",
+    "pos_raw": "F/G",
+    "position_group": "Exterior",
+    "allowed_groups": [
+      "Exterior"
+    ],
+    "pos_precision": "exact",
+    "height_cm": 194,
+    "age": 21,
+    "jersey": "9",
+    "team_slug": "Club-Social-y-Deportivo-Plottier",
+    "league": "fed"
+  },
+  {
+    "name": "Diontae Champion",
+    "norm_name": "diontae champion",
+    "pos_raw": "G",
+    "position_group": null,
+    "allowed_groups": [
+      "Base",
+      "Exterior"
+    ],
+    "pos_precision": "partial",
+    "height_cm": 200,
+    "age": null,
+    "jersey": "12",
+    "team_slug": "Club-Social-y-Deportivo-Plottier",
+    "league": "fed"
+  },
+  {
+    "name": "Francisco Rodriguez",
+    "norm_name": "francisco rodriguez",
+    "pos_raw": "SG",
+    "position_group": "Exterior",
+    "allowed_groups": [
+      "Exterior"
+    ],
+    "pos_precision": "exact",
+    "height_cm": 182,
+    "age": 18,
+    "jersey": "",
+    "team_slug": "Club-Social-y-Deportivo-Plottier",
+    "league": "fed"
+  },
+  {
+    "name": "F. Herreros",
+    "norm_name": "f herreros",
+    "pos_raw": "F",
+    "position_group": null,
+    "allowed_groups": [
+      "Exterior",
+      "Interior"
+    ],
+    "pos_precision": "partial",
+    "height_cm": 200,
+    "age": 18,
+    "jersey": "14",
+    "team_slug": "Club-Social-y-Deportivo-Plottier",
+    "league": "fed"
+  },
+  {
+    "name": "German Chiaruttini",
+    "norm_name": "german chiaruttini",
+    "pos_raw": "F",
+    "position_group": null,
+    "allowed_groups": [
+      "Exterior",
+      "Interior"
+    ],
+    "pos_precision": "partial",
+    "height_cm": 193,
+    "age": 27,
+    "jersey": "11",
+    "team_slug": "Club-Atletico-Tostado",
+    "league": "fed"
+  },
+  {
+    "name": "Jeremias Ledesma",
+    "norm_name": "jeremias ledesma",
+    "pos_raw": "F",
+    "position_group": null,
+    "allowed_groups": [
+      "Exterior",
+      "Interior"
+    ],
+    "pos_precision": "partial",
+    "height_cm": 193,
+    "age": 21,
+    "jersey": "8",
+    "team_slug": "Club-Atletico-Tostado",
+    "league": "fed"
+  },
+  {
+    "name": "Manuel Garcia",
+    "norm_name": "manuel garcia",
+    "pos_raw": "PG",
+    "position_group": "Base",
+    "allowed_groups": [
+      "Base"
+    ],
+    "pos_precision": "exact",
+    "height_cm": 183,
+    "age": 23,
+    "jersey": "6",
+    "team_slug": "Club-Atletico-Tostado",
+    "league": "fed"
+  },
+  {
+    "name": "Julio Ruiz",
+    "norm_name": "julio ruiz",
+    "pos_raw": "G/F",
+    "position_group": "Exterior",
+    "allowed_groups": [
+      "Exterior"
+    ],
+    "pos_precision": "exact",
+    "height_cm": 183,
+    "age": 33,
+    "jersey": "1",
+    "team_slug": "Club-Atletico-Tostado",
+    "league": "fed"
+  },
+  {
+    "name": "Alan Moreno",
+    "norm_name": "alan moreno",
+    "pos_raw": "PG",
+    "position_group": "Base",
+    "allowed_groups": [
+      "Base"
+    ],
+    "pos_precision": "exact",
+    "height_cm": 185,
+    "age": 20,
+    "jersey": "",
+    "team_slug": "Club-Atletico-Tostado",
+    "league": "fed"
+  },
+  {
+    "name": "Martin Perez",
+    "norm_name": "martin perez",
+    "pos_raw": "F",
+    "position_group": null,
+    "allowed_groups": [
+      "Exterior",
+      "Interior"
+    ],
+    "pos_precision": "partial",
+    "height_cm": 190,
+    "age": 18,
+    "jersey": "",
+    "team_slug": "Club-Atletico-Tostado",
+    "league": "fed"
+  },
+  {
+    "name": "Federico Herrera",
+    "norm_name": "federico herrera",
+    "pos_raw": "F/C",
+    "position_group": "Interior",
+    "allowed_groups": [
+      "Interior"
+    ],
+    "pos_precision": "exact",
+    "height_cm": 200,
+    "age": 24,
+    "jersey": "",
+    "team_slug": "Club-Atletico-Tostado",
+    "league": "fed"
+  },
+  {
+    "name": "Josue Santillan",
+    "norm_name": "josue santillan",
+    "pos_raw": "F",
+    "position_group": null,
+    "allowed_groups": [
+      "Exterior",
+      "Interior"
+    ],
+    "pos_precision": "partial",
+    "height_cm": 196,
+    "age": 15,
+    "jersey": "10",
+    "team_slug": "Club-Atletico-Tostado",
+    "league": "fed"
+  },
+  {
+    "name": "Mauro Natta",
+    "norm_name": "mauro natta",
+    "pos_raw": "G/F",
+    "position_group": "Exterior",
+    "allowed_groups": [
+      "Exterior"
+    ],
+    "pos_precision": "exact",
+    "height_cm": 192,
+    "age": 21,
+    "jersey": "3",
+    "team_slug": "Club-Atletico-Tostado",
+    "league": "fed"
+  },
+  {
+    "name": "Ignacio Echevarria",
+    "norm_name": "ignacio echevarria",
+    "pos_raw": "SG",
+    "position_group": "Exterior",
+    "allowed_groups": [
+      "Exterior"
+    ],
+    "pos_precision": "exact",
+    "height_cm": 195,
+    "age": 19,
+    "jersey": "2",
+    "team_slug": "Club-Atletico-Tostado",
+    "league": "fed"
+  },
+  {
+    "name": "Conrado Echevarria",
+    "norm_name": "conrado echevarria",
+    "pos_raw": "F/C",
+    "position_group": "Interior",
+    "allowed_groups": [
+      "Interior"
+    ],
+    "pos_precision": "exact",
+    "height_cm": 195,
+    "age": 19,
+    "jersey": "3",
+    "team_slug": "Club-Atletico-Tostado",
+    "league": "fed"
+  },
+  {
+    "name": "Jose Brancolino",
+    "norm_name": "jose brancolino",
+    "pos_raw": "F",
+    "position_group": null,
+    "allowed_groups": [
+      "Exterior",
+      "Interior"
+    ],
+    "pos_precision": "partial",
+    "height_cm": 179,
+    "age": 23,
+    "jersey": "10",
+    "team_slug": "Club-Atletico-Tostado",
+    "league": "fed"
+  },
+  {
+    "name": "Ezequiel Lamas",
+    "norm_name": "ezequiel lamas",
+    "pos_raw": "G",
+    "position_group": null,
+    "allowed_groups": [
+      "Base",
+      "Exterior"
+    ],
+    "pos_precision": "partial",
+    "height_cm": 180,
+    "age": 35,
+    "jersey": "",
+    "team_slug": "Deportivo-San-Andres-Buenos-Aires",
+    "league": "fed"
+  },
+  {
+    "name": "Javier Montero",
+    "norm_name": "javier montero",
+    "pos_raw": "F/C",
+    "position_group": "Interior",
+    "allowed_groups": [
+      "Interior"
+    ],
+    "pos_precision": "exact",
+    "height_cm": 200,
+    "age": 36,
+    "jersey": "",
+    "team_slug": "Deportivo-San-Andres-Buenos-Aires",
+    "league": "fed"
+  },
+  {
+    "name": "Leonardo Miranda",
+    "norm_name": "leonardo miranda",
+    "pos_raw": "C",
+    "position_group": "Interior",
+    "allowed_groups": [
+      "Interior"
+    ],
+    "pos_precision": "exact",
+    "height_cm": 199,
+    "age": 31,
+    "jersey": "",
+    "team_slug": "Deportivo-San-Andres-Buenos-Aires",
+    "league": "fed"
+  },
+  {
+    "name": "Gonzalo Jacquet",
+    "norm_name": "gonzalo jacquet",
+    "pos_raw": "F",
+    "position_group": null,
+    "allowed_groups": [
+      "Exterior",
+      "Interior"
+    ],
+    "pos_precision": "partial",
+    "height_cm": 200,
+    "age": 26,
+    "jersey": "",
+    "team_slug": "Deportivo-San-Andres-Buenos-Aires",
+    "league": "fed"
+  },
+  {
+    "name": "Dante Predazzi",
+    "norm_name": "dante predazzi",
+    "pos_raw": "F",
+    "position_group": null,
+    "allowed_groups": [
+      "Exterior",
+      "Interior"
+    ],
+    "pos_precision": "partial",
+    "height_cm": 195,
+    "age": 22,
+    "jersey": "",
+    "team_slug": "Deportivo-San-Andres-Buenos-Aires",
+    "league": "fed"
+  },
+  {
+    "name": "Nahuel Marchetti",
+    "norm_name": "nahuel marchetti",
+    "pos_raw": "PG",
+    "position_group": "Base",
+    "allowed_groups": [
+      "Base"
+    ],
+    "pos_precision": "exact",
+    "height_cm": 183,
+    "age": 18,
+    "jersey": "9",
+    "team_slug": "Deportivo-San-Andres-Buenos-Aires",
+    "league": "fed"
+  },
+  {
+    "name": "Christian Maida",
+    "norm_name": "christian maida",
+    "pos_raw": "F",
+    "position_group": null,
+    "allowed_groups": [
+      "Exterior",
+      "Interior"
+    ],
+    "pos_precision": "partial",
+    "height_cm": 195,
+    "age": 21,
+    "jersey": "",
+    "team_slug": "Deportivo-San-Andres-Buenos-Aires",
+    "league": "fed"
+  },
+  {
+    "name": "Jose Pappalardi",
+    "norm_name": "jose pappalardi",
+    "pos_raw": "C",
+    "position_group": "Interior",
+    "allowed_groups": [
+      "Interior"
+    ],
+    "pos_precision": "exact",
+    "height_cm": 203,
+    "age": 25,
+    "jersey": "14",
+    "team_slug": "Deportivo-San-Andres-Buenos-Aires",
+    "league": "fed"
+  },
+  {
+    "name": "Pablo Zaldo",
+    "norm_name": "pablo zaldo",
+    "pos_raw": "F",
+    "position_group": null,
+    "allowed_groups": [
+      "Exterior",
+      "Interior"
+    ],
+    "pos_precision": "partial",
+    "height_cm": 186,
+    "age": 26,
+    "jersey": "",
+    "team_slug": "Deportivo-San-Andres-Buenos-Aires",
+    "league": "fed"
+  },
+  {
+    "name": "Carlos Calvi",
+    "norm_name": "carlos calvi",
+    "pos_raw": "F",
+    "position_group": null,
+    "allowed_groups": [
+      "Exterior",
+      "Interior"
+    ],
+    "pos_precision": "partial",
+    "height_cm": 192,
+    "age": 23,
+    "jersey": "",
+    "team_slug": "Deportivo-San-Andres-Buenos-Aires",
+    "league": "fed"
+  },
+  {
+    "name": "Gaston Fredes",
+    "norm_name": "gaston fredes",
+    "pos_raw": "PF",
+    "position_group": "Interior",
+    "allowed_groups": [
+      "Interior"
+    ],
+    "pos_precision": "exact",
+    "height_cm": 197,
+    "age": 21,
+    "jersey": "",
+    "team_slug": "Ferro-Carril-Oeste-de-General-Pico",
+    "league": "fed"
+  },
+  {
+    "name": "Tomas Gianelli",
+    "norm_name": "tomas gianelli",
+    "pos_raw": "PG",
+    "position_group": "Base",
+    "allowed_groups": [
+      "Base"
+    ],
+    "pos_precision": "exact",
+    "height_cm": 183,
+    "age": 24,
+    "jersey": "7",
+    "team_slug": "Gimnasia-Villa-Del-Parque",
+    "league": "fed"
+  },
+  {
+    "name": "Ivan Macharashvilli",
+    "norm_name": "ivan macharashvilli",
+    "pos_raw": "G",
+    "position_group": null,
+    "allowed_groups": [
+      "Base",
+      "Exterior"
+    ],
+    "pos_precision": "partial",
+    "height_cm": 188,
+    "age": 21,
+    "jersey": "11",
+    "team_slug": "Gimnasia-Villa-Del-Parque",
+    "league": "fed"
+  },
+  {
+    "name": "Leandro Podesta",
+    "norm_name": "leandro podesta",
+    "pos_raw": "C",
+    "position_group": "Interior",
+    "allowed_groups": [
+      "Interior"
+    ],
+    "pos_precision": "exact",
+    "height_cm": 208,
+    "age": 23,
+    "jersey": "11",
+    "team_slug": "Gimnasia-Villa-Del-Parque",
+    "league": "fed"
+  },
+  {
+    "name": "Mauro Corvalan",
+    "norm_name": "mauro corvalan",
+    "pos_raw": "F",
+    "position_group": null,
+    "allowed_groups": [
+      "Exterior",
+      "Interior"
+    ],
+    "pos_precision": "partial",
+    "height_cm": 201,
+    "age": 20,
+    "jersey": "",
+    "team_slug": "Gimnasia-Villa-Del-Parque",
+    "league": "fed"
+  },
+  {
+    "name": "German Mastrocola",
+    "norm_name": "german mastrocola",
+    "pos_raw": "G",
+    "position_group": null,
+    "allowed_groups": [
+      "Base",
+      "Exterior"
+    ],
+    "pos_precision": "partial",
+    "height_cm": 185,
+    "age": 27,
+    "jersey": "4",
+    "team_slug": "Gimnasia-Villa-Del-Parque",
+    "league": "fed"
+  },
+  {
+    "name": "Juan Perez",
+    "norm_name": "juan perez",
+    "pos_raw": "G",
+    "position_group": null,
+    "allowed_groups": [
+      "Base",
+      "Exterior"
+    ],
+    "pos_precision": "partial",
+    "height_cm": 195,
+    "age": 20,
+    "jersey": "11",
+    "team_slug": "Gimnasia-Villa-Del-Parque",
+    "league": "fed"
+  },
+  {
+    "name": "Martin Massone",
+    "norm_name": "martin massone",
+    "pos_raw": "G/F",
+    "position_group": "Exterior",
+    "allowed_groups": [
+      "Exterior"
+    ],
+    "pos_precision": "exact",
+    "height_cm": 191,
+    "age": 18,
+    "jersey": "8",
+    "team_slug": "Gimnasia-Villa-Del-Parque",
+    "league": "fed"
+  },
+  {
+    "name": "Nahuel Lofredo",
+    "norm_name": "nahuel lofredo",
+    "pos_raw": "PF",
+    "position_group": "Interior",
+    "allowed_groups": [
+      "Interior"
+    ],
+    "pos_precision": "exact",
+    "height_cm": 194,
+    "age": 19,
+    "jersey": "7",
+    "team_slug": "Gimnasia-Villa-Del-Parque",
+    "league": "fed"
+  },
+  {
+    "name": "Matias Funes",
+    "norm_name": "matias funes",
+    "pos_raw": "F",
+    "position_group": null,
+    "allowed_groups": [
+      "Exterior",
+      "Interior"
+    ],
+    "pos_precision": "partial",
+    "height_cm": 185,
+    "age": 20,
+    "jersey": "14",
+    "team_slug": "Gimnasia-Villa-Del-Parque",
+    "league": "fed"
+  },
+  {
+    "name": "Nahuel Paciotti Iacchelli",
+    "norm_name": "nahuel paciotti iacchelli",
+    "pos_raw": "PG",
+    "position_group": "Base",
+    "allowed_groups": [
+      "Base"
+    ],
+    "pos_precision": "exact",
+    "height_cm": 184,
+    "age": 15,
+    "jersey": "8",
+    "team_slug": "Gimnasia-Villa-Del-Parque",
+    "league": "fed"
+  },
+  {
+    "name": "Santiago Juarez",
+    "norm_name": "santiago juarez",
+    "pos_raw": "PG",
+    "position_group": "Base",
+    "allowed_groups": [
+      "Base"
+    ],
+    "pos_precision": "exact",
+    "height_cm": 185,
+    "age": 20,
+    "jersey": "4",
+    "team_slug": "Gimnasia-Villa-Del-Parque",
+    "league": "fed"
+  },
+  {
+    "name": "Hugo Maldonado",
+    "norm_name": "hugo maldonado",
+    "pos_raw": "C",
+    "position_group": "Interior",
+    "allowed_groups": [
+      "Interior"
+    ],
+    "pos_precision": "exact",
+    "height_cm": 200,
+    "age": null,
+    "jersey": "5",
+    "team_slug": "Gimnasia-Villa-Del-Parque",
+    "league": "fed"
+  },
+  {
+    "name": "Lautaro Cisterna",
+    "norm_name": "lautaro cisterna",
+    "pos_raw": "PG",
+    "position_group": "Base",
+    "allowed_groups": [
+      "Base"
+    ],
+    "pos_precision": "exact",
+    "height_cm": 178,
+    "age": 18,
+    "jersey": "1",
+    "team_slug": "Gimnasia-Villa-Del-Parque",
+    "league": "fed"
+  },
+  {
+    "name": "Bruno Gelsi",
+    "norm_name": "bruno gelsi",
+    "pos_raw": "SG",
+    "position_group": "Exterior",
+    "allowed_groups": [
+      "Exterior"
+    ],
+    "pos_precision": "exact",
+    "height_cm": 191,
+    "age": 37,
+    "jersey": "8",
+    "team_slug": "Deportivo-Roca",
+    "league": "fed"
+  },
+  {
+    "name": "Ignacio Ochoa",
+    "norm_name": "ignacio ochoa",
+    "pos_raw": "F/C",
+    "position_group": "Interior",
+    "allowed_groups": [
+      "Interior"
+    ],
+    "pos_precision": "exact",
+    "height_cm": 200,
+    "age": 34,
+    "jersey": "",
+    "team_slug": "Deportivo-Roca",
+    "league": "fed"
+  },
+  {
+    "name": "Lucas Romera",
+    "norm_name": "lucas romera",
+    "pos_raw": "PG",
+    "position_group": "Base",
+    "allowed_groups": [
+      "Base"
+    ],
+    "pos_precision": "exact",
+    "height_cm": 185,
+    "age": 24,
+    "jersey": "10",
+    "team_slug": "Deportivo-Roca",
+    "league": "fed"
+  },
+  {
+    "name": "Guido Gadanoto",
+    "norm_name": "guido gadanoto",
+    "pos_raw": "F",
+    "position_group": null,
+    "allowed_groups": [
+      "Exterior",
+      "Interior"
+    ],
+    "pos_precision": "partial",
+    "height_cm": 195,
+    "age": 24,
+    "jersey": "7",
+    "team_slug": "Deportivo-Roca",
+    "league": "fed"
+  },
+  {
+    "name": "Adolfo Garcia Barros",
+    "norm_name": "adolfo garcia barros",
+    "pos_raw": "SF",
+    "position_group": "Exterior",
+    "allowed_groups": [
+      "Exterior"
+    ],
+    "pos_precision": "exact",
+    "height_cm": 193,
+    "age": 29,
+    "jersey": "33",
+    "team_slug": "Deportivo-Roca",
+    "league": "fed"
+  },
+  {
+    "name": "Leonardo Strack",
+    "norm_name": "leonardo strack",
+    "pos_raw": "SG",
+    "position_group": "Exterior",
+    "allowed_groups": [
+      "Exterior"
+    ],
+    "pos_precision": "exact",
+    "height_cm": 188,
+    "age": 20,
+    "jersey": "",
+    "team_slug": "Deportivo-Roca",
+    "league": "fed"
+  },
+  {
+    "name": "Federico Lorca",
+    "norm_name": "federico lorca",
+    "pos_raw": "PG",
+    "position_group": "Base",
+    "allowed_groups": [
+      "Base"
+    ],
+    "pos_precision": "exact",
+    "height_cm": 180,
+    "age": 17,
+    "jersey": "",
+    "team_slug": "Deportivo-Roca",
+    "league": "fed"
+  },
+  {
+    "name": "Leonardo Ansaloni",
+    "norm_name": "leonardo ansaloni",
+    "pos_raw": "G",
+    "position_group": null,
+    "allowed_groups": [
+      "Base",
+      "Exterior"
+    ],
+    "pos_precision": "partial",
+    "height_cm": 183,
+    "age": 34,
+    "jersey": "11",
+    "team_slug": "Deportivo-Roca",
+    "league": "fed"
+  },
+  {
+    "name": "Facundo Vinambres",
+    "norm_name": "facundo vinambres",
+    "pos_raw": "C",
+    "position_group": "Interior",
+    "allowed_groups": [
+      "Interior"
+    ],
+    "pos_precision": "exact",
+    "height_cm": 198,
+    "age": 27,
+    "jersey": "12",
+    "team_slug": "Deportivo-Roca",
+    "league": "fed"
+  },
+  {
+    "name": "Jesus Morales",
+    "norm_name": "jesus morales",
+    "pos_raw": "F",
+    "position_group": null,
+    "allowed_groups": [
+      "Exterior",
+      "Interior"
+    ],
+    "pos_precision": "partial",
+    "height_cm": 192,
+    "age": 30,
+    "jersey": "13",
+    "team_slug": "Deportivo-Roca",
+    "league": "fed"
+  },
+  {
+    "name": "Matias Waimann",
+    "norm_name": "matias waimann",
+    "pos_raw": "F/C",
+    "position_group": "Interior",
+    "allowed_groups": [
+      "Interior"
+    ],
+    "pos_precision": "exact",
+    "height_cm": 198,
+    "age": 28,
+    "jersey": "14",
+    "team_slug": "Deportivo-Roca",
+    "league": "fed"
+  },
+  {
+    "name": "Luciano Carcar",
+    "norm_name": "luciano carcar",
+    "pos_raw": "PG",
+    "position_group": "Base",
+    "allowed_groups": [
+      "Base"
+    ],
+    "pos_precision": "exact",
+    "height_cm": 179,
+    "age": 19,
+    "jersey": "15",
+    "team_slug": "Deportivo-Roca",
+    "league": "fed"
+  },
+  {
+    "name": "Matias Wainmann",
+    "norm_name": "matias wainmann",
+    "pos_raw": "F",
+    "position_group": null,
+    "allowed_groups": [
+      "Exterior",
+      "Interior"
+    ],
+    "pos_precision": "partial",
+    "height_cm": 198,
+    "age": null,
+    "jersey": "",
+    "team_slug": "Deportivo-Roca",
+    "league": "fed"
+  },
+  {
+    "name": "Pablo Mecoli",
+    "norm_name": "pablo mecoli",
+    "pos_raw": "C",
+    "position_group": "Interior",
+    "allowed_groups": [
+      "Interior"
+    ],
+    "pos_precision": "exact",
+    "height_cm": 201,
+    "age": 28,
+    "jersey": "17",
+    "team_slug": "Gimnasia-y-Esgrima-de-Rosario",
+    "league": "fed"
+  },
+  {
+    "name": "Franco Borsellino",
+    "norm_name": "franco borsellino",
+    "pos_raw": "PG",
+    "position_group": "Base",
+    "allowed_groups": [
+      "Base"
+    ],
+    "pos_precision": "exact",
+    "height_cm": 185,
+    "age": 33,
+    "jersey": "",
+    "team_slug": "Gimnasia-y-Esgrima-de-Rosario",
+    "league": "fed"
+  },
+  {
+    "name": "Maximiliano Yanson",
+    "norm_name": "maximiliano yanson",
+    "pos_raw": "F",
+    "position_group": null,
+    "allowed_groups": [
+      "Exterior",
+      "Interior"
+    ],
+    "pos_precision": "partial",
+    "height_cm": 195,
+    "age": 25,
+    "jersey": "8",
+    "team_slug": "Gimnasia-y-Esgrima-de-Rosario",
+    "league": "fed"
+  },
+  {
+    "name": "Rodrigo Gallegos",
+    "norm_name": "rodrigo gallegos",
+    "pos_raw": "PG",
+    "position_group": "Base",
+    "allowed_groups": [
+      "Base"
+    ],
+    "pos_precision": "exact",
+    "height_cm": 186,
+    "age": 29,
+    "jersey": "12",
+    "team_slug": "Gimnasia-y-Esgrima-de-Rosario",
+    "league": "fed"
+  },
+  {
+    "name": "Gaston Fredes",
+    "norm_name": "gaston fredes",
+    "pos_raw": "PF",
+    "position_group": "Interior",
+    "allowed_groups": [
+      "Interior"
+    ],
+    "pos_precision": "exact",
+    "height_cm": 197,
+    "age": 18,
+    "jersey": "",
+    "team_slug": "Gimnasia-y-Esgrima-de-Rosario",
+    "league": "fed"
+  },
+  {
+    "name": "Julian Fernandez",
+    "norm_name": "julian fernandez",
+    "pos_raw": "F",
+    "position_group": null,
+    "allowed_groups": [
+      "Exterior",
+      "Interior"
+    ],
+    "pos_precision": "partial",
+    "height_cm": 198,
+    "age": 36,
+    "jersey": "15",
+    "team_slug": "Gimnasia-y-Esgrima-de-Rosario",
+    "league": "fed"
+  },
+  {
+    "name": "Geronimo Brocal",
+    "norm_name": "geronimo brocal",
+    "pos_raw": "PG",
+    "position_group": "Base",
+    "allowed_groups": [
+      "Base"
+    ],
+    "pos_precision": "exact",
+    "height_cm": 181,
+    "age": 17,
+    "jersey": "",
+    "team_slug": "Hindu-Club-de-Resistencia-Chaco",
+    "league": "fed"
+  },
+  {
+    "name": "Mateo Battistino",
+    "norm_name": "mateo battistino",
+    "pos_raw": "PG",
+    "position_group": "Base",
+    "allowed_groups": [
+      "Base"
+    ],
+    "pos_precision": "exact",
+    "height_cm": 186,
+    "age": 23,
+    "jersey": "7",
+    "team_slug": "Estudiantes-Olavarria",
+    "league": "fed"
+  },
+  {
+    "name": "Alejo Andres",
+    "norm_name": "alejo andres",
+    "pos_raw": "G",
+    "position_group": null,
+    "allowed_groups": [
+      "Base",
+      "Exterior"
+    ],
+    "pos_precision": "partial",
+    "height_cm": 191,
+    "age": 20,
+    "jersey": "11",
+    "team_slug": "Estudiantes-Olavarria",
+    "league": "fed"
+  },
+  {
+    "name": "Martin Cabrera",
+    "norm_name": "martin cabrera",
+    "pos_raw": "PG",
+    "position_group": "Base",
+    "allowed_groups": [
+      "Base"
+    ],
+    "pos_precision": "exact",
+    "height_cm": 179,
+    "age": 25,
+    "jersey": "5",
+    "team_slug": "Estudiantes-Olavarria",
+    "league": "fed"
+  },
+  {
+    "name": "Cristian Scaramuzzino",
+    "norm_name": "cristian scaramuzzino",
+    "pos_raw": "C",
+    "position_group": "Interior",
+    "allowed_groups": [
+      "Interior"
+    ],
+    "pos_precision": "exact",
+    "height_cm": 206,
+    "age": 29,
+    "jersey": "8",
+    "team_slug": "Estudiantes-Olavarria",
+    "league": "fed"
+  },
+  {
+    "name": "Julian Ruiz",
+    "norm_name": "julian ruiz",
+    "pos_raw": "G",
+    "position_group": null,
+    "allowed_groups": [
+      "Base",
+      "Exterior"
+    ],
+    "pos_precision": "partial",
+    "height_cm": 185,
+    "age": 23,
+    "jersey": "2",
+    "team_slug": "Estudiantes-Olavarria",
+    "league": "fed"
+  },
+  {
+    "name": "Juan Fernandez",
+    "norm_name": "juan fernandez",
+    "pos_raw": "F",
+    "position_group": null,
+    "allowed_groups": [
+      "Exterior",
+      "Interior"
+    ],
+    "pos_precision": "partial",
+    "height_cm": 195,
+    "age": 22,
+    "jersey": "9",
+    "team_slug": "Estudiantes-Olavarria",
+    "league": "fed"
+  },
+  {
+    "name": "Johu Castillo",
+    "norm_name": "johu castillo",
+    "pos_raw": "F",
+    "position_group": null,
+    "allowed_groups": [
+      "Exterior",
+      "Interior"
+    ],
+    "pos_precision": "partial",
+    "height_cm": 200,
+    "age": 22,
+    "jersey": "",
+    "team_slug": "Estudiantes-Olavarria",
+    "league": "fed"
+  },
+  {
+    "name": "Matias Aristu",
+    "norm_name": "matias aristu",
+    "pos_raw": "SG",
+    "position_group": "Exterior",
+    "allowed_groups": [
+      "Exterior"
+    ],
+    "pos_precision": "exact",
+    "height_cm": 194,
+    "age": 26,
+    "jersey": "34",
+    "team_slug": "Estudiantes-Olavarria",
+    "league": "fed"
+  },
+  {
+    "name": "Thiago San Martin",
+    "norm_name": "thiago san martin",
+    "pos_raw": "SF",
+    "position_group": "Exterior",
+    "allowed_groups": [
+      "Exterior"
+    ],
+    "pos_precision": "exact",
+    "height_cm": 191,
+    "age": 19,
+    "jersey": "13",
+    "team_slug": "Estudiantes-Olavarria",
+    "league": "fed"
+  },
+  {
+    "name": "Jeffrey Merchant",
+    "norm_name": "jeffrey merchant",
+    "pos_raw": "PF",
+    "position_group": "Interior",
+    "allowed_groups": [
+      "Interior"
+    ],
+    "pos_precision": "exact",
+    "height_cm": 197,
+    "age": 24,
+    "jersey": "22",
+    "team_slug": "Estudiantes-Olavarria",
+    "league": "fed"
+  },
+  {
+    "name": "Tomas Perez",
+    "norm_name": "tomas perez",
+    "pos_raw": "G",
+    "position_group": null,
+    "allowed_groups": [
+      "Base",
+      "Exterior"
+    ],
+    "pos_precision": "partial",
+    "height_cm": 189,
+    "age": 22,
+    "jersey": "8",
+    "team_slug": "Estudiantes-Olavarria",
+    "league": "fed"
+  },
+  {
+    "name": "Ignacio Aman",
+    "norm_name": "ignacio aman",
+    "pos_raw": "C",
+    "position_group": "Interior",
+    "allowed_groups": [
+      "Interior"
+    ],
+    "pos_precision": "exact",
+    "height_cm": 203,
+    "age": 20,
+    "jersey": "14",
+    "team_slug": "Estudiantes-Olavarria",
+    "league": "fed"
+  },
+  {
+    "name": "Santiago Aman",
+    "norm_name": "santiago aman",
+    "pos_raw": "SF",
+    "position_group": "Exterior",
+    "allowed_groups": [
+      "Exterior"
+    ],
+    "pos_precision": "exact",
+    "height_cm": 195,
+    "age": 16,
+    "jersey": "",
+    "team_slug": "Estudiantes-Olavarria",
+    "league": "fed"
+  },
+  {
+    "name": "Fermin Callegaro",
+    "norm_name": "fermin callegaro",
+    "pos_raw": "SF",
+    "position_group": "Exterior",
+    "allowed_groups": [
+      "Exterior"
+    ],
+    "pos_precision": "exact",
+    "height_cm": 191,
+    "age": 19,
+    "jersey": "4",
+    "team_slug": "Estudiantes-Olavarria",
+    "league": "fed"
+  },
+  {
+    "name": "Juan Morales",
+    "norm_name": "juan morales",
+    "pos_raw": "PG",
+    "position_group": "Base",
+    "allowed_groups": [
+      "Base"
+    ],
+    "pos_precision": "exact",
+    "height_cm": 183,
+    "age": 26,
+    "jersey": "22",
+    "team_slug": "Independiente-Avellaneda",
+    "league": "fed"
+  },
+  {
+    "name": "Facundo Lopez",
+    "norm_name": "facundo lopez",
+    "pos_raw": "G",
+    "position_group": null,
+    "allowed_groups": [
+      "Base",
+      "Exterior"
+    ],
+    "pos_precision": "partial",
+    "height_cm": 192,
+    "age": 27,
+    "jersey": "24",
+    "team_slug": "Independiente-Avellaneda",
+    "league": "fed"
+  },
+  {
+    "name": "Facundo Jerez",
+    "norm_name": "facundo jerez",
+    "pos_raw": "C",
+    "position_group": "Interior",
+    "allowed_groups": [
+      "Interior"
+    ],
+    "pos_precision": "exact",
+    "height_cm": 202,
+    "age": 25,
+    "jersey": "14",
+    "team_slug": "Independiente-Avellaneda",
+    "league": "fed"
+  },
+  {
+    "name": "Tomas Villarejo",
+    "norm_name": "tomas villarejo",
+    "pos_raw": "SG",
+    "position_group": "Exterior",
+    "allowed_groups": [
+      "Exterior"
+    ],
+    "pos_precision": "exact",
+    "height_cm": 185,
+    "age": 24,
+    "jersey": "20",
+    "team_slug": "Independiente-Avellaneda",
+    "league": "fed"
+  },
+  {
+    "name": "Julian Aguirre",
+    "norm_name": "julian aguirre",
+    "pos_raw": "G",
+    "position_group": null,
+    "allowed_groups": [
+      "Base",
+      "Exterior"
+    ],
+    "pos_precision": "partial",
+    "height_cm": 187,
+    "age": 28,
+    "jersey": "8",
+    "team_slug": "Independiente-Avellaneda",
+    "league": "fed"
+  },
+  {
+    "name": "Franco Actis",
+    "norm_name": "franco actis",
+    "pos_raw": "PG",
+    "position_group": "Base",
+    "allowed_groups": [
+      "Base"
+    ],
+    "pos_precision": "exact",
+    "height_cm": 178,
+    "age": 19,
+    "jersey": "8",
+    "team_slug": "Independiente-Avellaneda",
+    "league": "fed"
+  },
+  {
+    "name": "G De Oliveira",
+    "norm_name": "g de oliveira",
+    "pos_raw": "F",
+    "position_group": null,
+    "allowed_groups": [
+      "Exterior",
+      "Interior"
+    ],
+    "pos_precision": "partial",
+    "height_cm": 200,
+    "age": 29,
+    "jersey": "",
+    "team_slug": "Estudiantil-Porteno-Buenos-Aires",
+    "league": "fed"
+  },
+  {
+    "name": "Gabriel Rojas",
+    "norm_name": "gabriel rojas",
+    "pos_raw": "PG",
+    "position_group": "Base",
+    "allowed_groups": [
+      "Base"
+    ],
+    "pos_precision": "exact",
+    "height_cm": 180,
+    "age": 26,
+    "jersey": "9",
+    "team_slug": "El-Ceibo-de-San-Francisco",
+    "league": "fed"
+  },
+  {
+    "name": "Julian Eydallin",
+    "norm_name": "julian eydallin",
+    "pos_raw": "G/F",
+    "position_group": "Exterior",
+    "allowed_groups": [
+      "Exterior"
+    ],
+    "pos_precision": "exact",
+    "height_cm": 195,
+    "age": 26,
+    "jersey": "11",
+    "team_slug": "El-Ceibo-de-San-Francisco",
+    "league": "fed"
+  },
+  {
+    "name": "Tobias Cravero",
+    "norm_name": "tobias cravero",
+    "pos_raw": "F/C",
+    "position_group": "Interior",
+    "allowed_groups": [
+      "Interior"
+    ],
+    "pos_precision": "exact",
+    "height_cm": 197,
+    "age": 27,
+    "jersey": "10",
+    "team_slug": "El-Ceibo-de-San-Francisco",
+    "league": "fed"
+  },
+  {
+    "name": "Santiago Andrione",
+    "norm_name": "santiago andrione",
+    "pos_raw": "G",
+    "position_group": null,
+    "allowed_groups": [
+      "Base",
+      "Exterior"
+    ],
+    "pos_precision": "partial",
+    "height_cm": 175,
+    "age": 23,
+    "jersey": "13",
+    "team_slug": "El-Ceibo-de-San-Francisco",
+    "league": "fed"
+  },
+  {
+    "name": "Esteban Caffaro",
+    "norm_name": "esteban caffaro",
+    "pos_raw": "SF",
+    "position_group": "Exterior",
+    "allowed_groups": [
+      "Exterior"
+    ],
+    "pos_precision": "exact",
+    "height_cm": 200,
+    "age": 23,
+    "jersey": "1",
+    "team_slug": "El-Ceibo-de-San-Francisco",
+    "league": "fed"
+  },
+  {
+    "name": "Gino Veronesi",
+    "norm_name": "gino veronesi",
+    "pos_raw": "SF",
+    "position_group": "Exterior",
+    "allowed_groups": [
+      "Exterior"
+    ],
+    "pos_precision": "exact",
+    "height_cm": 187,
+    "age": 23,
+    "jersey": "6",
+    "team_slug": "Independiente-Neuquen",
+    "league": "fed"
+  },
+  {
+    "name": "Lucas Romera",
+    "norm_name": "lucas romera",
+    "pos_raw": "PG",
+    "position_group": "Base",
+    "allowed_groups": [
+      "Base"
+    ],
+    "pos_precision": "exact",
+    "height_cm": 185,
+    "age": 31,
+    "jersey": "10",
+    "team_slug": "Independiente-Neuquen",
+    "league": "fed"
+  },
+  {
+    "name": "Pablo Almendra",
+    "norm_name": "pablo almendra",
+    "pos_raw": "F/G",
+    "position_group": "Exterior",
+    "allowed_groups": [
+      "Exterior"
+    ],
+    "pos_precision": "exact",
+    "height_cm": 192,
+    "age": 30,
+    "jersey": "7",
+    "team_slug": "Independiente-Neuquen",
+    "league": "fed"
+  },
+  {
+    "name": "Lucas Villanueva",
+    "norm_name": "lucas villanueva",
+    "pos_raw": "PF",
+    "position_group": "Interior",
+    "allowed_groups": [
+      "Interior"
+    ],
+    "pos_precision": "exact",
+    "height_cm": 198,
+    "age": 28,
+    "jersey": "",
+    "team_slug": "Independiente-Neuquen",
+    "league": "fed"
+  },
+  {
+    "name": "Goran Sinigoj",
+    "norm_name": "goran sinigoj",
+    "pos_raw": "SG",
+    "position_group": "Exterior",
+    "allowed_groups": [
+      "Exterior"
+    ],
+    "pos_precision": "exact",
+    "height_cm": 188,
+    "age": 15,
+    "jersey": "11",
+    "team_slug": "Independiente-Neuquen",
+    "league": "fed"
+  },
+  {
+    "name": "Paolo Casale",
+    "norm_name": "paolo casale",
+    "pos_raw": "PF",
+    "position_group": "Interior",
+    "allowed_groups": [
+      "Interior"
+    ],
+    "pos_precision": "exact",
+    "height_cm": 197,
+    "age": 29,
+    "jersey": "11",
+    "team_slug": "Independiente-Neuquen",
+    "league": "fed"
+  },
+  {
+    "name": "Tomas Riccobon",
+    "norm_name": "tomas riccobon",
+    "pos_raw": "G",
+    "position_group": null,
+    "allowed_groups": [
+      "Base",
+      "Exterior"
+    ],
+    "pos_precision": "partial",
+    "height_cm": 183,
+    "age": 21,
+    "jersey": "13",
+    "team_slug": "Independiente-Neuquen",
+    "league": "fed"
+  },
+  {
+    "name": "Mariano Uranga",
+    "norm_name": "mariano uranga",
+    "pos_raw": "C",
+    "position_group": "Interior",
+    "allowed_groups": [
+      "Interior"
+    ],
+    "pos_precision": "exact",
+    "height_cm": 203,
+    "age": 21,
+    "jersey": "14",
+    "team_slug": "Independiente-Neuquen",
+    "league": "fed"
+  },
+  {
+    "name": "Malru Dottin",
+    "norm_name": "malru dottin",
+    "pos_raw": "F",
+    "position_group": null,
+    "allowed_groups": [
+      "Exterior",
+      "Interior"
+    ],
+    "pos_precision": "partial",
+    "height_cm": 198,
+    "age": 23,
+    "jersey": "7",
+    "team_slug": "Independiente-General-Pico",
+    "league": "fed"
+  },
+  {
+    "name": "Melvin Johnson",
+    "norm_name": "melvin johnson",
+    "pos_raw": "C",
+    "position_group": "Interior",
+    "allowed_groups": [
+      "Interior"
+    ],
+    "pos_precision": "exact",
+    "height_cm": 206,
+    "age": 32,
+    "jersey": "",
+    "team_slug": "Independiente-General-Pico",
+    "league": "fed"
+  },
+  {
+    "name": "Jerrell Horne",
+    "norm_name": "jerrell horne",
+    "pos_raw": "F",
+    "position_group": null,
+    "allowed_groups": [
+      "Exterior",
+      "Interior"
+    ],
+    "pos_precision": "partial",
+    "height_cm": 203,
+    "age": 24,
+    "jersey": "",
+    "team_slug": "Independiente-General-Pico",
+    "league": "fed"
+  },
+  {
+    "name": "Esteban De La Fuente",
+    "norm_name": "esteban de la fuente",
+    "pos_raw": "G",
+    "position_group": null,
+    "allowed_groups": [
+      "Base",
+      "Exterior"
+    ],
+    "pos_precision": "partial",
+    "height_cm": 196,
+    "age": 26,
+    "jersey": "7",
+    "team_slug": "Independiente-General-Pico",
+    "league": "fed"
+  },
+  {
+    "name": "Jeffrey Brown",
+    "norm_name": "jeffrey brown",
+    "pos_raw": "C",
+    "position_group": "Interior",
+    "allowed_groups": [
+      "Interior"
+    ],
+    "pos_precision": "exact",
+    "height_cm": 208,
+    "age": 24,
+    "jersey": "",
+    "team_slug": "Independiente-General-Pico",
+    "league": "fed"
+  },
+  {
+    "name": "Pablo Lamare",
+    "norm_name": "pablo lamare",
+    "pos_raw": "F",
+    "position_group": null,
+    "allowed_groups": [
+      "Exterior",
+      "Interior"
+    ],
+    "pos_precision": "partial",
+    "height_cm": 190,
+    "age": 24,
+    "jersey": "10",
+    "team_slug": "Independiente-General-Pico",
+    "league": "fed"
+  },
+  {
+    "name": "Franco De Onofrio",
+    "norm_name": "franco de onofrio",
+    "pos_raw": "F",
+    "position_group": null,
+    "allowed_groups": [
+      "Exterior",
+      "Interior"
+    ],
+    "pos_precision": "partial",
+    "height_cm": 196,
+    "age": 21,
+    "jersey": "",
+    "team_slug": "Independiente-General-Pico",
+    "league": "fed"
+  },
+  {
+    "name": "Jorge Sanchez",
+    "norm_name": "jorge sanchez",
+    "pos_raw": "F",
+    "position_group": null,
+    "allowed_groups": [
+      "Exterior",
+      "Interior"
+    ],
+    "pos_precision": "partial",
+    "height_cm": 193,
+    "age": 17,
+    "jersey": "12",
+    "team_slug": "Independiente-General-Pico",
+    "league": "fed"
+  },
+  {
+    "name": "Alberto Falasconi",
+    "norm_name": "alberto falasconi",
+    "pos_raw": "F/C",
+    "position_group": "Interior",
+    "allowed_groups": [
+      "Interior"
+    ],
+    "pos_precision": "exact",
+    "height_cm": 200,
+    "age": 27,
+    "jersey": "",
+    "team_slug": "Independiente-General-Pico",
+    "league": "fed"
+  },
+  {
+    "name": "Facundo Sucatzky",
+    "norm_name": "facundo sucatzky",
+    "pos_raw": "PG",
+    "position_group": "Base",
+    "allowed_groups": [
+      "Base"
+    ],
+    "pos_precision": "exact",
+    "height_cm": 175,
+    "age": 22,
+    "jersey": "",
+    "team_slug": "Independiente-General-Pico",
+    "league": "fed"
+  },
+  {
+    "name": "Juan Talpone",
+    "norm_name": "juan talpone",
+    "pos_raw": "F",
+    "position_group": null,
+    "allowed_groups": [
+      "Exterior",
+      "Interior"
+    ],
+    "pos_precision": "partial",
+    "height_cm": 195,
+    "age": 24,
+    "jersey": "12",
+    "team_slug": "Jose-Hernandez-de-Capital-Federal",
+    "league": "fed"
+  },
+  {
+    "name": "Facundo Escobar",
+    "norm_name": "facundo escobar",
+    "pos_raw": "F",
+    "position_group": null,
+    "allowed_groups": [
+      "Exterior",
+      "Interior"
+    ],
+    "pos_precision": "partial",
+    "height_cm": 196,
+    "age": 22,
+    "jersey": "22",
+    "team_slug": "Jose-Hernandez-de-Capital-Federal",
+    "league": "fed"
+  },
+  {
+    "name": "Federico Villagra",
+    "norm_name": "federico villagra",
+    "pos_raw": "G",
+    "position_group": null,
+    "allowed_groups": [
+      "Base",
+      "Exterior"
+    ],
+    "pos_precision": "partial",
+    "height_cm": 187,
+    "age": 27,
+    "jersey": "4",
+    "team_slug": "Jose-Hernandez-de-Capital-Federal",
+    "league": "fed"
+  },
+  {
+    "name": "Matias Diorio",
+    "norm_name": "matias diorio",
+    "pos_raw": "PG",
+    "position_group": "Base",
+    "allowed_groups": [
+      "Base"
+    ],
+    "pos_precision": "exact",
+    "height_cm": 172,
+    "age": 21,
+    "jersey": "5",
+    "team_slug": "Jose-Hernandez-de-Capital-Federal",
+    "league": "fed"
+  },
+  {
+    "name": "Francisco Vazquez",
+    "norm_name": "francisco vazquez",
+    "pos_raw": "G",
+    "position_group": null,
+    "allowed_groups": [
+      "Base",
+      "Exterior"
+    ],
+    "pos_precision": "partial",
+    "height_cm": 188,
+    "age": 22,
+    "jersey": "9",
+    "team_slug": "Jose-Hernandez-de-Capital-Federal",
+    "league": "fed"
+  },
+  {
+    "name": "Martin Massone",
+    "norm_name": "martin massone",
+    "pos_raw": "G/F",
+    "position_group": "Exterior",
+    "allowed_groups": [
+      "Exterior"
+    ],
+    "pos_precision": "exact",
+    "height_cm": 191,
+    "age": 23,
+    "jersey": "8",
+    "team_slug": "Jose-Hernandez-de-Capital-Federal",
+    "league": "fed"
+  },
+  {
+    "name": "Alejo Caceres",
+    "norm_name": "alejo caceres",
+    "pos_raw": "PG",
+    "position_group": "Base",
+    "allowed_groups": [
+      "Base"
+    ],
+    "pos_precision": "exact",
+    "height_cm": 180,
+    "age": 19,
+    "jersey": "14",
+    "team_slug": "Jose-Hernandez-de-Capital-Federal",
+    "league": "fed"
+  },
+  {
+    "name": "Nicolas Sparapani",
+    "norm_name": "nicolas sparapani",
+    "pos_raw": "G",
+    "position_group": null,
+    "allowed_groups": [
+      "Base",
+      "Exterior"
+    ],
+    "pos_precision": "partial",
+    "height_cm": 190,
+    "age": 38,
+    "jersey": "14",
+    "team_slug": "Jose-Hernandez-de-Capital-Federal",
+    "league": "fed"
+  },
+  {
+    "name": "Facundo Kozuseck",
+    "norm_name": "facundo kozuseck",
+    "pos_raw": "F/G",
+    "position_group": "Exterior",
+    "allowed_groups": [
+      "Exterior"
+    ],
+    "pos_precision": "exact",
+    "height_cm": 193,
+    "age": 19,
+    "jersey": "15",
+    "team_slug": "Jose-Hernandez-de-Capital-Federal",
+    "league": "fed"
+  },
+  {
+    "name": "Demian Robledo",
+    "norm_name": "demian robledo",
+    "pos_raw": "PG",
+    "position_group": "Base",
+    "allowed_groups": [
+      "Base"
+    ],
+    "pos_precision": "exact",
+    "height_cm": 172,
+    "age": 18,
+    "jersey": "6",
+    "team_slug": "Jose-Hernandez-de-Capital-Federal",
+    "league": "fed"
+  },
+  {
+    "name": "Leandro Podesta",
+    "norm_name": "leandro podesta",
+    "pos_raw": "C",
+    "position_group": "Interior",
+    "allowed_groups": [
+      "Interior"
+    ],
+    "pos_precision": "exact",
+    "height_cm": 208,
+    "age": 28,
+    "jersey": "11",
+    "team_slug": "Jose-Hernandez-de-Capital-Federal",
+    "league": "fed"
+  },
+  {
+    "name": "Julian Aguirre",
+    "norm_name": "julian aguirre",
+    "pos_raw": "G",
+    "position_group": null,
+    "allowed_groups": [
+      "Base",
+      "Exterior"
+    ],
+    "pos_precision": "partial",
+    "height_cm": 187,
+    "age": 25,
+    "jersey": "8",
+    "team_slug": "Jose-Hernandez-de-Capital-Federal",
+    "league": "fed"
+  },
+  {
+    "name": "Rodrigo Zocco",
+    "norm_name": "rodrigo zocco",
+    "pos_raw": "PG",
+    "position_group": "Base",
+    "allowed_groups": [
+      "Base"
+    ],
+    "pos_precision": "exact",
+    "height_cm": 182,
+    "age": 19,
+    "jersey": "10",
+    "team_slug": "Jose-Hernandez-de-Capital-Federal",
+    "league": "fed"
+  },
+  {
+    "name": "Gonzalo Cobos",
+    "norm_name": "gonzalo cobos",
+    "pos_raw": "PG",
+    "position_group": "Base",
+    "allowed_groups": [
+      "Base"
+    ],
+    "pos_precision": "exact",
+    "height_cm": 175,
+    "age": 18,
+    "jersey": "6",
+    "team_slug": "Jose-Hernandez-de-Capital-Federal",
+    "league": "fed"
+  },
+  {
+    "name": "Santiago Dilascio",
+    "norm_name": "santiago dilascio",
+    "pos_raw": "PG",
+    "position_group": "Base",
+    "allowed_groups": [
+      "Base"
+    ],
+    "pos_precision": "exact",
+    "height_cm": 175,
+    "age": 20,
+    "jersey": "",
+    "team_slug": "Independiente-Tandil",
+    "league": "fed"
+  },
+  {
+    "name": "Santiago Marcilla",
+    "norm_name": "santiago marcilla",
+    "pos_raw": "PG",
+    "position_group": "Base",
+    "allowed_groups": [
+      "Base"
+    ],
+    "pos_precision": "exact",
+    "height_cm": 181,
+    "age": 17,
+    "jersey": "13",
+    "team_slug": "Independiente-Tandil",
+    "league": "fed"
+  },
+  {
+    "name": "Lautaro Lanusse",
+    "norm_name": "lautaro lanusse",
+    "pos_raw": "G",
+    "position_group": null,
+    "allowed_groups": [
+      "Base",
+      "Exterior"
+    ],
+    "pos_precision": "partial",
+    "height_cm": 190,
+    "age": 21,
+    "jersey": "10",
+    "team_slug": "Independiente-Tandil",
+    "league": "fed"
+  },
+  {
+    "name": "Emmanuel Hartstock",
+    "norm_name": "emmanuel hartstock",
+    "pos_raw": "F/C",
+    "position_group": "Interior",
+    "allowed_groups": [
+      "Interior"
+    ],
+    "pos_precision": "exact",
+    "height_cm": 195,
+    "age": 32,
+    "jersey": "8",
+    "team_slug": "Independiente-Tandil",
+    "league": "fed"
+  },
+  {
+    "name": "Jonatan Carabajal",
+    "norm_name": "jonatan carabajal",
+    "pos_raw": "C",
+    "position_group": "Interior",
+    "allowed_groups": [
+      "Interior"
+    ],
+    "pos_precision": "exact",
+    "height_cm": 200,
+    "age": 21,
+    "jersey": "12",
+    "team_slug": "Independiente-Tandil",
+    "league": "fed"
+  },
+  {
+    "name": "Valerio Andrizzi",
+    "norm_name": "valerio andrizzi",
+    "pos_raw": "G/F",
+    "position_group": "Exterior",
+    "allowed_groups": [
+      "Exterior"
+    ],
+    "pos_precision": "exact",
+    "height_cm": 190,
+    "age": 38,
+    "jersey": "11",
+    "team_slug": "Independiente-Tandil",
+    "league": "fed"
+  },
+  {
+    "name": "Diego Mancinelli",
+    "norm_name": "diego mancinelli",
+    "pos_raw": "PG",
+    "position_group": "Base",
+    "allowed_groups": [
+      "Base"
+    ],
+    "pos_precision": "exact",
+    "height_cm": 193,
+    "age": 19,
+    "jersey": "9",
+    "team_slug": "Independiente-Tandil",
+    "league": "fed"
+  },
+  {
+    "name": "Mariano Novara",
+    "norm_name": "mariano novara",
+    "pos_raw": "PG",
+    "position_group": "Base",
+    "allowed_groups": [
+      "Base"
+    ],
+    "pos_precision": "exact",
+    "height_cm": 182,
+    "age": 33,
+    "jersey": "7",
+    "team_slug": "Independiente-Tandil",
+    "league": "fed"
+  },
+  {
+    "name": "Ignacio Tognon",
+    "norm_name": "ignacio tognon",
+    "pos_raw": "C",
+    "position_group": "Interior",
+    "allowed_groups": [
+      "Interior"
+    ],
+    "pos_precision": "exact",
+    "height_cm": 205,
+    "age": 20,
+    "jersey": "22",
+    "team_slug": "Independiente-Tandil",
+    "league": "fed"
+  },
+  {
+    "name": "Ramiro Stehli",
+    "norm_name": "ramiro stehli",
+    "pos_raw": "G",
+    "position_group": null,
+    "allowed_groups": [
+      "Base",
+      "Exterior"
+    ],
+    "pos_precision": "partial",
+    "height_cm": 190,
+    "age": 18,
+    "jersey": "6",
+    "team_slug": "Los-Indios-de-Moreno",
+    "league": "fed"
+  },
+  {
+    "name": "Maximiliano Segon",
+    "norm_name": "maximiliano segon",
+    "pos_raw": "F",
+    "position_group": null,
+    "allowed_groups": [
+      "Exterior",
+      "Interior"
+    ],
+    "pos_precision": "partial",
+    "height_cm": 200,
+    "age": 29,
+    "jersey": "13",
+    "team_slug": "Los-Indios-de-Moreno",
+    "league": "fed"
+  },
+  {
+    "name": "Ignacio Romani",
+    "norm_name": "ignacio romani",
+    "pos_raw": "G",
+    "position_group": null,
+    "allowed_groups": [
+      "Base",
+      "Exterior"
+    ],
+    "pos_precision": "partial",
+    "height_cm": 175,
+    "age": 30,
+    "jersey": "8",
+    "team_slug": "Los-Indios-de-Moreno",
+    "league": "fed"
+  },
+  {
+    "name": "Mariano Piaggio",
+    "norm_name": "mariano piaggio",
+    "pos_raw": "F",
+    "position_group": null,
+    "allowed_groups": [
+      "Exterior",
+      "Interior"
+    ],
+    "pos_precision": "partial",
+    "height_cm": 196,
+    "age": 33,
+    "jersey": "5",
+    "team_slug": "Los-Indios-de-Moreno",
+    "league": "fed"
+  },
+  {
+    "name": "Kevin Jerez",
+    "norm_name": "kevin jerez",
+    "pos_raw": "PG",
+    "position_group": "Base",
+    "allowed_groups": [
+      "Base"
+    ],
+    "pos_precision": "exact",
+    "height_cm": 180,
+    "age": 31,
+    "jersey": "",
+    "team_slug": "Los-Indios-de-Moreno",
+    "league": "fed"
+  },
+  {
+    "name": "Juan Catalano",
+    "norm_name": "juan catalano",
+    "pos_raw": "G",
+    "position_group": null,
+    "allowed_groups": [
+      "Base",
+      "Exterior"
+    ],
+    "pos_precision": "partial",
+    "height_cm": 192,
+    "age": 30,
+    "jersey": "20",
+    "team_slug": "Los-Indios-de-Moreno",
+    "league": "fed"
+  },
+  {
+    "name": "Ivan Villarroel",
+    "norm_name": "ivan villarroel",
+    "pos_raw": "G/F",
+    "position_group": "Exterior",
+    "allowed_groups": [
+      "Exterior"
+    ],
+    "pos_precision": "exact",
+    "height_cm": 192,
+    "age": 16,
+    "jersey": "9",
+    "team_slug": "Los-Indios-de-Moreno",
+    "league": "fed"
+  },
+  {
+    "name": "Juan Stegmayer",
+    "norm_name": "juan stegmayer",
+    "pos_raw": "F",
+    "position_group": null,
+    "allowed_groups": [
+      "Exterior",
+      "Interior"
+    ],
+    "pos_precision": "partial",
+    "height_cm": 192,
+    "age": 29,
+    "jersey": "8",
+    "team_slug": "Nautico-Avellaneda-Sportivo-Rosario",
+    "league": "fed"
+  },
+  {
+    "name": "Nicolas Giraudo",
+    "norm_name": "nicolas giraudo",
+    "pos_raw": "PG",
+    "position_group": "Base",
+    "allowed_groups": [
+      "Base"
+    ],
+    "pos_precision": "exact",
+    "height_cm": 185,
+    "age": 22,
+    "jersey": "10",
+    "team_slug": "Nautico-Avellaneda-Sportivo-Rosario",
+    "league": "fed"
+  },
+  {
+    "name": "Nicolas Marcucci",
+    "norm_name": "nicolas marcucci",
+    "pos_raw": "G",
+    "position_group": null,
+    "allowed_groups": [
+      "Base",
+      "Exterior"
+    ],
+    "pos_precision": "partial",
+    "height_cm": 190,
+    "age": 18,
+    "jersey": "6",
+    "team_slug": "Nautico-Avellaneda-Sportivo-Rosario",
+    "league": "fed"
+  },
+  {
+    "name": "Matias Rosas",
+    "norm_name": "matias rosas",
+    "pos_raw": "",
+    "position_group": null,
+    "allowed_groups": null,
+    "pos_precision": "none",
+    "height_cm": 199,
+    "age": null,
+    "jersey": "15",
+    "team_slug": "Nautico-Avellaneda-Sportivo-Rosario",
+    "league": "fed"
+  },
+  {
+    "name": "Ramiro Iglesias",
+    "norm_name": "ramiro iglesias",
+    "pos_raw": "PG",
+    "position_group": "Base",
+    "allowed_groups": [
+      "Base"
+    ],
+    "pos_precision": "exact",
+    "height_cm": 186,
+    "age": 30,
+    "jersey": "9",
+    "team_slug": "Nautico-Avellaneda-Sportivo-Rosario",
+    "league": "fed"
+  },
+  {
+    "name": "Raven Barber",
+    "norm_name": "raven barber",
+    "pos_raw": "F/C",
+    "position_group": "Interior",
+    "allowed_groups": [
+      "Interior"
+    ],
+    "pos_precision": "exact",
+    "height_cm": 206,
+    "age": 35,
+    "jersey": "35",
+    "team_slug": "Mitre-de-Posadas",
+    "league": "fed"
+  },
+  {
+    "name": "Matt Dade",
+    "norm_name": "matt dade",
+    "pos_raw": "F",
+    "position_group": null,
+    "allowed_groups": [
+      "Exterior",
+      "Interior"
+    ],
+    "pos_precision": "partial",
+    "height_cm": 198,
+    "age": 25,
+    "jersey": "32",
+    "team_slug": "Mitre-de-Posadas",
+    "league": "fed"
+  },
+  {
+    "name": "Lautaro Lopez",
+    "norm_name": "lautaro lopez",
+    "pos_raw": "G",
+    "position_group": null,
+    "allowed_groups": [
+      "Base",
+      "Exterior"
+    ],
+    "pos_precision": "partial",
+    "height_cm": null,
+    "age": 25,
+    "jersey": "10",
+    "team_slug": "Mitre-de-Posadas",
+    "league": "fed"
+  },
+  {
+    "name": "Martin Perez",
+    "norm_name": "martin perez",
+    "pos_raw": "F",
+    "position_group": null,
+    "allowed_groups": [
+      "Exterior",
+      "Interior"
+    ],
+    "pos_precision": "partial",
+    "height_cm": 190,
+    "age": 27,
+    "jersey": "5",
+    "team_slug": "Mitre-de-Posadas",
+    "league": "fed"
+  },
+  {
+    "name": "Lucas Nunez",
+    "norm_name": "lucas nunez",
+    "pos_raw": "PF",
+    "position_group": "Interior",
+    "allowed_groups": [
+      "Interior"
+    ],
+    "pos_precision": "exact",
+    "height_cm": 200,
+    "age": 29,
+    "jersey": "14",
+    "team_slug": "Mitre-de-Posadas",
+    "league": "fed"
+  },
+  {
+    "name": "Luciano Tantos",
+    "norm_name": "luciano tantos",
+    "pos_raw": "PG",
+    "position_group": "Base",
+    "allowed_groups": [
+      "Base"
+    ],
+    "pos_precision": "exact",
+    "height_cm": 171,
+    "age": 38,
+    "jersey": "4",
+    "team_slug": "Mitre-de-Posadas",
+    "league": "fed"
+  },
+  {
+    "name": "Ramiro Montes",
+    "norm_name": "ramiro montes",
+    "pos_raw": "G",
+    "position_group": null,
+    "allowed_groups": [
+      "Base",
+      "Exterior"
+    ],
+    "pos_precision": "partial",
+    "height_cm": 188,
+    "age": 35,
+    "jersey": "3",
+    "team_slug": "Mitre-de-Posadas",
+    "league": "fed"
+  },
+  {
+    "name": "Romeo Amprimo",
+    "norm_name": "romeo amprimo",
+    "pos_raw": "PG",
+    "position_group": "Base",
+    "allowed_groups": [
+      "Base"
+    ],
+    "pos_precision": "exact",
+    "height_cm": 185,
+    "age": 21,
+    "jersey": "1",
+    "team_slug": "Mitre-de-Posadas",
+    "league": "fed"
+  },
+  {
+    "name": "Diego Tonarelli",
+    "norm_name": "diego tonarelli",
+    "pos_raw": "F",
+    "position_group": null,
+    "allowed_groups": [
+      "Exterior",
+      "Interior"
+    ],
+    "pos_precision": "partial",
+    "height_cm": 198,
+    "age": 19,
+    "jersey": "31",
+    "team_slug": "Mitre-de-Posadas",
+    "league": "fed"
+  },
+  {
+    "name": "Bautista Corsi",
+    "norm_name": "bautista corsi",
+    "pos_raw": "F",
+    "position_group": null,
+    "allowed_groups": [
+      "Exterior",
+      "Interior"
+    ],
+    "pos_precision": "partial",
+    "height_cm": 202,
+    "age": 21,
+    "jersey": "7",
+    "team_slug": "Mitre-de-Posadas",
+    "league": "fed"
+  },
+  {
+    "name": "Carlos Benitez",
+    "norm_name": "carlos benitez",
+    "pos_raw": "F",
+    "position_group": null,
+    "allowed_groups": [
+      "Exterior",
+      "Interior"
+    ],
+    "pos_precision": "partial",
+    "height_cm": 192,
+    "age": 33,
+    "jersey": "13",
+    "team_slug": "Mitre-de-Posadas",
+    "league": "fed"
+  },
+  {
+    "name": "Quimey Acosta",
+    "norm_name": "quimey acosta",
+    "pos_raw": "F",
+    "position_group": null,
+    "allowed_groups": [
+      "Exterior",
+      "Interior"
+    ],
+    "pos_precision": "partial",
+    "height_cm": null,
+    "age": null,
+    "jersey": "",
+    "team_slug": "Mitre-de-Posadas",
+    "league": "fed"
+  },
+  {
+    "name": "Lucas Gornatti",
+    "norm_name": "lucas gornatti",
+    "pos_raw": "G",
+    "position_group": null,
+    "allowed_groups": [
+      "Base",
+      "Exterior"
+    ],
+    "pos_precision": "partial",
+    "height_cm": 188,
+    "age": 24,
+    "jersey": "4",
+    "team_slug": "Olimpia-Venado-Tuerto-Santa-Fe",
+    "league": "fed"
+  },
+  {
+    "name": "Ricardo Centeno",
+    "norm_name": "ricardo centeno",
+    "pos_raw": "C",
+    "position_group": "Interior",
+    "allowed_groups": [
+      "Interior"
+    ],
+    "pos_precision": "exact",
+    "height_cm": 204,
+    "age": 27,
+    "jersey": "9",
+    "team_slug": "Olimpia-Venado-Tuerto-Santa-Fe",
+    "league": "fed"
+  },
+  {
+    "name": "Mauro Bulchi",
+    "norm_name": "mauro bulchi",
+    "pos_raw": "C",
+    "position_group": "Interior",
+    "allowed_groups": [
+      "Interior"
+    ],
+    "pos_precision": "exact",
+    "height_cm": 203,
+    "age": 23,
+    "jersey": "14",
+    "team_slug": "Olimpia-Venado-Tuerto-Santa-Fe",
+    "league": "fed"
+  },
+  {
+    "name": "Javier Ceci",
+    "norm_name": "javier ceci",
+    "pos_raw": "G",
+    "position_group": null,
+    "allowed_groups": [
+      "Base",
+      "Exterior"
+    ],
+    "pos_precision": "partial",
+    "height_cm": 184,
+    "age": 27,
+    "jersey": "",
+    "team_slug": "Olimpia-Venado-Tuerto-Santa-Fe",
+    "league": "fed"
+  },
+  {
+    "name": "Curtis Williams",
+    "norm_name": "curtis williams",
+    "pos_raw": "F/C",
+    "position_group": "Interior",
+    "allowed_groups": [
+      "Interior"
+    ],
+    "pos_precision": "exact",
+    "height_cm": 205,
+    "age": 29,
+    "jersey": "",
+    "team_slug": "Olimpia-Venado-Tuerto-Santa-Fe",
+    "league": "fed"
+  },
+  {
+    "name": "Matias Cudos",
+    "norm_name": "matias cudos",
+    "pos_raw": "G",
+    "position_group": null,
+    "allowed_groups": [
+      "Base",
+      "Exterior"
+    ],
+    "pos_precision": "partial",
+    "height_cm": 192,
+    "age": 25,
+    "jersey": "10",
+    "team_slug": "Olimpia-Venado-Tuerto-Santa-Fe",
+    "league": "fed"
+  },
+  {
+    "name": "Agustin Zanni",
+    "norm_name": "agustin zanni",
+    "pos_raw": "F",
+    "position_group": null,
+    "allowed_groups": [
+      "Exterior",
+      "Interior"
+    ],
+    "pos_precision": "partial",
+    "height_cm": 190,
+    "age": 18,
+    "jersey": "15",
+    "team_slug": "Olimpia-Venado-Tuerto-Santa-Fe",
+    "league": "fed"
+  },
+  {
+    "name": "Jorge Racca",
+    "norm_name": "jorge racca",
+    "pos_raw": "F/G",
+    "position_group": "Exterior",
+    "allowed_groups": [
+      "Exterior"
+    ],
+    "pos_precision": "exact",
+    "height_cm": 198,
+    "age": 35,
+    "jersey": "",
+    "team_slug": "Olimpia-Venado-Tuerto-Santa-Fe",
+    "league": "fed"
+  },
+  {
+    "name": "Damian Palacios",
+    "norm_name": "damian palacios",
+    "pos_raw": "PG",
+    "position_group": "Base",
+    "allowed_groups": [
+      "Base"
+    ],
+    "pos_precision": "exact",
+    "height_cm": 178,
+    "age": 21,
+    "jersey": "10",
+    "team_slug": "Olimpia-Venado-Tuerto-Santa-Fe",
+    "league": "fed"
+  },
+  {
+    "name": "Franco Buticchi",
+    "norm_name": "franco buticchi",
+    "pos_raw": "",
+    "position_group": null,
+    "allowed_groups": null,
+    "pos_precision": "none",
+    "height_cm": 190,
+    "age": null,
+    "jersey": "12",
+    "team_slug": "Olimpia-Venado-Tuerto-Santa-Fe",
+    "league": "fed"
+  },
+  {
+    "name": "Federico Oggero",
+    "norm_name": "federico oggero",
+    "pos_raw": "F",
+    "position_group": null,
+    "allowed_groups": [
+      "Exterior",
+      "Interior"
+    ],
+    "pos_precision": "partial",
+    "height_cm": 195,
+    "age": 28,
+    "jersey": "",
+    "team_slug": "Petroleros-Argentinos-Plaza-Huincul",
+    "league": "fed"
+  },
+  {
+    "name": "Juan Perez",
+    "norm_name": "juan perez",
+    "pos_raw": "G",
+    "position_group": null,
+    "allowed_groups": [
+      "Base",
+      "Exterior"
+    ],
+    "pos_precision": "partial",
+    "height_cm": 195,
+    "age": 28,
+    "jersey": "11",
+    "team_slug": "Petroleros-Argentinos-Plaza-Huincul",
+    "league": "fed"
+  },
+  {
+    "name": "Ignacio Gerbaudo",
+    "norm_name": "ignacio gerbaudo",
+    "pos_raw": "PG",
+    "position_group": "Base",
+    "allowed_groups": [
+      "Base"
+    ],
+    "pos_precision": "exact",
+    "height_cm": 175,
+    "age": 23,
+    "jersey": "4",
+    "team_slug": "Petroleros-Argentinos-Plaza-Huincul",
+    "league": "fed"
+  },
+  {
+    "name": "Leonardo Catelotti",
+    "norm_name": "leonardo catelotti",
+    "pos_raw": "F/C",
+    "position_group": "Interior",
+    "allowed_groups": [
+      "Interior"
+    ],
+    "pos_precision": "exact",
+    "height_cm": 202,
+    "age": 29,
+    "jersey": "12",
+    "team_slug": "Petroleros-Argentinos-Plaza-Huincul",
+    "league": "fed"
+  },
+  {
+    "name": "Juan Peral",
+    "norm_name": "juan peral",
+    "pos_raw": "PG",
+    "position_group": "Base",
+    "allowed_groups": [
+      "Base"
+    ],
+    "pos_precision": "exact",
+    "height_cm": 179,
+    "age": 15,
+    "jersey": "8",
+    "team_slug": "Petroleros-Argentinos-Plaza-Huincul",
+    "league": "fed"
+  },
+  {
+    "name": "Pablo Perez",
+    "norm_name": "pablo perez",
+    "pos_raw": "PF",
+    "position_group": "Interior",
+    "allowed_groups": [
+      "Interior"
+    ],
+    "pos_precision": "exact",
+    "height_cm": 200,
+    "age": 28,
+    "jersey": "8",
+    "team_slug": "Petroleros-Argentinos-Plaza-Huincul",
+    "league": "fed"
+  },
+  {
+    "name": "Emanuel Campodonico",
+    "norm_name": "emanuel campodonico",
+    "pos_raw": "PG",
+    "position_group": "Base",
+    "allowed_groups": [
+      "Base"
+    ],
+    "pos_precision": "exact",
+    "height_cm": 180,
+    "age": 17,
+    "jersey": "9",
+    "team_slug": "Petroleros-Argentinos-Plaza-Huincul",
+    "league": "fed"
+  },
+  {
+    "name": "Juan Gonzalez",
+    "norm_name": "juan gonzalez",
+    "pos_raw": "PG",
+    "position_group": "Base",
+    "allowed_groups": [
+      "Base"
+    ],
+    "pos_precision": "exact",
+    "height_cm": 178,
+    "age": 24,
+    "jersey": "7",
+    "team_slug": "Pinocho-Buenos-Aires",
+    "league": "fed"
+  },
+  {
+    "name": "Matias Aranda",
+    "norm_name": "matias aranda",
+    "pos_raw": "F",
+    "position_group": null,
+    "allowed_groups": [
+      "Exterior",
+      "Interior"
+    ],
+    "pos_precision": "partial",
+    "height_cm": 195,
+    "age": 23,
+    "jersey": "96",
+    "team_slug": "Pinocho-Buenos-Aires",
+    "league": "fed"
+  },
+  {
+    "name": "Andres Santori",
+    "norm_name": "andres santori",
+    "pos_raw": "G",
+    "position_group": null,
+    "allowed_groups": [
+      "Base",
+      "Exterior"
+    ],
+    "pos_precision": "partial",
+    "height_cm": 182,
+    "age": 36,
+    "jersey": "32",
+    "team_slug": "Pinocho-Buenos-Aires",
+    "league": "fed"
+  },
+  {
+    "name": "Uriel Milazzotto",
+    "norm_name": "uriel milazzotto",
+    "pos_raw": "G",
+    "position_group": null,
+    "allowed_groups": [
+      "Base",
+      "Exterior"
+    ],
+    "pos_precision": "partial",
+    "height_cm": 188,
+    "age": 20,
+    "jersey": "24",
+    "team_slug": "Pinocho-Buenos-Aires",
+    "league": "fed"
+  },
+  {
+    "name": "Julian Fedele",
+    "norm_name": "julian fedele",
+    "pos_raw": "G/F",
+    "position_group": "Exterior",
+    "allowed_groups": [
+      "Exterior"
+    ],
+    "pos_precision": "exact",
+    "height_cm": 192,
+    "age": 28,
+    "jersey": "11",
+    "team_slug": "Perfora-de-Plaza-Huincul",
+    "league": "fed"
+  },
+  {
+    "name": "Matias Barberis",
+    "norm_name": "matias barberis",
+    "pos_raw": "F",
+    "position_group": null,
+    "allowed_groups": [
+      "Exterior",
+      "Interior"
+    ],
+    "pos_precision": "partial",
+    "height_cm": 197,
+    "age": 36,
+    "jersey": "10",
+    "team_slug": "Perfora-de-Plaza-Huincul",
+    "league": "fed"
+  },
+  {
+    "name": "Sebastian Cuevas",
+    "norm_name": "sebastian cuevas",
+    "pos_raw": "SG",
+    "position_group": "Exterior",
+    "allowed_groups": [
+      "Exterior"
+    ],
+    "pos_precision": "exact",
+    "height_cm": 187,
+    "age": 21,
+    "jersey": "7",
+    "team_slug": "Perfora-de-Plaza-Huincul",
+    "league": "fed"
+  },
+  {
+    "name": "Nicolas Reyero",
+    "norm_name": "nicolas reyero",
+    "pos_raw": "G",
+    "position_group": null,
+    "allowed_groups": [
+      "Base",
+      "Exterior"
+    ],
+    "pos_precision": "partial",
+    "height_cm": 183,
+    "age": 16,
+    "jersey": "9",
+    "team_slug": "Perfora-de-Plaza-Huincul",
+    "league": "fed"
+  },
+  {
+    "name": "Lahuel Silva",
+    "norm_name": "lahuel silva",
+    "pos_raw": "F/G",
+    "position_group": "Exterior",
+    "allowed_groups": [
+      "Exterior"
+    ],
+    "pos_precision": "exact",
+    "height_cm": 194,
+    "age": 24,
+    "jersey": "23",
+    "team_slug": "Perfora-de-Plaza-Huincul",
+    "league": "fed"
+  },
+  {
+    "name": "Juan Signorile",
+    "norm_name": "juan signorile",
+    "pos_raw": "G",
+    "position_group": null,
+    "allowed_groups": [
+      "Base",
+      "Exterior"
+    ],
+    "pos_precision": "partial",
+    "height_cm": 189,
+    "age": 24,
+    "jersey": "5",
+    "team_slug": "Perfora-de-Plaza-Huincul",
+    "league": "fed"
+  },
+  {
+    "name": "Facundo Barrera",
+    "norm_name": "facundo barrera",
+    "pos_raw": "PG",
+    "position_group": "Base",
+    "allowed_groups": [
+      "Base"
+    ],
+    "pos_precision": "exact",
+    "height_cm": 178,
+    "age": 27,
+    "jersey": "13",
+    "team_slug": "Perfora-de-Plaza-Huincul",
+    "league": "fed"
+  },
+  {
+    "name": "Marco Tortarolo",
+    "norm_name": "marco tortarolo",
+    "pos_raw": "F/C",
+    "position_group": "Interior",
+    "allowed_groups": [
+      "Interior"
+    ],
+    "pos_precision": "exact",
+    "height_cm": 197,
+    "age": 26,
+    "jersey": "7",
+    "team_slug": "Regatas-Resistencia",
+    "league": "fed"
+  },
+  {
+    "name": "Lautaro Ruesta",
+    "norm_name": "lautaro ruesta",
+    "pos_raw": "F/G",
+    "position_group": "Exterior",
+    "allowed_groups": [
+      "Exterior"
+    ],
+    "pos_precision": "exact",
+    "height_cm": 193,
+    "age": 17,
+    "jersey": "7",
+    "team_slug": "Regatas-Resistencia",
+    "league": "fed"
+  },
+  {
+    "name": "Tiago Drocezesky",
+    "norm_name": "tiago drocezesky",
+    "pos_raw": "G",
+    "position_group": null,
+    "allowed_groups": [
+      "Base",
+      "Exterior"
+    ],
+    "pos_precision": "partial",
+    "height_cm": 193,
+    "age": 15,
+    "jersey": "10",
+    "team_slug": "Regatas-Resistencia",
+    "league": "fed"
+  },
+  {
+    "name": "Mauro La Regina",
+    "norm_name": "mauro la regina",
+    "pos_raw": "G",
+    "position_group": null,
+    "allowed_groups": [
+      "Base",
+      "Exterior"
+    ],
+    "pos_precision": "partial",
+    "height_cm": 182,
+    "age": 34,
+    "jersey": "13",
+    "team_slug": "Regatas-Resistencia",
+    "league": "fed"
+  },
+  {
+    "name": "Gonzalo Garcia",
+    "norm_name": "gonzalo garcia",
+    "pos_raw": "G",
+    "position_group": null,
+    "allowed_groups": [
+      "Base",
+      "Exterior"
+    ],
+    "pos_precision": "partial",
+    "height_cm": 183,
+    "age": 21,
+    "jersey": "6",
+    "team_slug": "Regatas-Resistencia",
+    "league": "fed"
+  },
+  {
+    "name": "Gonzalo Romero",
+    "norm_name": "gonzalo romero",
+    "pos_raw": "F",
+    "position_group": null,
+    "allowed_groups": [
+      "Exterior",
+      "Interior"
+    ],
+    "pos_precision": "partial",
+    "height_cm": 196,
+    "age": 17,
+    "jersey": "11",
+    "team_slug": "Red-Star-BBC-de-Catamarca",
+    "league": "fed"
+  },
+  {
+    "name": "Federico Oggero",
+    "norm_name": "federico oggero",
+    "pos_raw": "F",
+    "position_group": null,
+    "allowed_groups": [
+      "Exterior",
+      "Interior"
+    ],
+    "pos_precision": "partial",
+    "height_cm": 195,
+    "age": 22,
+    "jersey": "",
+    "team_slug": "Red-Star-BBC-de-Catamarca",
+    "league": "fed"
+  },
+  {
+    "name": "Gonzalo Zamboni",
+    "norm_name": "gonzalo zamboni",
+    "pos_raw": "G",
+    "position_group": null,
+    "allowed_groups": [
+      "Base",
+      "Exterior"
+    ],
+    "pos_precision": "partial",
+    "height_cm": 185,
+    "age": 20,
+    "jersey": "9",
+    "team_slug": "Red-Star-BBC-de-Catamarca",
+    "league": "fed"
+  },
+  {
+    "name": "Lucas Romera",
+    "norm_name": "lucas romera",
+    "pos_raw": "PG",
+    "position_group": "Base",
+    "allowed_groups": [
+      "Base"
+    ],
+    "pos_precision": "exact",
+    "height_cm": 185,
+    "age": 25,
+    "jersey": "10",
+    "team_slug": "Red-Star-BBC-de-Catamarca",
+    "league": "fed"
+  },
+  {
+    "name": "Nicolas Amaya",
+    "norm_name": "nicolas amaya",
+    "pos_raw": "C",
+    "position_group": "Interior",
+    "allowed_groups": [
+      "Interior"
+    ],
+    "pos_precision": "exact",
+    "height_cm": 200,
+    "age": 24,
+    "jersey": "14",
+    "team_slug": "Red-Star-BBC-de-Catamarca",
+    "league": "fed"
+  },
+  {
+    "name": "Ezequiel Romero",
+    "norm_name": "ezequiel romero",
+    "pos_raw": "G",
+    "position_group": null,
+    "allowed_groups": [
+      "Base",
+      "Exterior"
+    ],
+    "pos_precision": "partial",
+    "height_cm": 187,
+    "age": 25,
+    "jersey": "",
+    "team_slug": "Red-Star-BBC-de-Catamarca",
+    "league": "fed"
+  },
+  {
+    "name": "Cristian Boretti",
+    "norm_name": "cristian boretti",
+    "pos_raw": "C",
+    "position_group": "Interior",
+    "allowed_groups": [
+      "Interior"
+    ],
+    "pos_precision": "exact",
+    "height_cm": 205,
+    "age": 22,
+    "jersey": "4",
+    "team_slug": "Red-Star-BBC-de-Catamarca",
+    "league": "fed"
+  },
+  {
+    "name": "Rodrigo Sabjzija",
+    "norm_name": "rodrigo sabjzija",
+    "pos_raw": "G",
+    "position_group": null,
+    "allowed_groups": [
+      "Base",
+      "Exterior"
+    ],
+    "pos_precision": "partial",
+    "height_cm": 185,
+    "age": 21,
+    "jersey": "5",
+    "team_slug": "Red-Star-BBC-de-Catamarca",
+    "league": "fed"
+  },
+  {
+    "name": "Lucas Recalde",
+    "norm_name": "lucas recalde",
+    "pos_raw": "PG",
+    "position_group": "Base",
+    "allowed_groups": [
+      "Base"
+    ],
+    "pos_precision": "exact",
+    "height_cm": 165,
+    "age": 22,
+    "jersey": "12",
+    "team_slug": "Red-Star-BBC-de-Catamarca",
+    "league": "fed"
+  },
+  {
+    "name": "Michel Contreras",
+    "norm_name": "michel contreras",
+    "pos_raw": "G",
+    "position_group": null,
+    "allowed_groups": [
+      "Base",
+      "Exterior"
+    ],
+    "pos_precision": "partial",
+    "height_cm": 186,
+    "age": 19,
+    "jersey": "7",
+    "team_slug": "Red-Star-BBC-de-Catamarca",
+    "league": "fed"
+  },
+  {
+    "name": "Maximiliano Aguero",
+    "norm_name": "maximiliano aguero",
+    "pos_raw": "G",
+    "position_group": null,
+    "allowed_groups": [
+      "Base",
+      "Exterior"
+    ],
+    "pos_precision": "partial",
+    "height_cm": 190,
+    "age": 24,
+    "jersey": "6",
+    "team_slug": "Red-Star-BBC-de-Catamarca",
+    "league": "fed"
+  },
+  {
+    "name": "Andres Alderete",
+    "norm_name": "andres alderete",
+    "pos_raw": "G",
+    "position_group": null,
+    "allowed_groups": [
+      "Base",
+      "Exterior"
+    ],
+    "pos_precision": "partial",
+    "height_cm": 189,
+    "age": 19,
+    "jersey": "",
+    "team_slug": "Red-Star-BBC-de-Catamarca",
+    "league": "fed"
+  },
+  {
+    "name": "Rodrigo Quinones",
+    "norm_name": "rodrigo quinones",
+    "pos_raw": "G",
+    "position_group": null,
+    "allowed_groups": [
+      "Base",
+      "Exterior"
+    ],
+    "pos_precision": "partial",
+    "height_cm": 185,
+    "age": 17,
+    "jersey": "14",
+    "team_slug": "Red-Star-BBC-de-Catamarca",
+    "league": "fed"
+  },
+  {
+    "name": "Maurice Walton",
+    "norm_name": "maurice walton",
+    "pos_raw": "F",
+    "position_group": null,
+    "allowed_groups": [
+      "Exterior",
+      "Interior"
+    ],
+    "pos_precision": "partial",
+    "height_cm": 206,
+    "age": 28,
+    "jersey": "32",
+    "team_slug": "Regatas-San-Nicolas",
+    "league": "fed"
+  },
+  {
+    "name": "Matias Acosta",
+    "norm_name": "matias acosta",
+    "pos_raw": "C",
+    "position_group": "Interior",
+    "allowed_groups": [
+      "Interior"
+    ],
+    "pos_precision": "exact",
+    "height_cm": 200,
+    "age": 27,
+    "jersey": "8",
+    "team_slug": "Regatas-San-Nicolas",
+    "league": "fed"
+  },
+  {
+    "name": "Nicolas Ferreyra",
+    "norm_name": "nicolas ferreyra",
+    "pos_raw": "PG",
+    "position_group": "Base",
+    "allowed_groups": [
+      "Base"
+    ],
+    "pos_precision": "exact",
+    "height_cm": 181,
+    "age": 41,
+    "jersey": "9",
+    "team_slug": "Regatas-San-Nicolas",
+    "league": "fed"
+  },
+  {
+    "name": "Benjamin Levato",
+    "norm_name": "benjamin levato",
+    "pos_raw": "F",
+    "position_group": null,
+    "allowed_groups": [
+      "Exterior",
+      "Interior"
+    ],
+    "pos_precision": "partial",
+    "height_cm": 188,
+    "age": 27,
+    "jersey": "22",
+    "team_slug": "Regatas-San-Nicolas",
+    "league": "fed"
+  },
+  {
+    "name": "Tomas Rossi",
+    "norm_name": "tomas rossi",
+    "pos_raw": "PF",
+    "position_group": "Interior",
+    "allowed_groups": [
+      "Interior"
+    ],
+    "pos_precision": "exact",
+    "height_cm": 202,
+    "age": 31,
+    "jersey": "30",
+    "team_slug": "Regatas-San-Nicolas",
+    "league": "fed"
+  },
+  {
+    "name": "Valentin Ingrata",
+    "norm_name": "valentin ingrata",
+    "pos_raw": "PG",
+    "position_group": "Base",
+    "allowed_groups": [
+      "Base"
+    ],
+    "pos_precision": "exact",
+    "height_cm": 182,
+    "age": 30,
+    "jersey": "11",
+    "team_slug": "Regatas-San-Nicolas",
+    "league": "fed"
+  },
+  {
+    "name": "Elias Cave",
+    "norm_name": "elias cave",
+    "pos_raw": "F",
+    "position_group": null,
+    "allowed_groups": [
+      "Exterior",
+      "Interior"
+    ],
+    "pos_precision": "partial",
+    "height_cm": 201,
+    "age": null,
+    "jersey": "",
+    "team_slug": "Regatas-San-Nicolas",
+    "league": "fed"
+  },
+  {
+    "name": "Brian Woodward",
+    "norm_name": "brian woodward",
+    "pos_raw": "G",
+    "position_group": null,
+    "allowed_groups": [
+      "Base",
+      "Exterior"
+    ],
+    "pos_precision": "partial",
+    "height_cm": 191,
+    "age": 30,
+    "jersey": "7",
+    "team_slug": "Rosario-Central",
+    "league": "fed"
+  },
+  {
+    "name": "Bruno Martire",
+    "norm_name": "bruno martire",
+    "pos_raw": "C",
+    "position_group": "Interior",
+    "allowed_groups": [
+      "Interior"
+    ],
+    "pos_precision": "exact",
+    "height_cm": 203,
+    "age": 24,
+    "jersey": "10",
+    "team_slug": "Rosario-Central",
+    "league": "fed"
+  },
+  {
+    "name": "Agustin Carnovale",
+    "norm_name": "agustin carnovale",
+    "pos_raw": "SG",
+    "position_group": "Exterior",
+    "allowed_groups": [
+      "Exterior"
+    ],
+    "pos_precision": "exact",
+    "height_cm": 192,
+    "age": 25,
+    "jersey": "66",
+    "team_slug": "Rosario-Central",
+    "league": "fed"
+  },
+  {
+    "name": "Matias Stival",
+    "norm_name": "matias stival",
+    "pos_raw": "PG",
+    "position_group": "Base",
+    "allowed_groups": [
+      "Base"
+    ],
+    "pos_precision": "exact",
+    "height_cm": 184,
+    "age": 17,
+    "jersey": "7",
+    "team_slug": "Rosario-Central",
+    "league": "fed"
+  },
+  {
+    "name": "Lucas Martina",
+    "norm_name": "lucas martina",
+    "pos_raw": "C",
+    "position_group": "Interior",
+    "allowed_groups": [
+      "Interior"
+    ],
+    "pos_precision": "exact",
+    "height_cm": 201,
+    "age": 31,
+    "jersey": "13",
+    "team_slug": "Rosario-Central",
+    "league": "fed"
+  },
+  {
+    "name": "Esteban Capello",
+    "norm_name": "esteban capello",
+    "pos_raw": "G",
+    "position_group": null,
+    "allowed_groups": [
+      "Base",
+      "Exterior"
+    ],
+    "pos_precision": "partial",
+    "height_cm": 190,
+    "age": 21,
+    "jersey": "",
+    "team_slug": "Rosario-Central",
+    "league": "fed"
+  },
+  {
+    "name": "Gustavo Bronzino",
+    "norm_name": "gustavo bronzino",
+    "pos_raw": "F",
+    "position_group": null,
+    "allowed_groups": [
+      "Exterior",
+      "Interior"
+    ],
+    "pos_precision": "partial",
+    "height_cm": 195,
+    "age": 21,
+    "jersey": "",
+    "team_slug": "Rosario-Central",
+    "league": "fed"
+  },
+  {
+    "name": "Damian Palacios",
+    "norm_name": "damian palacios",
+    "pos_raw": "PG",
+    "position_group": "Base",
+    "allowed_groups": [
+      "Base"
+    ],
+    "pos_precision": "exact",
+    "height_cm": 178,
+    "age": 26,
+    "jersey": "10",
+    "team_slug": "Rosario-Central",
+    "league": "fed"
+  },
+  {
+    "name": "Roberto Lopez",
+    "norm_name": "roberto lopez",
+    "pos_raw": "F/C",
+    "position_group": "Interior",
+    "allowed_groups": [
+      "Interior"
+    ],
+    "pos_precision": "exact",
+    "height_cm": 199,
+    "age": 35,
+    "jersey": "13",
+    "team_slug": "Rosario-Central",
+    "league": "fed"
+  },
+  {
+    "name": "Luciano Rivero",
+    "norm_name": "luciano rivero",
+    "pos_raw": "G",
+    "position_group": null,
+    "allowed_groups": [
+      "Base",
+      "Exterior"
+    ],
+    "pos_precision": "partial",
+    "height_cm": 186,
+    "age": 28,
+    "jersey": "",
+    "team_slug": "Rosario-Central",
+    "league": "fed"
+  },
+  {
+    "name": "Agustin Bualo",
+    "norm_name": "agustin bualo",
+    "pos_raw": "G",
+    "position_group": null,
+    "allowed_groups": [
+      "Base",
+      "Exterior"
+    ],
+    "pos_precision": "partial",
+    "height_cm": 182,
+    "age": 31,
+    "jersey": "",
+    "team_slug": "Somisa-de-San-Nicolas",
+    "league": "fed"
+  },
+  {
+    "name": "Ruben Runke",
+    "norm_name": "ruben runke",
+    "pos_raw": "C",
+    "position_group": "Interior",
+    "allowed_groups": [
+      "Interior"
+    ],
+    "pos_precision": "exact",
+    "height_cm": 193,
+    "age": 39,
+    "jersey": "14",
+    "team_slug": "Sportivo-Escobar",
+    "league": "fed"
+  },
+  {
+    "name": "Jorge Garcia",
+    "norm_name": "jorge garcia",
+    "pos_raw": "G/F",
+    "position_group": "Exterior",
+    "allowed_groups": [
+      "Exterior"
+    ],
+    "pos_precision": "exact",
+    "height_cm": 201,
+    "age": 28,
+    "jersey": "11",
+    "team_slug": "Sportivo-Escobar",
+    "league": "fed"
+  },
+  {
+    "name": "Juan Gallardo",
+    "norm_name": "juan gallardo",
+    "pos_raw": "PG",
+    "position_group": "Base",
+    "allowed_groups": [
+      "Base"
+    ],
+    "pos_precision": "exact",
+    "height_cm": 181,
+    "age": 21,
+    "jersey": "10",
+    "team_slug": "Sportivo-Escobar",
+    "league": "fed"
+  },
+  {
+    "name": "Pedro Lorusso",
+    "norm_name": "pedro lorusso",
+    "pos_raw": "PG",
+    "position_group": "Base",
+    "allowed_groups": [
+      "Base"
+    ],
+    "pos_precision": "exact",
+    "height_cm": 180,
+    "age": 21,
+    "jersey": "7",
+    "team_slug": "Sportivo-Escobar",
+    "league": "fed"
+  },
+  {
+    "name": "Jonathan Sacco",
+    "norm_name": "jonathan sacco",
+    "pos_raw": "F",
+    "position_group": null,
+    "allowed_groups": [
+      "Exterior",
+      "Interior"
+    ],
+    "pos_precision": "partial",
+    "height_cm": 196,
+    "age": 22,
+    "jersey": "14",
+    "team_slug": "Sportivo-Escobar",
+    "league": "fed"
+  },
+  {
+    "name": "Victorio Dente",
+    "norm_name": "victorio dente",
+    "pos_raw": "SF",
+    "position_group": "Exterior",
+    "allowed_groups": [
+      "Exterior"
+    ],
+    "pos_precision": "exact",
+    "height_cm": 193,
+    "age": 25,
+    "jersey": "",
+    "team_slug": "Sportivo-Escobar",
+    "league": "fed"
+  },
+  {
+    "name": "Jose Peralta",
+    "norm_name": "jose peralta",
+    "pos_raw": "F/C",
+    "position_group": "Interior",
+    "allowed_groups": [
+      "Interior"
+    ],
+    "pos_precision": "exact",
+    "height_cm": 204,
+    "age": 22,
+    "jersey": "",
+    "team_slug": "Sportivo-Escobar",
+    "league": "fed"
+  },
+  {
+    "name": "Matias Zuttion",
+    "norm_name": "matias zuttion",
+    "pos_raw": "G",
+    "position_group": null,
+    "allowed_groups": [
+      "Base",
+      "Exterior"
+    ],
+    "pos_precision": "partial",
+    "height_cm": 190,
+    "age": 17,
+    "jersey": "4",
+    "team_slug": "Sportivo-Escobar",
+    "league": "fed"
+  },
+  {
+    "name": "Pablo Boenigk",
+    "norm_name": "pablo boenigk",
+    "pos_raw": "G",
+    "position_group": null,
+    "allowed_groups": [
+      "Base",
+      "Exterior"
+    ],
+    "pos_precision": "partial",
+    "height_cm": 190,
+    "age": 18,
+    "jersey": "5",
+    "team_slug": "Sportivo-Escobar",
+    "league": "fed"
+  },
+  {
+    "name": "Gabriel Machado",
+    "norm_name": "gabriel machado",
+    "pos_raw": "PG",
+    "position_group": "Base",
+    "allowed_groups": [
+      "Base"
+    ],
+    "pos_precision": "exact",
+    "height_cm": 176,
+    "age": 18,
+    "jersey": "5",
+    "team_slug": "Sportivo-Escobar",
+    "league": "fed"
+  },
+  {
+    "name": "Luciano Carluccio",
+    "norm_name": "luciano carluccio",
+    "pos_raw": "PG",
+    "position_group": "Base",
+    "allowed_groups": [
+      "Base"
+    ],
+    "pos_precision": "exact",
+    "height_cm": 184,
+    "age": 19,
+    "jersey": "6",
+    "team_slug": "Sportivo-Escobar",
+    "league": "fed"
+  },
+  {
+    "name": "Matias Paciotti",
+    "norm_name": "matias paciotti",
+    "pos_raw": "PG",
+    "position_group": "Base",
+    "allowed_groups": [
+      "Base"
+    ],
+    "pos_precision": "exact",
+    "height_cm": 183,
+    "age": 26,
+    "jersey": "8",
+    "team_slug": "Sportivo-Escobar",
+    "league": "fed"
+  },
+  {
+    "name": "Jorge Mas Delfino",
+    "norm_name": "jorge mas delfino",
+    "pos_raw": "G",
+    "position_group": null,
+    "allowed_groups": [
+      "Base",
+      "Exterior"
+    ],
+    "pos_precision": "partial",
+    "height_cm": 194,
+    "age": 20,
+    "jersey": "11",
+    "team_slug": "Sportivo-Escobar",
+    "league": "fed"
+  },
+  {
+    "name": "Thomas Lynn",
+    "norm_name": "thomas lynn",
+    "pos_raw": "PG",
+    "position_group": "Base",
+    "allowed_groups": [
+      "Base"
+    ],
+    "pos_precision": "exact",
+    "height_cm": 178,
+    "age": 24,
+    "jersey": "13",
+    "team_slug": "Sportivo-Escobar",
+    "league": "fed"
+  },
+  {
+    "name": "Mariano Machado",
+    "norm_name": "mariano machado",
+    "pos_raw": "SG",
+    "position_group": "Exterior",
+    "allowed_groups": [
+      "Exterior"
+    ],
+    "pos_precision": "exact",
+    "height_cm": 172,
+    "age": 19,
+    "jersey": "5",
+    "team_slug": "Sportivo-Escobar",
+    "league": "fed"
+  },
+  {
+    "name": "Juan Ramirez",
+    "norm_name": "juan ramirez",
+    "pos_raw": "F",
+    "position_group": null,
+    "allowed_groups": [
+      "Exterior",
+      "Interior"
+    ],
+    "pos_precision": "partial",
+    "height_cm": null,
+    "age": null,
+    "jersey": "8",
+    "team_slug": "Tokio-Deportivo-de-Posadas",
+    "league": "fed"
+  },
+  {
+    "name": "Nelson Peralta",
+    "norm_name": "nelson peralta",
+    "pos_raw": "PF",
+    "position_group": "Interior",
+    "allowed_groups": [
+      "Interior"
+    ],
+    "pos_precision": "exact",
+    "height_cm": 195,
+    "age": 28,
+    "jersey": "12",
+    "team_slug": "Tokio-Deportivo-de-Posadas",
+    "league": "fed"
+  },
+  {
+    "name": "Santiago Gonzalez",
+    "norm_name": "santiago gonzalez",
+    "pos_raw": "C",
+    "position_group": "Interior",
+    "allowed_groups": [
+      "Interior"
+    ],
+    "pos_precision": "exact",
+    "height_cm": 203,
+    "age": 37,
+    "jersey": "7",
+    "team_slug": "Tokio-Deportivo-de-Posadas",
+    "league": "fed"
+  },
+  {
+    "name": "Santiago Konaszuk",
+    "norm_name": "santiago konaszuk",
+    "pos_raw": "PG",
+    "position_group": "Base",
+    "allowed_groups": [
+      "Base"
+    ],
+    "pos_precision": "exact",
+    "height_cm": 188,
+    "age": 21,
+    "jersey": "70",
+    "team_slug": "Tokio-Deportivo-de-Posadas",
+    "league": "fed"
+  },
+  {
+    "name": "Matias Arias",
+    "norm_name": "matias arias",
+    "pos_raw": "F",
+    "position_group": null,
+    "allowed_groups": [
+      "Exterior",
+      "Interior"
+    ],
+    "pos_precision": "partial",
+    "height_cm": 202,
+    "age": 26,
+    "jersey": "28",
+    "team_slug": "Tokio-Deportivo-de-Posadas",
+    "league": "fed"
+  },
+  {
+    "name": "Franco Zandomeni",
+    "norm_name": "franco zandomeni",
+    "pos_raw": "G",
+    "position_group": null,
+    "allowed_groups": [
+      "Base",
+      "Exterior"
+    ],
+    "pos_precision": "partial",
+    "height_cm": 178,
+    "age": 21,
+    "jersey": "6",
+    "team_slug": "Tokio-Deportivo-de-Posadas",
+    "league": "fed"
+  },
+  {
+    "name": "Leandro Flamig",
+    "norm_name": "leandro flamig",
+    "pos_raw": "F",
+    "position_group": null,
+    "allowed_groups": [
+      "Exterior",
+      "Interior"
+    ],
+    "pos_precision": "partial",
+    "height_cm": 196,
+    "age": 26,
+    "jersey": "11",
+    "team_slug": "Tokio-Deportivo-de-Posadas",
+    "league": "fed"
+  },
+  {
+    "name": "Delwan Graham",
+    "norm_name": "delwan graham",
+    "pos_raw": "F",
+    "position_group": null,
+    "allowed_groups": [
+      "Exterior",
+      "Interior"
+    ],
+    "pos_precision": "partial",
+    "height_cm": 200,
+    "age": 29,
+    "jersey": "",
+    "team_slug": "Temperley-Rosario",
+    "league": "fed"
+  },
+  {
+    "name": "John Thomas",
+    "norm_name": "john thomas",
+    "pos_raw": "C",
+    "position_group": "Interior",
+    "allowed_groups": [
+      "Interior"
+    ],
+    "pos_precision": "exact",
+    "height_cm": 200,
+    "age": 35,
+    "jersey": "4",
+    "team_slug": "Temperley-Rosario",
+    "league": "fed"
+  },
+  {
+    "name": "Ignacio Davico",
+    "norm_name": "ignacio davico",
+    "pos_raw": "PG",
+    "position_group": "Base",
+    "allowed_groups": [
+      "Base"
+    ],
+    "pos_precision": "exact",
+    "height_cm": 188,
+    "age": 25,
+    "jersey": "5",
+    "team_slug": "Temperley-Rosario",
+    "league": "fed"
+  },
+  {
+    "name": "Leopoldo Ibanez Paz",
+    "norm_name": "leopoldo ibanez paz",
+    "pos_raw": "F",
+    "position_group": null,
+    "allowed_groups": [
+      "Exterior",
+      "Interior"
+    ],
+    "pos_precision": "partial",
+    "height_cm": 191,
+    "age": 28,
+    "jersey": "6",
+    "team_slug": "Temperley-Rosario",
+    "league": "fed"
+  },
+  {
+    "name": "Darian Cartharn",
+    "norm_name": "darian cartharn",
+    "pos_raw": "PG",
+    "position_group": "Base",
+    "allowed_groups": [
+      "Base"
+    ],
+    "pos_precision": "exact",
+    "height_cm": 183,
+    "age": 26,
+    "jersey": "8",
+    "team_slug": "Temperley-Rosario",
+    "league": "fed"
+  },
+  {
+    "name": "Lucas Ortiz",
+    "norm_name": "lucas ortiz",
+    "pos_raw": "G",
+    "position_group": null,
+    "allowed_groups": [
+      "Base",
+      "Exterior"
+    ],
+    "pos_precision": "partial",
+    "height_cm": 190,
+    "age": 30,
+    "jersey": "9",
+    "team_slug": "Temperley-Rosario",
+    "league": "fed"
+  },
+  {
+    "name": "Telmo Schmidt",
+    "norm_name": "telmo schmidt",
+    "pos_raw": "G",
+    "position_group": null,
+    "allowed_groups": [
+      "Base",
+      "Exterior"
+    ],
+    "pos_precision": "partial",
+    "height_cm": 188,
+    "age": 19,
+    "jersey": "10",
+    "team_slug": "Temperley-Rosario",
+    "league": "fed"
+  },
+  {
+    "name": "Mauro Gauna",
+    "norm_name": "mauro gauna",
+    "pos_raw": "PG",
+    "position_group": "Base",
+    "allowed_groups": [
+      "Base"
+    ],
+    "pos_precision": "exact",
+    "height_cm": 186,
+    "age": 18,
+    "jersey": "17",
+    "team_slug": "Temperley-Rosario",
+    "league": "fed"
+  },
+  {
+    "name": "Justin Seymour",
+    "norm_name": "justin seymour",
+    "pos_raw": "G",
+    "position_group": null,
+    "allowed_groups": [
+      "Base",
+      "Exterior"
+    ],
+    "pos_precision": "partial",
+    "height_cm": 190,
+    "age": 23,
+    "jersey": "41",
+    "team_slug": "Temperley-Rosario",
+    "league": "fed"
+  },
+  {
+    "name": "Martin Trimboli",
+    "norm_name": "martin trimboli",
+    "pos_raw": "F/C",
+    "position_group": "Interior",
+    "allowed_groups": [
+      "Interior"
+    ],
+    "pos_precision": "exact",
+    "height_cm": 196,
+    "age": 32,
+    "jersey": "12",
+    "team_slug": "Temperley-Rosario",
+    "league": "fed"
+  },
+  {
+    "name": "Joaquin Osimani",
+    "norm_name": "joaquin osimani",
+    "pos_raw": "SG",
+    "position_group": "Exterior",
+    "allowed_groups": [
+      "Exterior"
+    ],
+    "pos_precision": "exact",
+    "height_cm": 193,
+    "age": 30,
+    "jersey": "3",
+    "team_slug": "Temperley-Rosario",
+    "league": "fed"
+  },
+  {
+    "name": "Federico Dayer",
+    "norm_name": "federico dayer",
+    "pos_raw": "SG",
+    "position_group": "Exterior",
+    "allowed_groups": [
+      "Exterior"
+    ],
+    "pos_precision": "exact",
+    "height_cm": 190,
+    "age": 23,
+    "jersey": "4",
+    "team_slug": "Temperley-Rosario",
+    "league": "fed"
+  },
+  {
+    "name": "Leonel Rodriguez",
+    "norm_name": "leonel rodriguez",
+    "pos_raw": "F/G",
+    "position_group": "Exterior",
+    "allowed_groups": [
+      "Exterior"
+    ],
+    "pos_precision": "exact",
+    "height_cm": 194,
+    "age": 21,
+    "jersey": "",
+    "team_slug": "Temperley-Rosario",
+    "league": "fed"
+  },
+  {
+    "name": "Lleon Tillman",
+    "norm_name": "lleon tillman",
+    "pos_raw": "PF",
+    "position_group": "Interior",
+    "allowed_groups": [
+      "Interior"
+    ],
+    "pos_precision": "exact",
+    "height_cm": 198,
+    "age": 25,
+    "jersey": "21",
+    "team_slug": "Temperley-Rosario",
+    "league": "fed"
+  }
+]

@@ -914,6 +914,11 @@ function fs1(v, fallback = '—') {
   const n = Number(v);
   return `${n > 0 ? '+' : ''}${n.toFixed(1)}`;
 }
+function fmtHeight(cm) {
+  const n = Number(cm);
+  if (!n || Number.isNaN(n) || n < 140 || n > 245) return '';
+  return `${(n / 100).toFixed(2).replace('.', ',')} m`;
+}
 
 function pctPill(val, pct) {
   const p = pct ?? 50;
@@ -2952,6 +2957,7 @@ function renderRosterPlayerSpotlight() {
           <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
             <h3 style="margin:0;font-size:1.22rem;font-weight:800">${p.full_name}</h3>
             <span class="role-pill">${p.position_group}</span>
+            ${p.height_cm ? `<span class="role-pill" title="${p.height_cm} cm">${fmtHeight(p.height_cm)}</span>` : ''}
             <span class="role-pill role-${p.role_tier}">${p.role_tier}</span>
             ${pctPill('Rank ' + p.rank_99, p.rank_99)}
           </div>
@@ -4244,8 +4250,8 @@ function exportActiveTableCsv(kind) {
     fname = `equipos_${state.leagueKey || 'liga'}.csv`;
   } else {
     const list = kind === 'roster' ? (window._lastRosterRows || []) : (window._lastPlayersRows || []);
-    headers = ['Jugador', 'Club', 'Pos', 'Arquetipo', 'Rol', 'PJ', 'MPG', 'PPG', 'RPG', 'APG', 'Rob', 'Tap', 'Pér', '2P%', '3P%', 'TL%', 'TS%', 'USG%', 'AST%', 'TOV%', 'PPP', 'Pts_40', 'Reb_40', 'Ast_40', '%2P_Ast', '%3P_Ast', 'NET_On', 'GmSc', 'Rank'];
-    rows = list.map(p => [p.full_name, p.team_name, p.position_group, p.player_archetype, p.role_tier, p.gp, p.mpg, p.ppg, p.rpg, p.apg, p.stl_pg, p.blk_pg, p.tov_pg, p.fg2_pct, p.fg3_pct, p.ft_pct, p.avg_ts_pct, p.avg_usg_pct, p.avg_ast_pct, p.avg_tov_pct, p.ppp, p.pts_40, p.reb_per_40, p.ast_40, p.assisted_fg2_pct, p.assisted_fg3_pct, p.on_net, p.game_score, p.rank_99]);
+    headers = ['Jugador', 'Club', 'Pos', 'Altura_cm', 'Arquetipo', 'Rol', 'PJ', 'MPG', 'PPG', 'RPG', 'APG', 'Rob', 'Tap', 'Pér', '2P%', '3P%', 'TL%', 'TS%', 'USG%', 'AST%', 'TOV%', 'PPP', 'Pts_40', 'Reb_40', 'Ast_40', '%2P_Ast', '%3P_Ast', 'NET_On', 'GmSc', 'Rank'];
+    rows = list.map(p => [p.full_name, p.team_name, p.position_group, p.height_cm ?? '', p.player_archetype, p.role_tier, p.gp, p.mpg, p.ppg, p.rpg, p.apg, p.stl_pg, p.blk_pg, p.tov_pg, p.fg2_pct, p.fg3_pct, p.ft_pct, p.avg_ts_pct, p.avg_usg_pct, p.avg_ast_pct, p.avg_tov_pct, p.ppp, p.pts_40, p.reb_per_40, p.ast_40, p.assisted_fg2_pct, p.assisted_fg3_pct, p.on_net, p.game_score, p.rank_99]);
     fname = kind === 'roster' ? `plantel_${(state.activeTeam || 'club').toLowerCase().replace(/\s+/g, '_')}.csv` : `jugadores_${state.leagueKey || 'liga'}.csv`;
   }
   const csv = '\uFEFF' + [headers.map(esc).join(','), ...rows.map(r => r.map(esc).join(','))].join('\n');
@@ -4853,10 +4859,10 @@ function renderComparePlayers() {
     <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:14px;padding:12px;background:var(--surface-elevated);border-radius:10px;border:1px solid var(--border)">
       <div class="team-inline" style="cursor:pointer" onclick="openPlayerDrawer(${a.player_id})">
         ${playerPhotoHtml(a, 38, true)} ${teamLogoHtml(a.team_name, 26)}
-        <div><strong style="color:var(--accent);font-size:1rem">${a.full_name}</strong><span class="entity-sub">${a.team_name} · ${a.position_group} · ${a.role_tier} (${a.gp} PJ)</span></div>
+        <div><strong style="color:var(--accent);font-size:1rem">${a.full_name}</strong><span class="entity-sub">${a.team_name} · ${a.position_group}${a.height_cm ? ` · ${fmtHeight(a.height_cm)}` : ''} · ${a.role_tier} (${a.gp} PJ)</span></div>
       </div>
       <div class="team-inline" style="text-align:right;cursor:pointer" onclick="openPlayerDrawer(${b.player_id})">
-        <div><strong style="color:var(--info);font-size:1rem">${b.full_name}</strong><span class="entity-sub">${b.team_name} · ${b.position_group} · ${b.role_tier} (${b.gp} PJ)</span></div>
+        <div><strong style="color:var(--info);font-size:1rem">${b.full_name}</strong><span class="entity-sub">${b.team_name} · ${b.position_group}${b.height_cm ? ` · ${fmtHeight(b.height_cm)}` : ''} · ${b.role_tier} (${b.gp} PJ)</span></div>
         ${teamLogoHtml(b.team_name, 26)} ${playerPhotoHtml(b, 38, true)}
       </div>
     </div>
@@ -4976,7 +4982,7 @@ function renderPrematch() {
         </div>
         <div class="team-inline" style="margin-bottom:8px;gap:10px">
           ${playerPhotoHtml(p, 38, true)}
-          <div><div style="font-size:0.96rem;font-weight:700">${p.full_name}</div><div style="font-size:0.73rem;color:var(--text-muted)">${p.player_archetype}${topZone ? ' · ' + topZone : ''}</div></div>
+          <div><div style="font-size:0.96rem;font-weight:700">${p.full_name}</div><div style="font-size:0.73rem;color:var(--text-muted)">${p.player_archetype}${p.height_cm ? ' · ' + fmtHeight(p.height_cm) : ''}${topZone ? ' · ' + topZone : ''}</div></div>
         </div>
         <div style="font-size:0.79rem;color:var(--text-secondary);margin-bottom:8px"><strong>${p.ppg}</strong> pts · <strong>${p.rpg}</strong> reb · <strong>${p.apg}</strong> ast (${p.mpg} min)</div>
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:5px;font-size:0.74rem;padding:8px;background:var(--surface);border:1px solid var(--border);border-radius:6px;margin-bottom:8px">
@@ -5333,7 +5339,7 @@ function openPlayerDrawer(pid) {
           <div class="team-inline" style="margin-top:4px;gap:6px;font-size:0.8rem;color:var(--text-secondary)">
             ${teamLogoHtml(p.team_name, 18)}
             <strong style="cursor:pointer" onclick="closePlayerDrawer(); openTeamProfile('${p.team_name.replace(/'/g, "\\'")}')">${p.team_name}</strong>
-            <span>· ${p.position_group} · ${p.role_tier} (${p.gp} PJ · ${p.mpg}m)</span>
+            <span>· ${p.position_group}${p.height_cm ? ` · <strong style="color:var(--text-primary)" title="${p.height_cm} cm">${fmtHeight(p.height_cm)}</strong>` : ''} · ${p.role_tier} (${p.gp} PJ · ${p.mpg}m)</span>
           </div>
           <div style="font-size:0.75rem;color:var(--accent);font-weight:700;margin-top:2px">${p.player_archetype}</div>
         </div>

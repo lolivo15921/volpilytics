@@ -1,0 +1,2010 @@
+[
+  {
+    "name": "Lautaro Gomez",
+    "norm_name": "lautaro gomez",
+    "pos_raw": "C",
+    "position_group": "Interior",
+    "allowed_groups": [
+      "Interior"
+    ],
+    "pos_precision": "exact",
+    "height_cm": 198,
+    "age": 18,
+    "jersey": "",
+    "team_slug": "Instituto-Atletico-Central-U22-team",
+    "league": "ldd"
+  },
+  {
+    "name": "Lucca Giuliani",
+    "norm_name": "lucca giuliani",
+    "pos_raw": "F",
+    "position_group": null,
+    "allowed_groups": [
+      "Exterior",
+      "Interior"
+    ],
+    "pos_precision": "partial",
+    "height_cm": 198,
+    "age": 19,
+    "jersey": "",
+    "team_slug": "Instituto-Atletico-Central-U22-team",
+    "league": "ldd"
+  },
+  {
+    "name": "Julian Costa",
+    "norm_name": "julian costa",
+    "pos_raw": "PG",
+    "position_group": "Base",
+    "allowed_groups": [
+      "Base"
+    ],
+    "pos_precision": "exact",
+    "height_cm": null,
+    "age": 18,
+    "jersey": "",
+    "team_slug": "Instituto-Atletico-Central-U22-team",
+    "league": "ldd"
+  },
+  {
+    "name": "Augusto Demichelis",
+    "norm_name": "augusto demichelis",
+    "pos_raw": "G",
+    "position_group": null,
+    "allowed_groups": [
+      "Base",
+      "Exterior"
+    ],
+    "pos_precision": "partial",
+    "height_cm": 188,
+    "age": 17,
+    "jersey": "",
+    "team_slug": "Instituto-Atletico-Central-U22-team",
+    "league": "ldd"
+  },
+  {
+    "name": "Federico Bustos",
+    "norm_name": "federico bustos",
+    "pos_raw": "F",
+    "position_group": null,
+    "allowed_groups": [
+      "Exterior",
+      "Interior"
+    ],
+    "pos_precision": "partial",
+    "height_cm": 196,
+    "age": 19,
+    "jersey": "",
+    "team_slug": "Instituto-Atletico-Central-U22-team",
+    "league": "ldd"
+  },
+  {
+    "name": "Igor Joloidovsky",
+    "norm_name": "igor joloidovsky",
+    "pos_raw": "",
+    "position_group": null,
+    "allowed_groups": null,
+    "pos_precision": "none",
+    "height_cm": 194,
+    "age": 17,
+    "jersey": "",
+    "team_slug": "Instituto-Atletico-Central-U22-team",
+    "league": "ldd"
+  },
+  {
+    "name": "Lucas Andersson",
+    "norm_name": "lucas andersson",
+    "pos_raw": "G",
+    "position_group": null,
+    "allowed_groups": [
+      "Base",
+      "Exterior"
+    ],
+    "pos_precision": "partial",
+    "height_cm": 194,
+    "age": 19,
+    "jersey": "",
+    "team_slug": "Instituto-Atletico-Central-U22-team",
+    "league": "ldd"
+  },
+  {
+    "name": "Anthoan Urbina",
+    "norm_name": "anthoan urbina",
+    "pos_raw": "PG",
+    "position_group": "Base",
+    "allowed_groups": [
+      "Base"
+    ],
+    "pos_precision": "exact",
+    "height_cm": 184,
+    "age": 21,
+    "jersey": "",
+    "team_slug": "Club-Atletico-Platense-Florida-U22-team",
+    "league": "ldd"
+  },
+  {
+    "name": "Richard Hachen",
+    "norm_name": "richard hachen",
+    "pos_raw": "C",
+    "position_group": "Interior",
+    "allowed_groups": [
+      "Interior"
+    ],
+    "pos_precision": "exact",
+    "height_cm": 203,
+    "age": 18,
+    "jersey": "",
+    "team_slug": "Club-Atletico-Platense-Florida-U22-team",
+    "league": "ldd"
+  },
+  {
+    "name": "Joaquin Goncalves",
+    "norm_name": "joaquin goncalves",
+    "pos_raw": "F",
+    "position_group": null,
+    "allowed_groups": [
+      "Exterior",
+      "Interior"
+    ],
+    "pos_precision": "partial",
+    "height_cm": 198,
+    "age": 20,
+    "jersey": "",
+    "team_slug": "Club-Atletico-Platense-Florida-U22-team",
+    "league": "ldd"
+  },
+  {
+    "name": "Vicente Blazica",
+    "norm_name": "vicente blazica",
+    "pos_raw": "PG",
+    "position_group": "Base",
+    "allowed_groups": [
+      "Base"
+    ],
+    "pos_precision": "exact",
+    "height_cm": 187,
+    "age": 20,
+    "jersey": "",
+    "team_slug": "Club-Atletico-Platense-Florida-U22-team",
+    "league": "ldd"
+  },
+  {
+    "name": "Giovanni Pappalardi",
+    "norm_name": "giovanni pappalardi",
+    "pos_raw": "F",
+    "position_group": null,
+    "allowed_groups": [
+      "Exterior",
+      "Interior"
+    ],
+    "pos_precision": "partial",
+    "height_cm": 204,
+    "age": 19,
+    "jersey": "",
+    "team_slug": "Club-Atletico-Platense-Florida-U22-team",
+    "league": "ldd"
+  },
+  {
+    "name": "Joaquin Celiz",
+    "norm_name": "joaquin celiz",
+    "pos_raw": "G",
+    "position_group": null,
+    "allowed_groups": [
+      "Base",
+      "Exterior"
+    ],
+    "pos_precision": "partial",
+    "height_cm": 195,
+    "age": 18,
+    "jersey": "",
+    "team_slug": "Club-Atletico-Lanus-U22-team",
+    "league": "ldd"
+  },
+  {
+    "name": "Agustin Moraga",
+    "norm_name": "agustin moraga",
+    "pos_raw": "G",
+    "position_group": null,
+    "allowed_groups": [
+      "Base",
+      "Exterior"
+    ],
+    "pos_precision": "partial",
+    "height_cm": 188,
+    "age": 19,
+    "jersey": "",
+    "team_slug": "Club-Atletico-Lanus-U22-team",
+    "league": "ldd"
+  },
+  {
+    "name": "Matias Ramos",
+    "norm_name": "matias ramos",
+    "pos_raw": "G",
+    "position_group": null,
+    "allowed_groups": [
+      "Base",
+      "Exterior"
+    ],
+    "pos_precision": "partial",
+    "height_cm": 177,
+    "age": 25,
+    "jersey": "",
+    "team_slug": "Club-Atletico-Lanus-U22-team",
+    "league": "ldd"
+  },
+  {
+    "name": "Francisco Varoni",
+    "norm_name": "francisco varoni",
+    "pos_raw": "PF",
+    "position_group": "Interior",
+    "allowed_groups": [
+      "Interior"
+    ],
+    "pos_precision": "exact",
+    "height_cm": 185,
+    "age": 20,
+    "jersey": "",
+    "team_slug": "Club-Atletico-Lanus-U22-team",
+    "league": "ldd"
+  },
+  {
+    "name": "Federico Helale",
+    "norm_name": "federico helale",
+    "pos_raw": "SG",
+    "position_group": "Exterior",
+    "allowed_groups": [
+      "Exterior"
+    ],
+    "pos_precision": "exact",
+    "height_cm": 188,
+    "age": 20,
+    "jersey": "",
+    "team_slug": "Club-Atletico-Lanus-U22-team",
+    "league": "ldd"
+  },
+  {
+    "name": "Joaquin Coria",
+    "norm_name": "joaquin coria",
+    "pos_raw": "SF",
+    "position_group": "Exterior",
+    "allowed_groups": [
+      "Exterior"
+    ],
+    "pos_precision": "exact",
+    "height_cm": null,
+    "age": 18,
+    "jersey": "",
+    "team_slug": "Club-Atletico-Lanus-U22-team",
+    "league": "ldd"
+  },
+  {
+    "name": "Luciano D'Amaro",
+    "norm_name": "luciano d amaro",
+    "pos_raw": "C",
+    "position_group": "Interior",
+    "allowed_groups": [
+      "Interior"
+    ],
+    "pos_precision": "exact",
+    "height_cm": 200,
+    "age": 18,
+    "jersey": "",
+    "team_slug": "Club-Atletico-Lanus-U22-team",
+    "league": "ldd"
+  },
+  {
+    "name": "Piero Di Prinzio",
+    "norm_name": "piero di prinzio",
+    "pos_raw": "PG",
+    "position_group": "Base",
+    "allowed_groups": [
+      "Base"
+    ],
+    "pos_precision": "exact",
+    "height_cm": 183,
+    "age": 20,
+    "jersey": "",
+    "team_slug": "Argentino-Junin-U22-team",
+    "league": "ldd"
+  },
+  {
+    "name": "Martino Caporaletti",
+    "norm_name": "martino caporaletti",
+    "pos_raw": "F",
+    "position_group": null,
+    "allowed_groups": [
+      "Exterior",
+      "Interior"
+    ],
+    "pos_precision": "partial",
+    "height_cm": 198,
+    "age": 21,
+    "jersey": "",
+    "team_slug": "Argentino-Junin-U22-team",
+    "league": "ldd"
+  },
+  {
+    "name": "Franco Capelli",
+    "norm_name": "franco capelli",
+    "pos_raw": "",
+    "position_group": null,
+    "allowed_groups": null,
+    "pos_precision": "none",
+    "height_cm": 186,
+    "age": 19,
+    "jersey": "",
+    "team_slug": "Argentino-Junin-U22-team",
+    "league": "ldd"
+  },
+  {
+    "name": "Nicolas Schettino",
+    "norm_name": "nicolas schettino",
+    "pos_raw": "SF",
+    "position_group": "Exterior",
+    "allowed_groups": [
+      "Exterior"
+    ],
+    "pos_precision": "exact",
+    "height_cm": 198,
+    "age": 21,
+    "jersey": "",
+    "team_slug": "Argentino-Junin-U22-team",
+    "league": "ldd"
+  },
+  {
+    "name": "Simon Larrea",
+    "norm_name": "simon larrea",
+    "pos_raw": "C",
+    "position_group": "Interior",
+    "allowed_groups": [
+      "Interior"
+    ],
+    "pos_precision": "exact",
+    "height_cm": 193,
+    "age": 19,
+    "jersey": "",
+    "team_slug": "Argentino-Junin-U22-team",
+    "league": "ldd"
+  },
+  {
+    "name": "Jacinto Cangelosi",
+    "norm_name": "jacinto cangelosi",
+    "pos_raw": "",
+    "position_group": null,
+    "allowed_groups": null,
+    "pos_precision": "none",
+    "height_cm": 184,
+    "age": 18,
+    "jersey": "",
+    "team_slug": "Argentino-Junin-U22-team",
+    "league": "ldd"
+  },
+  {
+    "name": "Santiago Bilbao",
+    "norm_name": "santiago bilbao",
+    "pos_raw": "F",
+    "position_group": null,
+    "allowed_groups": [
+      "Exterior",
+      "Interior"
+    ],
+    "pos_precision": "partial",
+    "height_cm": 198,
+    "age": 21,
+    "jersey": "",
+    "team_slug": "Argentino-Junin-U22-team",
+    "league": "ldd"
+  },
+  {
+    "name": "Francisco Suarez",
+    "norm_name": "francisco suarez",
+    "pos_raw": "PF",
+    "position_group": "Interior",
+    "allowed_groups": [
+      "Interior"
+    ],
+    "pos_precision": "exact",
+    "height_cm": 193,
+    "age": 21,
+    "jersey": "",
+    "team_slug": "Argentino-Junin-U22-team",
+    "league": "ldd"
+  },
+  {
+    "name": "Enzo Alessandria",
+    "norm_name": "enzo alessandria",
+    "pos_raw": "C",
+    "position_group": "Interior",
+    "allowed_groups": [
+      "Interior"
+    ],
+    "pos_precision": "exact",
+    "height_cm": null,
+    "age": 20,
+    "jersey": "11",
+    "team_slug": "Atenas-Cordoba-U22-team",
+    "league": "ldd"
+  },
+  {
+    "name": "German Misetich",
+    "norm_name": "german misetich",
+    "pos_raw": "F",
+    "position_group": null,
+    "allowed_groups": [
+      "Exterior",
+      "Interior"
+    ],
+    "pos_precision": "partial",
+    "height_cm": 196,
+    "age": 21,
+    "jersey": "",
+    "team_slug": "Atenas-Cordoba-U22-team",
+    "league": "ldd"
+  },
+  {
+    "name": "Benjamin Imaz",
+    "norm_name": "benjamin imaz",
+    "pos_raw": "",
+    "position_group": null,
+    "allowed_groups": null,
+    "pos_precision": "none",
+    "height_cm": 183,
+    "age": 19,
+    "jersey": "",
+    "team_slug": "Atenas-Cordoba-U22-team",
+    "league": "ldd"
+  },
+  {
+    "name": "Agustin Sosa",
+    "norm_name": "agustin sosa",
+    "pos_raw": "SG",
+    "position_group": "Exterior",
+    "allowed_groups": [
+      "Exterior"
+    ],
+    "pos_precision": "exact",
+    "height_cm": 182,
+    "age": 19,
+    "jersey": "",
+    "team_slug": "Atenas-Cordoba-U22-team",
+    "league": "ldd"
+  },
+  {
+    "name": "Nasim Balut",
+    "norm_name": "nasim balut",
+    "pos_raw": "PG",
+    "position_group": "Base",
+    "allowed_groups": [
+      "Base"
+    ],
+    "pos_precision": "exact",
+    "height_cm": 187,
+    "age": 19,
+    "jersey": "9",
+    "team_slug": "Atenas-Cordoba-U22-team",
+    "league": "ldd"
+  },
+  {
+    "name": "Jeremy Corozo",
+    "norm_name": "jeremy corozo",
+    "pos_raw": "C",
+    "position_group": "Interior",
+    "allowed_groups": [
+      "Interior"
+    ],
+    "pos_precision": "exact",
+    "height_cm": 199,
+    "age": 17,
+    "jersey": "13",
+    "team_slug": "Independiente-de-Oliva-U22-team",
+    "league": "ldd"
+  },
+  {
+    "name": "Leandro Sasia",
+    "norm_name": "leandro sasia",
+    "pos_raw": "PG",
+    "position_group": "Base",
+    "allowed_groups": [
+      "Base"
+    ],
+    "pos_precision": "exact",
+    "height_cm": null,
+    "age": 18,
+    "jersey": "8",
+    "team_slug": "Independiente-de-Oliva-U22-team",
+    "league": "ldd"
+  },
+  {
+    "name": "Felipe Barrionuevo",
+    "norm_name": "felipe barrionuevo",
+    "pos_raw": "G",
+    "position_group": null,
+    "allowed_groups": [
+      "Base",
+      "Exterior"
+    ],
+    "pos_precision": "partial",
+    "height_cm": 184,
+    "age": 21,
+    "jersey": "",
+    "team_slug": "Independiente-de-Oliva-U22-team",
+    "league": "ldd"
+  },
+  {
+    "name": "Juan Bono",
+    "norm_name": "juan bono",
+    "pos_raw": "G",
+    "position_group": null,
+    "allowed_groups": [
+      "Base",
+      "Exterior"
+    ],
+    "pos_precision": "partial",
+    "height_cm": 183,
+    "age": 21,
+    "jersey": "",
+    "team_slug": "Independiente-de-Oliva-U22-team",
+    "league": "ldd"
+  },
+  {
+    "name": "Ezequiel Horen",
+    "norm_name": "ezequiel horen",
+    "pos_raw": "G",
+    "position_group": null,
+    "allowed_groups": [
+      "Base",
+      "Exterior"
+    ],
+    "pos_precision": "partial",
+    "height_cm": 205,
+    "age": 21,
+    "jersey": "",
+    "team_slug": "Independiente-de-Oliva-U22-team",
+    "league": "ldd"
+  },
+  {
+    "name": "Geronimo Tolosa",
+    "norm_name": "geronimo tolosa",
+    "pos_raw": "F/G",
+    "position_group": "Exterior",
+    "allowed_groups": [
+      "Exterior"
+    ],
+    "pos_precision": "exact",
+    "height_cm": 193,
+    "age": 19,
+    "jersey": "",
+    "team_slug": "Independiente-de-Oliva-U22-team",
+    "league": "ldd"
+  },
+  {
+    "name": "Elias Garcia",
+    "norm_name": "elias garcia",
+    "pos_raw": "G",
+    "position_group": null,
+    "allowed_groups": [
+      "Base",
+      "Exterior"
+    ],
+    "pos_precision": "partial",
+    "height_cm": 192,
+    "age": 18,
+    "jersey": "",
+    "team_slug": "Independiente-de-Oliva-U22-team",
+    "league": "ldd"
+  },
+  {
+    "name": "Bautista Caro",
+    "norm_name": "bautista caro",
+    "pos_raw": "",
+    "position_group": null,
+    "allowed_groups": null,
+    "pos_precision": "none",
+    "height_cm": 204,
+    "age": 17,
+    "jersey": "",
+    "team_slug": "Independiente-de-Oliva-U22-team",
+    "league": "ldd"
+  },
+  {
+    "name": "Luciano Turrini",
+    "norm_name": "luciano turrini",
+    "pos_raw": "C",
+    "position_group": "Interior",
+    "allowed_groups": [
+      "Interior"
+    ],
+    "pos_precision": "exact",
+    "height_cm": 195,
+    "age": 16,
+    "jersey": "12",
+    "team_slug": "Boca-Juniors-U22-team",
+    "league": "ldd"
+  },
+  {
+    "name": "Benjamin Taborda",
+    "norm_name": "benjamin taborda",
+    "pos_raw": "G",
+    "position_group": null,
+    "allowed_groups": [
+      "Base",
+      "Exterior"
+    ],
+    "pos_precision": "partial",
+    "height_cm": 190,
+    "age": 16,
+    "jersey": "5",
+    "team_slug": "Boca-Juniors-U22-team",
+    "league": "ldd"
+  },
+  {
+    "name": "Ezequiel Juarez",
+    "norm_name": "ezequiel juarez",
+    "pos_raw": "F",
+    "position_group": null,
+    "allowed_groups": [
+      "Exterior",
+      "Interior"
+    ],
+    "pos_precision": "partial",
+    "height_cm": 200,
+    "age": 18,
+    "jersey": "9",
+    "team_slug": "Boca-Juniors-U22-team",
+    "league": "ldd"
+  },
+  {
+    "name": "Agustin Della Negra",
+    "norm_name": "agustin della negra",
+    "pos_raw": "C",
+    "position_group": "Interior",
+    "allowed_groups": [
+      "Interior"
+    ],
+    "pos_precision": "exact",
+    "height_cm": 202,
+    "age": 17,
+    "jersey": "14",
+    "team_slug": "Boca-Juniors-U22-team",
+    "league": "ldd"
+  },
+  {
+    "name": "Santino Caraballo",
+    "norm_name": "santino caraballo",
+    "pos_raw": "SG",
+    "position_group": "Exterior",
+    "allowed_groups": [
+      "Exterior"
+    ],
+    "pos_precision": "exact",
+    "height_cm": null,
+    "age": 18,
+    "jersey": "10",
+    "team_slug": "Boca-Juniors-U22-team",
+    "league": "ldd"
+  },
+  {
+    "name": "Tiago Drocezesky",
+    "norm_name": "tiago drocezesky",
+    "pos_raw": "G",
+    "position_group": null,
+    "allowed_groups": [
+      "Base",
+      "Exterior"
+    ],
+    "pos_precision": "partial",
+    "height_cm": 193,
+    "age": 21,
+    "jersey": "",
+    "team_slug": "Boca-Juniors-U22-team",
+    "league": "ldd"
+  },
+  {
+    "name": "Valentino Finetti",
+    "norm_name": "valentino finetti",
+    "pos_raw": "F/C",
+    "position_group": "Interior",
+    "allowed_groups": [
+      "Interior"
+    ],
+    "pos_precision": "exact",
+    "height_cm": 205,
+    "age": 21,
+    "jersey": "",
+    "team_slug": "Boca-Juniors-U22-team",
+    "league": "ldd"
+  },
+  {
+    "name": "Nicholas Petri",
+    "norm_name": "nicholas petri",
+    "pos_raw": "C",
+    "position_group": "Interior",
+    "allowed_groups": [
+      "Interior"
+    ],
+    "pos_precision": "exact",
+    "height_cm": 213,
+    "age": 20,
+    "jersey": "",
+    "team_slug": "Boca-Juniors-U22-team",
+    "league": "ldd"
+  },
+  {
+    "name": "Mateo Fessia",
+    "norm_name": "mateo fessia",
+    "pos_raw": "G",
+    "position_group": null,
+    "allowed_groups": [
+      "Base",
+      "Exterior"
+    ],
+    "pos_precision": "partial",
+    "height_cm": 190,
+    "age": 18,
+    "jersey": "",
+    "team_slug": "Boca-Juniors-U22-team",
+    "league": "ldd"
+  },
+  {
+    "name": "Ezequiel Catalan",
+    "norm_name": "ezequiel catalan",
+    "pos_raw": "SG",
+    "position_group": "Exterior",
+    "allowed_groups": [
+      "Exterior"
+    ],
+    "pos_precision": "exact",
+    "height_cm": 193,
+    "age": 17,
+    "jersey": "15",
+    "team_slug": "Boca-Juniors-U22-team",
+    "league": "ldd"
+  },
+  {
+    "name": "Santino Galuzo",
+    "norm_name": "santino galuzo",
+    "pos_raw": "G",
+    "position_group": null,
+    "allowed_groups": [
+      "Base",
+      "Exterior"
+    ],
+    "pos_precision": "partial",
+    "height_cm": null,
+    "age": 20,
+    "jersey": "13",
+    "team_slug": "Boca-Juniors-U22-team",
+    "league": "ldd"
+  },
+  {
+    "name": "Hugo Paez",
+    "norm_name": "hugo paez",
+    "pos_raw": "F/C",
+    "position_group": "Interior",
+    "allowed_groups": [
+      "Interior"
+    ],
+    "pos_precision": "exact",
+    "height_cm": 204,
+    "age": 21,
+    "jersey": "",
+    "team_slug": "La-Union-Formosa-U22-team",
+    "league": "ldd"
+  },
+  {
+    "name": "Alejandro Talavera",
+    "norm_name": "alejandro talavera",
+    "pos_raw": "G",
+    "position_group": null,
+    "allowed_groups": [
+      "Base",
+      "Exterior"
+    ],
+    "pos_precision": "partial",
+    "height_cm": 183,
+    "age": 18,
+    "jersey": "",
+    "team_slug": "La-Union-Formosa-U22-team",
+    "league": "ldd"
+  },
+  {
+    "name": "Juan Orona",
+    "norm_name": "juan orona",
+    "pos_raw": "SG",
+    "position_group": "Exterior",
+    "allowed_groups": [
+      "Exterior"
+    ],
+    "pos_precision": "exact",
+    "height_cm": 185,
+    "age": null,
+    "jersey": "",
+    "team_slug": "La-Union-Formosa-U22-team",
+    "league": "ldd"
+  },
+  {
+    "name": "Augusto Moresco",
+    "norm_name": "augusto moresco",
+    "pos_raw": "G",
+    "position_group": null,
+    "allowed_groups": [
+      "Base",
+      "Exterior"
+    ],
+    "pos_precision": "partial",
+    "height_cm": 188,
+    "age": 21,
+    "jersey": "",
+    "team_slug": "La-Union-Formosa-U22-team",
+    "league": "ldd"
+  },
+  {
+    "name": "Enzo Maglietti",
+    "norm_name": "enzo maglietti",
+    "pos_raw": "G",
+    "position_group": null,
+    "allowed_groups": [
+      "Base",
+      "Exterior"
+    ],
+    "pos_precision": "partial",
+    "height_cm": 178,
+    "age": 18,
+    "jersey": "",
+    "team_slug": "La-Union-Formosa-U22-team",
+    "league": "ldd"
+  },
+  {
+    "name": "Benjamin Ayala",
+    "norm_name": "benjamin ayala",
+    "pos_raw": "SG",
+    "position_group": "Exterior",
+    "allowed_groups": [
+      "Exterior"
+    ],
+    "pos_precision": "exact",
+    "height_cm": 175,
+    "age": 19,
+    "jersey": "",
+    "team_slug": "La-Union-Formosa-U22-team",
+    "league": "ldd"
+  },
+  {
+    "name": "Josko Agnic",
+    "norm_name": "josko agnic",
+    "pos_raw": "SF",
+    "position_group": "Exterior",
+    "allowed_groups": [
+      "Exterior"
+    ],
+    "pos_precision": "exact",
+    "height_cm": 192,
+    "age": 20,
+    "jersey": "",
+    "team_slug": "La-Union-Formosa-U22-team",
+    "league": "ldd"
+  },
+  {
+    "name": "Facundo Mariano",
+    "norm_name": "facundo mariano",
+    "pos_raw": "",
+    "position_group": null,
+    "allowed_groups": null,
+    "pos_precision": "none",
+    "height_cm": 200,
+    "age": 21,
+    "jersey": "",
+    "team_slug": "La-Union-Formosa-U22-team",
+    "league": "ldd"
+  },
+  {
+    "name": "Nicolas Noguera",
+    "norm_name": "nicolas noguera",
+    "pos_raw": "PF",
+    "position_group": "Interior",
+    "allowed_groups": [
+      "Interior"
+    ],
+    "pos_precision": "exact",
+    "height_cm": 193,
+    "age": 20,
+    "jersey": "14",
+    "team_slug": "La-Union-Formosa-U22-team",
+    "league": "ldd"
+  },
+  {
+    "name": "Jesus Centeno",
+    "norm_name": "jesus centeno",
+    "pos_raw": "F/C",
+    "position_group": "Interior",
+    "allowed_groups": [
+      "Interior"
+    ],
+    "pos_precision": "exact",
+    "height_cm": 202,
+    "age": 20,
+    "jersey": "",
+    "team_slug": "Gimnasia-y-Esgrima-Comodoro-Rivadavia-U22-team",
+    "league": "ldd"
+  },
+  {
+    "name": "Gino Balbo",
+    "norm_name": "gino balbo",
+    "pos_raw": "SG",
+    "position_group": "Exterior",
+    "allowed_groups": [
+      "Exterior"
+    ],
+    "pos_precision": "exact",
+    "height_cm": 185,
+    "age": 20,
+    "jersey": "",
+    "team_slug": "Gimnasia-y-Esgrima-Comodoro-Rivadavia-U22-team",
+    "league": "ldd"
+  },
+  {
+    "name": "Yoscar Dinza",
+    "norm_name": "yoscar dinza",
+    "pos_raw": "F",
+    "position_group": null,
+    "allowed_groups": [
+      "Exterior",
+      "Interior"
+    ],
+    "pos_precision": "partial",
+    "height_cm": 194,
+    "age": 20,
+    "jersey": "",
+    "team_slug": "Gimnasia-y-Esgrima-Comodoro-Rivadavia-U22-team",
+    "league": "ldd"
+  },
+  {
+    "name": "Segundo Lasarte",
+    "norm_name": "segundo lasarte",
+    "pos_raw": "G/F",
+    "position_group": "Exterior",
+    "allowed_groups": [
+      "Exterior"
+    ],
+    "pos_precision": "exact",
+    "height_cm": 193,
+    "age": 18,
+    "jersey": "",
+    "team_slug": "Gimnasia-y-Esgrima-Comodoro-Rivadavia-U22-team",
+    "league": "ldd"
+  },
+  {
+    "name": "Ciro Melo",
+    "norm_name": "ciro melo",
+    "pos_raw": "PF",
+    "position_group": "Interior",
+    "allowed_groups": [
+      "Interior"
+    ],
+    "pos_precision": "exact",
+    "height_cm": 198,
+    "age": 19,
+    "jersey": "",
+    "team_slug": "Gimnasia-y-Esgrima-Comodoro-Rivadavia-U22-team",
+    "league": "ldd"
+  },
+  {
+    "name": "Natalio Santacroce",
+    "norm_name": "natalio santacroce",
+    "pos_raw": "SG",
+    "position_group": "Exterior",
+    "allowed_groups": [
+      "Exterior"
+    ],
+    "pos_precision": "exact",
+    "height_cm": 177,
+    "age": 20,
+    "jersey": "",
+    "team_slug": "Gimnasia-y-Esgrima-Comodoro-Rivadavia-U22-team",
+    "league": "ldd"
+  },
+  {
+    "name": "Benjamin Richard",
+    "norm_name": "benjamin richard",
+    "pos_raw": "PG",
+    "position_group": "Base",
+    "allowed_groups": [
+      "Base"
+    ],
+    "pos_precision": "exact",
+    "height_cm": null,
+    "age": 16,
+    "jersey": "13",
+    "team_slug": "Gimnasia-y-Esgrima-Comodoro-Rivadavia-U22-team",
+    "league": "ldd"
+  },
+  {
+    "name": "Santino Williams",
+    "norm_name": "santino williams",
+    "pos_raw": "PG",
+    "position_group": "Base",
+    "allowed_groups": [
+      "Base"
+    ],
+    "pos_precision": "exact",
+    "height_cm": 184,
+    "age": 18,
+    "jersey": "11",
+    "team_slug": "Gimnasia-y-Esgrima-Comodoro-Rivadavia-U22-team",
+    "league": "ldd"
+  },
+  {
+    "name": "Benito Lavrut",
+    "norm_name": "benito lavrut",
+    "pos_raw": "PG",
+    "position_group": "Base",
+    "allowed_groups": [
+      "Base"
+    ],
+    "pos_precision": "exact",
+    "height_cm": 190,
+    "age": 17,
+    "jersey": "2",
+    "team_slug": "Ferrocarril-Oeste-U22-team",
+    "league": "ldd"
+  },
+  {
+    "name": "Nicolas Ares",
+    "norm_name": "nicolas ares",
+    "pos_raw": "PF",
+    "position_group": "Interior",
+    "allowed_groups": [
+      "Interior"
+    ],
+    "pos_precision": "exact",
+    "height_cm": 195,
+    "age": 19,
+    "jersey": "91",
+    "team_slug": "Ferrocarril-Oeste-U22-team",
+    "league": "ldd"
+  },
+  {
+    "name": "Juan Clavell",
+    "norm_name": "juan clavell",
+    "pos_raw": "SG",
+    "position_group": "Exterior",
+    "allowed_groups": [
+      "Exterior"
+    ],
+    "pos_precision": "exact",
+    "height_cm": 189,
+    "age": 20,
+    "jersey": "5",
+    "team_slug": "Ferrocarril-Oeste-U22-team",
+    "league": "ldd"
+  },
+  {
+    "name": "Tobias Tamagusuku",
+    "norm_name": "tobias tamagusuku",
+    "pos_raw": "PG",
+    "position_group": "Base",
+    "allowed_groups": [
+      "Base"
+    ],
+    "pos_precision": "exact",
+    "height_cm": 176,
+    "age": 19,
+    "jersey": "",
+    "team_slug": "Ferrocarril-Oeste-U22-team",
+    "league": "ldd"
+  },
+  {
+    "name": "Camilo Jara",
+    "norm_name": "camilo jara",
+    "pos_raw": "F",
+    "position_group": null,
+    "allowed_groups": [
+      "Exterior",
+      "Interior"
+    ],
+    "pos_precision": "partial",
+    "height_cm": 203,
+    "age": 18,
+    "jersey": "",
+    "team_slug": "Ferrocarril-Oeste-U22-team",
+    "league": "ldd"
+  },
+  {
+    "name": "Roman Moravansky",
+    "norm_name": "roman moravansky",
+    "pos_raw": "F",
+    "position_group": null,
+    "allowed_groups": [
+      "Exterior",
+      "Interior"
+    ],
+    "pos_precision": "partial",
+    "height_cm": 201,
+    "age": 18,
+    "jersey": "",
+    "team_slug": "Ferrocarril-Oeste-U22-team",
+    "league": "ldd"
+  },
+  {
+    "name": "Ulises Martorell",
+    "norm_name": "ulises martorell",
+    "pos_raw": "G",
+    "position_group": null,
+    "allowed_groups": [
+      "Base",
+      "Exterior"
+    ],
+    "pos_precision": "partial",
+    "height_cm": 198,
+    "age": 20,
+    "jersey": "",
+    "team_slug": "Ferrocarril-Oeste-U22-team",
+    "league": "ldd"
+  },
+  {
+    "name": "Tobias Flossi",
+    "norm_name": "tobias flossi",
+    "pos_raw": "SF",
+    "position_group": "Exterior",
+    "allowed_groups": [
+      "Exterior"
+    ],
+    "pos_precision": "exact",
+    "height_cm": 194,
+    "age": 21,
+    "jersey": "93",
+    "team_slug": "Ferrocarril-Oeste-U22-team",
+    "league": "ldd"
+  },
+  {
+    "name": "Benjamin Infante",
+    "norm_name": "benjamin infante",
+    "pos_raw": "PG",
+    "position_group": "Base",
+    "allowed_groups": [
+      "Base"
+    ],
+    "pos_precision": "exact",
+    "height_cm": null,
+    "age": 18,
+    "jersey": "6",
+    "team_slug": "Ferrocarril-Oeste-U22-team",
+    "league": "ldd"
+  },
+  {
+    "name": "Matheus Santos",
+    "norm_name": "matheus santos",
+    "pos_raw": "C",
+    "position_group": "Interior",
+    "allowed_groups": [
+      "Interior"
+    ],
+    "pos_precision": "exact",
+    "height_cm": 206,
+    "age": 20,
+    "jersey": "",
+    "team_slug": "Obera-Tennis-Club-U22-team",
+    "league": "ldd"
+  },
+  {
+    "name": "Benjamin Carranza",
+    "norm_name": "benjamin carranza",
+    "pos_raw": "G",
+    "position_group": null,
+    "allowed_groups": [
+      "Base",
+      "Exterior"
+    ],
+    "pos_precision": "partial",
+    "height_cm": 191,
+    "age": 17,
+    "jersey": "8",
+    "team_slug": "Obera-Tennis-Club-U22-team",
+    "league": "ldd"
+  },
+  {
+    "name": "Albano Costa",
+    "norm_name": "albano costa",
+    "pos_raw": "G",
+    "position_group": null,
+    "allowed_groups": [
+      "Base",
+      "Exterior"
+    ],
+    "pos_precision": "partial",
+    "height_cm": 192,
+    "age": 20,
+    "jersey": "",
+    "team_slug": "Obera-Tennis-Club-U22-team",
+    "league": "ldd"
+  },
+  {
+    "name": "Maximo Koziarski",
+    "norm_name": "maximo koziarski",
+    "pos_raw": "PG",
+    "position_group": "Base",
+    "allowed_groups": [
+      "Base"
+    ],
+    "pos_precision": "exact",
+    "height_cm": 180,
+    "age": 20,
+    "jersey": "",
+    "team_slug": "Obera-Tennis-Club-U22-team",
+    "league": "ldd"
+  },
+  {
+    "name": "Milton Mousquere",
+    "norm_name": "milton mousquere",
+    "pos_raw": "PG",
+    "position_group": "Base",
+    "allowed_groups": [
+      "Base"
+    ],
+    "pos_precision": "exact",
+    "height_cm": 173,
+    "age": 20,
+    "jersey": "",
+    "team_slug": "Obera-Tennis-Club-U22-team",
+    "league": "ldd"
+  },
+  {
+    "name": "Santino Andersson",
+    "norm_name": "santino andersson",
+    "pos_raw": "PG",
+    "position_group": "Base",
+    "allowed_groups": [
+      "Base"
+    ],
+    "pos_precision": "exact",
+    "height_cm": null,
+    "age": 18,
+    "jersey": "",
+    "team_slug": "Obera-Tennis-Club-U22-team",
+    "league": "ldd"
+  },
+  {
+    "name": "Manuel Caratino",
+    "norm_name": "manuel caratino",
+    "pos_raw": "C",
+    "position_group": "Interior",
+    "allowed_groups": [
+      "Interior"
+    ],
+    "pos_precision": "exact",
+    "height_cm": 206,
+    "age": 21,
+    "jersey": "",
+    "team_slug": "Obera-Tennis-Club-U22-team",
+    "league": "ldd"
+  },
+  {
+    "name": "Maximo Del Castillo",
+    "norm_name": "maximo del castillo",
+    "pos_raw": "C",
+    "position_group": "Interior",
+    "allowed_groups": [
+      "Interior"
+    ],
+    "pos_precision": "exact",
+    "height_cm": null,
+    "age": 17,
+    "jersey": "15",
+    "team_slug": "Olimpico-de-La-Banda-U22-team",
+    "league": "ldd"
+  },
+  {
+    "name": "Jose Caro",
+    "norm_name": "jose caro",
+    "pos_raw": "C",
+    "position_group": "Interior",
+    "allowed_groups": [
+      "Interior"
+    ],
+    "pos_precision": "exact",
+    "height_cm": null,
+    "age": null,
+    "jersey": "4",
+    "team_slug": "Olimpico-de-La-Banda-U22-team",
+    "league": "ldd"
+  },
+  {
+    "name": "Mariano Caceres",
+    "norm_name": "mariano caceres",
+    "pos_raw": "PG",
+    "position_group": "Base",
+    "allowed_groups": [
+      "Base"
+    ],
+    "pos_precision": "exact",
+    "height_cm": 184,
+    "age": 18,
+    "jersey": "",
+    "team_slug": "Olimpico-de-La-Banda-U22-team",
+    "league": "ldd"
+  },
+  {
+    "name": "Francisco Pereyra",
+    "norm_name": "francisco pereyra",
+    "pos_raw": "G",
+    "position_group": null,
+    "allowed_groups": [
+      "Base",
+      "Exterior"
+    ],
+    "pos_precision": "partial",
+    "height_cm": 185,
+    "age": 18,
+    "jersey": "",
+    "team_slug": "Olimpico-de-La-Banda-U22-team",
+    "league": "ldd"
+  },
+  {
+    "name": "Juan Trejo",
+    "norm_name": "juan trejo",
+    "pos_raw": "PF",
+    "position_group": "Interior",
+    "allowed_groups": [
+      "Interior"
+    ],
+    "pos_precision": "exact",
+    "height_cm": 198,
+    "age": 22,
+    "jersey": "8",
+    "team_slug": "Olimpico-de-La-Banda-U22-team",
+    "league": "ldd"
+  },
+  {
+    "name": "Matias Gallo",
+    "norm_name": "matias gallo",
+    "pos_raw": "PG",
+    "position_group": "Base",
+    "allowed_groups": [
+      "Base"
+    ],
+    "pos_precision": "exact",
+    "height_cm": 186,
+    "age": 31,
+    "jersey": "11",
+    "team_slug": "Olimpico-de-La-Banda-U22-team",
+    "league": "ldd"
+  },
+  {
+    "name": "Gian Rossi",
+    "norm_name": "gian rossi",
+    "pos_raw": "PG",
+    "position_group": "Base",
+    "allowed_groups": [
+      "Base"
+    ],
+    "pos_precision": "exact",
+    "height_cm": 185,
+    "age": 21,
+    "jersey": "4",
+    "team_slug": "Penarol-Mar-del-Plata-U22-team",
+    "league": "ldd"
+  },
+  {
+    "name": "Teo Martinez",
+    "norm_name": "teo martinez",
+    "pos_raw": "F",
+    "position_group": null,
+    "allowed_groups": [
+      "Exterior",
+      "Interior"
+    ],
+    "pos_precision": "partial",
+    "height_cm": 195,
+    "age": 21,
+    "jersey": "3",
+    "team_slug": "Penarol-Mar-del-Plata-U22-team",
+    "league": "ldd"
+  },
+  {
+    "name": "Tobias Sirochinsky",
+    "norm_name": "tobias sirochinsky",
+    "pos_raw": "PG",
+    "position_group": "Base",
+    "allowed_groups": [
+      "Base"
+    ],
+    "pos_precision": "exact",
+    "height_cm": null,
+    "age": 21,
+    "jersey": "12",
+    "team_slug": "Penarol-Mar-del-Plata-U22-team",
+    "league": "ldd"
+  },
+  {
+    "name": "Pedro Stuardo",
+    "norm_name": "pedro stuardo",
+    "pos_raw": "F",
+    "position_group": null,
+    "allowed_groups": [
+      "Exterior",
+      "Interior"
+    ],
+    "pos_precision": "partial",
+    "height_cm": 196,
+    "age": 18,
+    "jersey": "",
+    "team_slug": "Penarol-Mar-del-Plata-U22-team",
+    "league": "ldd"
+  },
+  {
+    "name": "Gonzalo Aman",
+    "norm_name": "gonzalo aman",
+    "pos_raw": "G",
+    "position_group": null,
+    "allowed_groups": [
+      "Base",
+      "Exterior"
+    ],
+    "pos_precision": "partial",
+    "height_cm": 190,
+    "age": 18,
+    "jersey": "",
+    "team_slug": "Penarol-Mar-del-Plata-U22-team",
+    "league": "ldd"
+  },
+  {
+    "name": "Martin Chapero",
+    "norm_name": "martin chapero",
+    "pos_raw": "C",
+    "position_group": "Interior",
+    "allowed_groups": [
+      "Interior"
+    ],
+    "pos_precision": "exact",
+    "height_cm": 207,
+    "age": 19,
+    "jersey": "",
+    "team_slug": "Penarol-Mar-del-Plata-U22-team",
+    "league": "ldd"
+  },
+  {
+    "name": "Joaquin Bulchi",
+    "norm_name": "joaquin bulchi",
+    "pos_raw": "SG",
+    "position_group": "Exterior",
+    "allowed_groups": [
+      "Exterior"
+    ],
+    "pos_precision": "exact",
+    "height_cm": 186,
+    "age": 16,
+    "jersey": "",
+    "team_slug": "Penarol-Mar-del-Plata-U22-team",
+    "league": "ldd"
+  },
+  {
+    "name": "Juan Locatelli",
+    "norm_name": "juan locatelli",
+    "pos_raw": "SG",
+    "position_group": "Exterior",
+    "allowed_groups": [
+      "Exterior"
+    ],
+    "pos_precision": "exact",
+    "height_cm": 193,
+    "age": 17,
+    "jersey": "",
+    "team_slug": "Penarol-Mar-del-Plata-U22-team",
+    "league": "ldd"
+  },
+  {
+    "name": "Andres Lopez",
+    "norm_name": "andres lopez",
+    "pos_raw": "",
+    "position_group": null,
+    "allowed_groups": null,
+    "pos_precision": "none",
+    "height_cm": 198,
+    "age": 16,
+    "jersey": "17",
+    "team_slug": "Penarol-Mar-del-Plata-U22-team",
+    "league": "ldd"
+  },
+  {
+    "name": "Facundo Cornalis",
+    "norm_name": "facundo cornalis",
+    "pos_raw": "PG",
+    "position_group": "Base",
+    "allowed_groups": [
+      "Base"
+    ],
+    "pos_precision": "exact",
+    "height_cm": 200,
+    "age": 18,
+    "jersey": "20",
+    "team_slug": "Quimsa-Santiago-del-Estero-U22-team",
+    "league": "ldd"
+  },
+  {
+    "name": "Luka Garcia",
+    "norm_name": "luka garcia",
+    "pos_raw": "G",
+    "position_group": null,
+    "allowed_groups": [
+      "Base",
+      "Exterior"
+    ],
+    "pos_precision": "partial",
+    "height_cm": 182,
+    "age": 18,
+    "jersey": "56",
+    "team_slug": "Quimsa-Santiago-del-Estero-U22-team",
+    "league": "ldd"
+  },
+  {
+    "name": "Sebastian Bogado",
+    "norm_name": "sebastian bogado",
+    "pos_raw": "F",
+    "position_group": null,
+    "allowed_groups": [
+      "Exterior",
+      "Interior"
+    ],
+    "pos_precision": "partial",
+    "height_cm": 206,
+    "age": 19,
+    "jersey": "",
+    "team_slug": "Quimsa-Santiago-del-Estero-U22-team",
+    "league": "ldd"
+  },
+  {
+    "name": "Enzo Roth",
+    "norm_name": "enzo roth",
+    "pos_raw": "SG",
+    "position_group": "Exterior",
+    "allowed_groups": [
+      "Exterior"
+    ],
+    "pos_precision": "exact",
+    "height_cm": 192,
+    "age": 17,
+    "jersey": "",
+    "team_slug": "Quimsa-Santiago-del-Estero-U22-team",
+    "league": "ldd"
+  },
+  {
+    "name": "Patricio Cogliati",
+    "norm_name": "patricio cogliati",
+    "pos_raw": "F",
+    "position_group": null,
+    "allowed_groups": [
+      "Exterior",
+      "Interior"
+    ],
+    "pos_precision": "partial",
+    "height_cm": 203,
+    "age": 20,
+    "jersey": "",
+    "team_slug": "Quimsa-Santiago-del-Estero-U22-team",
+    "league": "ldd"
+  },
+  {
+    "name": "Omar Anton",
+    "norm_name": "omar anton",
+    "pos_raw": "",
+    "position_group": null,
+    "allowed_groups": null,
+    "pos_precision": "none",
+    "height_cm": 185,
+    "age": 21,
+    "jersey": "13",
+    "team_slug": "Quimsa-Santiago-del-Estero-U22-team",
+    "league": "ldd"
+  },
+  {
+    "name": "Gabriel Basso",
+    "norm_name": "gabriel basso",
+    "pos_raw": "C",
+    "position_group": "Interior",
+    "allowed_groups": [
+      "Interior"
+    ],
+    "pos_precision": "exact",
+    "height_cm": null,
+    "age": 20,
+    "jersey": "8",
+    "team_slug": "Quimsa-Santiago-del-Estero-U22-team",
+    "league": "ldd"
+  },
+  {
+    "name": "Cesar Pujado",
+    "norm_name": "cesar pujado",
+    "pos_raw": "PG",
+    "position_group": "Base",
+    "allowed_groups": [
+      "Base"
+    ],
+    "pos_precision": "exact",
+    "height_cm": 183,
+    "age": 16,
+    "jersey": "21",
+    "team_slug": "Quimsa-Santiago-del-Estero-U22-team",
+    "league": "ldd"
+  },
+  {
+    "name": "Adair Quinonez",
+    "norm_name": "adair quinonez",
+    "pos_raw": "C",
+    "position_group": "Interior",
+    "allowed_groups": [
+      "Interior"
+    ],
+    "pos_precision": "exact",
+    "height_cm": 198,
+    "age": 17,
+    "jersey": "15",
+    "team_slug": "Regatas-Corrientes-U22-team",
+    "league": "ldd"
+  },
+  {
+    "name": "Alan Ledesma",
+    "norm_name": "alan ledesma",
+    "pos_raw": "SG",
+    "position_group": "Exterior",
+    "allowed_groups": [
+      "Exterior"
+    ],
+    "pos_precision": "exact",
+    "height_cm": 187,
+    "age": 20,
+    "jersey": "",
+    "team_slug": "Regatas-Corrientes-U22-team",
+    "league": "ldd"
+  },
+  {
+    "name": "Exequiel Lezcano",
+    "norm_name": "exequiel lezcano",
+    "pos_raw": "PG",
+    "position_group": "Base",
+    "allowed_groups": [
+      "Base"
+    ],
+    "pos_precision": "exact",
+    "height_cm": 180,
+    "age": 19,
+    "jersey": "4",
+    "team_slug": "Regatas-Corrientes-U22-team",
+    "league": "ldd"
+  },
+  {
+    "name": "Viktor Bender",
+    "norm_name": "viktor bender",
+    "pos_raw": "SG",
+    "position_group": "Exterior",
+    "allowed_groups": [
+      "Exterior"
+    ],
+    "pos_precision": "exact",
+    "height_cm": 197,
+    "age": 20,
+    "jersey": "7",
+    "team_slug": "Regatas-Corrientes-U22-team",
+    "league": "ldd"
+  },
+  {
+    "name": "Emiliano Sona",
+    "norm_name": "emiliano sona",
+    "pos_raw": "C",
+    "position_group": "Interior",
+    "allowed_groups": [
+      "Interior"
+    ],
+    "pos_precision": "exact",
+    "height_cm": null,
+    "age": null,
+    "jersey": "14",
+    "team_slug": "Regatas-Corrientes-U22-team",
+    "league": "ldd"
+  },
+  {
+    "name": "Joaquin Capurro",
+    "norm_name": "joaquin capurro",
+    "pos_raw": "G",
+    "position_group": null,
+    "allowed_groups": [
+      "Base",
+      "Exterior"
+    ],
+    "pos_precision": "partial",
+    "height_cm": 188,
+    "age": 21,
+    "jersey": "9",
+    "team_slug": "Racing-de-Chivilcoy-U22-team",
+    "league": "ldd"
+  },
+  {
+    "name": "Simon Cisneros",
+    "norm_name": "simon cisneros",
+    "pos_raw": "PG",
+    "position_group": "Base",
+    "allowed_groups": [
+      "Base"
+    ],
+    "pos_precision": "exact",
+    "height_cm": 184,
+    "age": 20,
+    "jersey": "4",
+    "team_slug": "Racing-de-Chivilcoy-U22-team",
+    "league": "ldd"
+  },
+  {
+    "name": "Francisco Gonzalez",
+    "norm_name": "francisco gonzalez",
+    "pos_raw": "SF",
+    "position_group": "Exterior",
+    "allowed_groups": [
+      "Exterior"
+    ],
+    "pos_precision": "exact",
+    "height_cm": 193,
+    "age": 20,
+    "jersey": "11",
+    "team_slug": "Racing-de-Chivilcoy-U22-team",
+    "league": "ldd"
+  },
+  {
+    "name": "Emmanuel Linan",
+    "norm_name": "emmanuel linan",
+    "pos_raw": "G",
+    "position_group": null,
+    "allowed_groups": [
+      "Base",
+      "Exterior"
+    ],
+    "pos_precision": "partial",
+    "height_cm": 152,
+    "age": null,
+    "jersey": "14",
+    "team_slug": "Racing-de-Chivilcoy-U22-team",
+    "league": "ldd"
+  },
+  {
+    "name": "Adriel Marcano",
+    "norm_name": "adriel marcano",
+    "pos_raw": "C",
+    "position_group": "Interior",
+    "allowed_groups": [
+      "Interior"
+    ],
+    "pos_precision": "exact",
+    "height_cm": null,
+    "age": 19,
+    "jersey": "13",
+    "team_slug": "Racing-de-Chivilcoy-U22-team",
+    "league": "ldd"
+  },
+  {
+    "name": "Tomas Delia",
+    "norm_name": "tomas delia",
+    "pos_raw": "C",
+    "position_group": "Interior",
+    "allowed_groups": [
+      "Interior"
+    ],
+    "pos_precision": "exact",
+    "height_cm": 206,
+    "age": 20,
+    "jersey": "",
+    "team_slug": "Racing-de-Chivilcoy-U22-team",
+    "league": "ldd"
+  },
+  {
+    "name": "Juan Respaud",
+    "norm_name": "juan respaud",
+    "pos_raw": "PG",
+    "position_group": "Base",
+    "allowed_groups": [
+      "Base"
+    ],
+    "pos_precision": "exact",
+    "height_cm": 190,
+    "age": 21,
+    "jersey": "",
+    "team_slug": "Racing-de-Chivilcoy-U22-team",
+    "league": "ldd"
+  },
+  {
+    "name": "Juan Manuel Bocca",
+    "norm_name": "juan manuel bocca",
+    "pos_raw": "F",
+    "position_group": null,
+    "allowed_groups": [
+      "Exterior",
+      "Interior"
+    ],
+    "pos_precision": "partial",
+    "height_cm": 198,
+    "age": 21,
+    "jersey": "",
+    "team_slug": "Racing-de-Chivilcoy-U22-team",
+    "league": "ldd"
+  },
+  {
+    "name": "Tiziano Bruno",
+    "norm_name": "tiziano bruno",
+    "pos_raw": "PF",
+    "position_group": "Interior",
+    "allowed_groups": [
+      "Interior"
+    ],
+    "pos_precision": "exact",
+    "height_cm": 194,
+    "age": 19,
+    "jersey": "",
+    "team_slug": "Racing-de-Chivilcoy-U22-team",
+    "league": "ldd"
+  },
+  {
+    "name": "Gino Taverna",
+    "norm_name": "gino taverna",
+    "pos_raw": "SG",
+    "position_group": "Exterior",
+    "allowed_groups": [
+      "Exterior"
+    ],
+    "pos_precision": "exact",
+    "height_cm": 187,
+    "age": 19,
+    "jersey": "8",
+    "team_slug": "Racing-de-Chivilcoy-U22-team",
+    "league": "ldd"
+  },
+  {
+    "name": "Juan Mascaro",
+    "norm_name": "juan mascaro",
+    "pos_raw": "G",
+    "position_group": null,
+    "allowed_groups": [
+      "Base",
+      "Exterior"
+    ],
+    "pos_precision": "partial",
+    "height_cm": 193,
+    "age": 20,
+    "jersey": "",
+    "team_slug": "San-Martin-Corrientes-U22-team",
+    "league": "ldd"
+  },
+  {
+    "name": "Mateo Rearte",
+    "norm_name": "mateo rearte",
+    "pos_raw": "G",
+    "position_group": null,
+    "allowed_groups": [
+      "Base",
+      "Exterior"
+    ],
+    "pos_precision": "partial",
+    "height_cm": 188,
+    "age": 20,
+    "jersey": "",
+    "team_slug": "San-Martin-Corrientes-U22-team",
+    "league": "ldd"
+  },
+  {
+    "name": "Franco Aguerre",
+    "norm_name": "franco aguerre",
+    "pos_raw": "F",
+    "position_group": null,
+    "allowed_groups": [
+      "Exterior",
+      "Interior"
+    ],
+    "pos_precision": "partial",
+    "height_cm": 201,
+    "age": 19,
+    "jersey": "",
+    "team_slug": "San-Martin-Corrientes-U22-team",
+    "league": "ldd"
+  },
+  {
+    "name": "Valentino Saucedo",
+    "norm_name": "valentino saucedo",
+    "pos_raw": "SF",
+    "position_group": "Exterior",
+    "allowed_groups": [
+      "Exterior"
+    ],
+    "pos_precision": "exact",
+    "height_cm": null,
+    "age": 18,
+    "jersey": "",
+    "team_slug": "San-Martin-Corrientes-U22-team",
+    "league": "ldd"
+  },
+  {
+    "name": "Juan Gutierrez",
+    "norm_name": "juan gutierrez",
+    "pos_raw": "SF",
+    "position_group": "Exterior",
+    "allowed_groups": [
+      "Exterior"
+    ],
+    "pos_precision": "exact",
+    "height_cm": null,
+    "age": 18,
+    "jersey": "12",
+    "team_slug": "San-Martin-Corrientes-U22-team",
+    "league": "ldd"
+  },
+  {
+    "name": "Pedro Arias",
+    "norm_name": "pedro arias",
+    "pos_raw": "C",
+    "position_group": "Interior",
+    "allowed_groups": [
+      "Interior"
+    ],
+    "pos_precision": "exact",
+    "height_cm": 205,
+    "age": 19,
+    "jersey": "14",
+    "team_slug": "San-Lorenzo-de-Almagra-U22-team",
+    "league": "ldd"
+  },
+  {
+    "name": "Felipe Fernandez",
+    "norm_name": "felipe fernandez",
+    "pos_raw": "F/G",
+    "position_group": "Exterior",
+    "allowed_groups": [
+      "Exterior"
+    ],
+    "pos_precision": "exact",
+    "height_cm": 192,
+    "age": 19,
+    "jersey": "",
+    "team_slug": "San-Lorenzo-de-Almagra-U22-team",
+    "league": "ldd"
+  },
+  {
+    "name": "Santiago Tallade",
+    "norm_name": "santiago tallade",
+    "pos_raw": "SF",
+    "position_group": "Exterior",
+    "allowed_groups": [
+      "Exterior"
+    ],
+    "pos_precision": "exact",
+    "height_cm": 194,
+    "age": 21,
+    "jersey": "",
+    "team_slug": "San-Lorenzo-de-Almagra-U22-team",
+    "league": "ldd"
+  },
+  {
+    "name": "Joaquin Actis",
+    "norm_name": "joaquin actis",
+    "pos_raw": "G",
+    "position_group": null,
+    "allowed_groups": [
+      "Base",
+      "Exterior"
+    ],
+    "pos_precision": "partial",
+    "height_cm": 185,
+    "age": 20,
+    "jersey": "",
+    "team_slug": "San-Lorenzo-de-Almagra-U22-team",
+    "league": "ldd"
+  },
+  {
+    "name": "Manuel Rodriguez",
+    "norm_name": "manuel rodriguez",
+    "pos_raw": "SF",
+    "position_group": "Exterior",
+    "allowed_groups": [
+      "Exterior"
+    ],
+    "pos_precision": "exact",
+    "height_cm": 203,
+    "age": 24,
+    "jersey": "4",
+    "team_slug": "San-Lorenzo-de-Almagra-U22-team",
+    "league": "ldd"
+  }
+]

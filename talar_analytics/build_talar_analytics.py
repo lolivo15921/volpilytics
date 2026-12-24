@@ -36,6 +36,11 @@ from src.analytics import (  # noqa: E402
     predict_position_ml,
 )
 from src.config import DATA_DIR  # noqa: E402
+from src.position_features import (  # noqa: E402
+    build_player_position_features,
+    map_shot_zone_geo,
+    predict_position_cascade,
+)
 
 WEB_DIR = TALAR_DIR / "web"
 ASSETS_DIR = TALAR_DIR / "assets"
@@ -77,66 +82,8 @@ def _map_shot_zone_geo(
     coord_y: float | None = None,
     shot_value: int | None = None,
 ) -> str:
-    """Clasifica cada tiro en las 9 zonas FIBA según la geometría exacta donde cae su punto (cx, cy)."""
-    has_coords = (
-        coord_x is not None
-        and coord_y is not None
-        and 1.0 <= float(coord_x) <= 50.0
-        and 1.0 <= float(coord_y) <= 99.0
-    )
-    if has_coords:
-        cx = max(4.0, min(496.0, ((float(coord_y) - 6.5) / 87.0) * 500.0))
-        cy = max(4.0, min(463.0, ((float(coord_x) - 6.5) / 43.5) * 467.0))
-        is_three = shot_value == 3
-        if shot_value is None and zone_code:
-            base_z = zone_code.upper().strip().split("-")[0]
-            is_three = base_z in ("Z10", "Z11", "Z12", "Z13", "Z14") or "FRANJA" in zone_code.upper()
-        if is_three:
-            if cy <= 105.0 and cx <= 35.0:
-                return "3P Esquina Izq"
-            if cy <= 105.0 and cx >= 465.0:
-                return "3P Esquina Der"
-            if cx < 165.0:
-                return "3P 45° Izq"
-            if cx > 335.0:
-                return "3P 45° Der"
-            return "3P Eje (Top)"
-        # Tiros de 2 puntos: exactos a los polígonos FIBA del SVG
-        if math.hypot(cx - 250.0, cy - 52.5) <= 52.0:
-            return "Aro / Restringido"
-        if 168.3 <= cx <= 331.7 and 0.0 <= cy <= 194.3:
-            return "Pintura"
-        return "Media Dist. Izq" if cx < 250.0 else "Media Dist. Der"
-
-    # Fallback si el tiro no tuviera coordenadas válidas
-    y = float(coord_y) if coord_y is not None else 50.0
-    if not zone_code:
-        return "Pintura"
-    up = zone_code.upper().strip()
-    if "FRANJA" in up:
-        return "3P Esquina Izq" if y < 50.0 else "3P Esquina Der"
-    base = up.split("-")[0]
-    if base == "Z1":
-        return "Aro / Restringido"
-    if base in ("Z2", "Z3", "Z4"):
-        return "Pintura"
-    if base in ("Z5", "Z6"):
-        return "Media Dist. Der"
-    if base in ("Z8", "Z9"):
-        return "Media Dist. Izq"
-    if base == "Z7":
-        return "Media Dist. Izq" if y < 50.0 else "Media Dist. Der"
-    if base == "Z10":
-        return "3P Esquina Der"
-    if base == "Z14":
-        return "3P Esquina Izq"
-    if base == "Z11":
-        return "3P 45° Der"
-    if base == "Z13":
-        return "3P 45° Izq"
-    if base == "Z12":
-        return "3P Eje (Top)"
-    return "Media Dist. Izq" if y < 50.0 else "Media Dist. Der"
+    """Delega en la fuente única de verdad compartida con el clasificador de posiciones."""
+    return map_shot_zone_geo(zone_code, coord_x, coord_y, shot_value)
 
 MONTHS_ES = [
     "", "ene", "feb", "mar", "abr", "may", "jun",
@@ -876,31 +823,13 @@ def _aggregate_players(
         reb_40_val = round((sum(r["trb"] for r in rows) * 2400.0) / tot_sec, 1)
         fg3_share = (fg3_a / fga * 100.0) if fga > 0 else 0.0
         zc = zone_counts.get(int(pid), {"rim": 0, "paint": 0, "mid": 0, "c3": 0, "perim": 0, "tot": 0})
-        real_pos = (players_meta or {}).get(int(pid), {}).get("position_group")
-        if real_pos in ("Base", "Exterior", "Interior"):
-            pos_group = real_pos
+        pmeta = (players_meta or {}).get(int(pid), {})
+        locked_pos = pmeta.get("resolved_position") or pmeta.get("position_group")
+        if locked_pos in ("Base", "Exterior", "Interior"):
+            pos_group = locked_pos
         else:
-            ztot_p = max(1, zc["tot"])
-            k_z = 10.0
-            ml_feat = {
-                "ast_pct": ast_pct_val,
-                "ast_per_40": ast_40_val,
-                "reb_per_40": reb_40_val,
-                "orb_pct": w_avg("orb_pct", 100.0),
-                "drb_pct": w_avg("drb_pct", 100.0),
-                "blk_40": (sum(r.get("blk", 0) for r in rows) * 2400.0) / tot_sec,
-                "stl_40": (sum(r.get("stl", 0) for r in rows) * 2400.0) / tot_sec,
-                "tov_pct": w_avg("tov_pct", 100.0),
-                "usg_pct": w_avg("usg_pct", 100.0),
-                "fg3_rate": fg3_share,
-                "ftr": (sum(r.get("ft_att", 0) for r in rows) / fga * 100.0) if fga > 0 else 0.0,
-                "shot_freq_rim": (zc["rim"] / (ztot_p + k_z)) * 100.0,
-                "shot_freq_paint": (zc["paint"] / (ztot_p + k_z)) * 100.0,
-                "shot_freq_mid": (zc["mid"] / (ztot_p + k_z)) * 100.0,
-                "shot_freq_c3": (zc["c3"] / (ztot_p + k_z)) * 100.0,
-                "shot_freq_perim": (zc["perim"] / (ztot_p + k_z)) * 100.0,
-            }
-            pos_group = predict_position_ml(ml_feat) or infer_position_group(apg_val, ast_pct_val, reb_40_val, fg3_share, ast_40_val)
+            pos_group = infer_position_group(apg_val, ast_pct_val, reb_40_val, fg3_share, ast_40_val)
+        height_cm = pmeta.get("height_cm")
         ppg_val = round(sum(r["pts"] for r in rows) / n, 1)
         usg_val = w_avg("usg_pct", 100.0)
         ppt3_val = round((3.0 * fg3_m / fg3_a), 2) if fg3_a > 0 else 0.0
@@ -953,6 +882,7 @@ def _aggregate_players(
             "fga_40": round((fga * 2400.0) / tot_sec, 1),
             "fg3a_40": round((fg3_a * 2400.0) / tot_sec, 1),
             "position_group": pos_group,
+            "height_cm": height_cm,
             "player_archetype": archetype,
             "role_tier": classify_role_tier(mpg),
             "ppg": ppg_val,
@@ -1431,7 +1361,17 @@ def _build_league_payload(data_dir: Path, league_key: str, league_label: str, le
         for k, v in json.loads(matched_pos_path.read_text(encoding="utf-8")).items():
             pid = int(k)
             prev = players_meta.get(pid, {"id": pid})
-            prev["position_group"] = v
+            if isinstance(v, dict):
+                prev["matched_pos_info"] = v
+                if v.get("pos_precision") == "exact" and v.get("position_group") in ("Base", "Exterior", "Interior"):
+                    prev["position_group"] = v["position_group"]
+                if v.get("height_cm"):
+                    prev["height_cm"] = int(v["height_cm"])
+                if v.get("age"):
+                    prev["age"] = int(v["age"])
+            elif isinstance(v, str) and v in ("Base", "Exterior", "Interior"):
+                prev["position_group"] = v
+                prev["matched_pos_info"] = {"position_group": v, "pos_precision": "exact", "allowed_groups": [v]}
             players_meta[pid] = prev
     pbp_names_path = data_dir / "pbp_player_names.json"
     if pbp_names_path.exists():
@@ -1478,6 +1418,20 @@ def _build_league_payload(data_dir: Path, league_key: str, league_label: str, le
         p["game_date"] = game_dates.get(p.get("game_id"), "")
         p["opponent_id"] = game_opponents.get((p.get("game_id"), p.get("team_id")))
         p["is_home"] = game_is_home.get((p.get("game_id"), p.get("team_id")))
+
+    # Fijar posición táctica UNA sola vez sobre toda la temporada (ALL) con cascada v2 (Exacta -> Parcial/Altura -> ML Quintetos)
+    # Así un jugador nunca cambia de posición al cambiar el filtro a Playoffs o Top 25%.
+    full_pos_feats = build_player_position_features(
+        player_stats, shots=shots, stints=stints, deep_metrics=deep_metrics, min_seconds=0.0
+    )
+    for pid_int, fvec in full_pos_feats.items():
+        pmeta = players_meta.get(pid_int, {"id": pid_int})
+        pos_res, pos_conf, pos_src = predict_position_cascade(fvec, pmeta.get("matched_pos_info"))
+        if pos_res in ("Base", "Exterior", "Interior"):
+            pmeta["resolved_position"] = pos_res
+            pmeta["pos_confidence"] = pos_conf
+            pmeta["pos_source"] = pos_src
+        players_meta[pid_int] = pmeta
 
     bundle_all = _build_phase_bundle(team_stats, player_stats, shots, stints, deep_metrics, teams, team_confs, team_logos, players_meta)
 
