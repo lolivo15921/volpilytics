@@ -106,8 +106,18 @@ def run_daily_sync(max_games_per_run: int | None = None, only_tracked: bool = Fa
 
         existing_games_meta = load_json(DATA_DIR / "games_meta.json", [])
         ingested_ids = storage.get_ingested_game_ids() | {str(g["id"]) for g in existing_games_meta if g.get("id")}
+        existing_sigs = {
+            (str(g.get("game_date") or "")[:10], int(g["home_team_id"]), int(g["away_team_id"]))
+            for g in existing_games_meta
+            if g.get("home_team_id") is not None and g.get("away_team_id") is not None
+        }
 
-        pending = [m for m in matches if m.status == "finished" and m.game_id not in ingested_ids]
+        pending = [
+            m for m in matches
+            if m.status == "finished"
+            and m.game_id not in ingested_ids
+            and (str(m.game_date or "")[:10], int(m.home_team_id), int(m.away_team_id)) not in existing_sigs
+        ]
         if max_games_per_run is not None:
             pending = pending[:max_games_per_run]
         print(f"    -> Partidos encontrados: {len(matches)} | Próximos: {len(upcoming_rows)} | Pendientes a procesar ahora: {len(pending)}")

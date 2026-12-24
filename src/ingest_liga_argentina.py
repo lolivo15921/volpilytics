@@ -223,13 +223,22 @@ def run_la_ingest() -> None:
 
     existing_games = load_json(LA_DATA_DIR / "games_meta.json", [])
     existing_url_to_id = {g["match_url"]: str(g["id"]) for g in existing_games if g.get("match_url") and g.get("id")}
+    existing_sigs = {
+        (str(g.get("game_date") or "")[:10], int(g["home_team_id"]), int(g["away_team_id"]))
+        for g in existing_games
+        if g.get("home_team_id") is not None and g.get("away_team_id") is not None
+    }
     alloc_id = next_prefixed_id([str(g["id"]) for g in existing_games if g.get("id")], "la")
 
     print("[2/3] Descargando fixture de La Liga Argentina...")
     matches, upcoming = fetch_la_2026_matches(existing_url_to_id=existing_url_to_id, alloc_id=alloc_id)
     save_json(LA_DATA_DIR / "upcoming_games.json", upcoming)
 
-    pending = [m for m in matches if m.match_url not in existing_url_to_id]
+    pending = [
+        m for m in matches
+        if m.match_url not in existing_url_to_id
+        and (str(m.game_date or "")[:10], int(m.home_team_id), int(m.away_team_id)) not in existing_sigs
+    ]
     print(f"    -> {len(matches)} finalizados | {len(upcoming)} próximos | {len(pending)} nuevos a procesar")
 
     if not pending:

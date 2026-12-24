@@ -334,6 +334,8 @@ def _aggregate_teams(
                     "scorer": s_name,
                     "scorer_id": link.get("scorer_id"),
                     "ast": 0,
+                    "ast_2": 0,
+                    "ast_3": 0,
                     "pts": 0,
                     "zones": defaultdict(int),
                     "zone_pts": defaultdict(int),
@@ -341,6 +343,10 @@ def _aggregate_teams(
                 }
             assist_pairs[key]["ast"] += 1
             pts_val = int(link.get("pts", 2))
+            if pts_val == 3:
+                assist_pairs[key]["ast_3"] += 1
+            else:
+                assist_pairs[key]["ast_2"] += 1
             assist_pairs[key]["pts"] += pts_val
 
             # Buscar el tiro exacto convertido en ese mismo partido por el anotador
@@ -518,11 +524,48 @@ def _aggregate_teams(
         fatigue_delta = round(net_tired - net_fresh, 1) if (net_fresh is not None and net_tired is not None) else None
 
         opp_rows = [opp_by_game[(r["game_id"], r.get("opponent_id"))] for r in rows if (r["game_id"], r.get("opponent_id")) in opp_by_game]
+        tot_pts_for = sum(r.get("pts_for", 0) for r in rows)
+        tot_pts_ag = sum(r.get("pts_against", 0) for r in rows)
         tot_orb = sum(r.get("orb", 0) for r in rows)
-        pts_per_orb = round(sec["second_chance_pts"] / tot_orb, 2) if tot_orb > 0 else 0.0
-        opp_tov_pct = round(sum(o.get("tov_pct", 0) for o in opp_rows) / len(opp_rows), 1) if opp_rows else None
-        tot_stl = sum(r.get("stl", 0) for r in rows)
+        tot_drb = sum(r.get("drb", 0) for r in rows)
+        tot_poss_off = sum(float(r.get("possessions", 0) or 0) for r in rows)
+        if tot_poss_off <= 0:
+            tot_poss_off = max(1.0, fga_tot + 0.44 * ft_a - tot_orb + tov_tot)
+        tot_poss_def = sum(float(o.get("possessions", 0) or 0) for o in opp_rows) if opp_rows else tot_poss_off
+        if tot_poss_def <= 0:
+            tot_poss_def = tot_poss_off
+        tot_team_min = sum(float(r.get("total_seconds", 12000) or 12000) for r in rows) / 300.0
+
+        pace_w = round(((0.5 * (tot_poss_off + tot_poss_def)) / max(1.0, tot_team_min)) * 40.0, 1)
+        ortg_w = round((tot_pts_for / max(1.0, tot_poss_off)) * 100.0, 1)
+        drtg_w = round((tot_pts_ag / max(1.0, tot_poss_def)) * 100.0, 1)
+        net_rtg_w = round(ortg_w - drtg_w, 1)
+        efg_w = round(((fgm_tot + 0.5 * fg3_m) / max(1, fga_tot)) * 100.0, 1)
+        ts_w = round((tot_pts_for / max(1.0, 2.0 * (fga_tot + 0.44 * ft_a))) * 100.0, 1)
+        tov_w = round((tov_tot / max(1.0, fga_tot + 0.44 * ft_a + tov_tot)) * 100.0, 1)
+        ftr_w = round(ft_a / max(1, fga_tot), 3)
+
+        opp_fg2_m = sum(o.get("fg2_made", 0) for o in opp_rows)
+        opp_fg2_a = sum(o.get("fg2_att", 0) for o in opp_rows)
+        opp_fg3_m = sum(o.get("fg3_made", 0) for o in opp_rows)
+        opp_fg3_a = sum(o.get("fg3_att", 0) for o in opp_rows)
+        opp_ft_a = sum(o.get("ft_att", 0) for o in opp_rows)
+        opp_orb_tot = sum(o.get("orb", 0) for o in opp_rows)
+        opp_drb_tot = sum(o.get("drb", 0) for o in opp_rows)
+        opp_fga_tot = opp_fg2_a + opp_fg3_a
+        opp_fgm_tot = opp_fg2_m + opp_fg3_m
         tot_opp_tov = sum(o.get("tov", 0) for o in opp_rows)
+
+        orb_w = round((tot_orb / max(1, tot_orb + opp_drb_tot)) * 100.0, 1) if opp_rows else round(sum(r["orb_pct"] for r in rows) / n, 1)
+        drb_w = round((tot_drb / max(1, tot_drb + opp_orb_tot)) * 100.0, 1) if opp_rows else round(sum(r.get("drb_pct", 0) for r in rows) / n, 1)
+        opp_efg_pct = round(((opp_fgm_tot + 0.5 * opp_fg3_m) / opp_fga_tot) * 100.0, 1) if opp_fga_tot > 0 else None
+        opp_fg3_pct = round((opp_fg3_m / opp_fg3_a) * 100.0, 1) if opp_fg3_a > 0 else None
+        opp_fg3_rate = round((opp_fg3_a / opp_fga_tot) * 100.0, 1) if opp_fga_tot > 0 else None
+        opp_ftr = round(opp_ft_a / opp_fga_tot, 3) if opp_fga_tot > 0 else None
+        opp_tov_pct = round((tot_opp_tov / (opp_fga_tot + 0.44 * opp_ft_a + tot_opp_tov)) * 100.0, 1) if (opp_fga_tot + tot_opp_tov) > 0 else None
+
+        pts_per_orb = round(sec["second_chance_pts"] / tot_orb, 2) if tot_orb > 0 else 0.0
+        tot_stl = sum(r.get("stl", 0) for r in rows)
         live_tov_pct = round((tot_stl / tot_opp_tov) * 100.0, 1) if tot_opp_tov > 0 else None
         pf_pg = round(sum(r.get("pf", 0) for r in rows) / n, 1)
         pfd_pg = round(sum(r.get("pfd", 0) for r in rows) / n, 1)
@@ -531,24 +574,66 @@ def _aggregate_teams(
         opp_rim_freq = round((dr["rim_att"] / dr["tot"]) * 100.0, 1) if dr["tot"] > 0 else None
         opp_rim_fg = round((dr["rim_made"] / dr["rim_att"]) * 100.0, 1) if dr["rim_att"] > 0 else None
 
+        close_rows = [r for r in rows if abs(int(r.get("pts_for", 0)) - int(r.get("pts_against", 0))) <= 5]
+        close_w = sum(1 for r in close_rows if r.get("won"))
+        close_l = len(close_rows) - close_w
+
+        def _team_split(sub: list[dict[str, Any]]) -> dict[str, Any]:
+            cnt = len(sub)
+            if cnt == 0:
+                return {"gp": 0, "wins": 0, "losses": 0, "ortg": None, "drtg": None, "net_rtg": None, "efg_pct": None, "fg3_pct": None}
+            sw = sum(1 for r in sub if r.get("won"))
+            s_pf = sum(r.get("pts_for", 0) for r in sub)
+            s_pa = sum(r.get("pts_against", 0) for r in sub)
+            s_po = sum(float(r.get("possessions", 0) or 0) for r in sub)
+            s_opps = [opp_by_game[(r["game_id"], r.get("opponent_id"))] for r in sub if (r["game_id"], r.get("opponent_id")) in opp_by_game]
+            s_pd = sum(float(o.get("possessions", 0) or 0) for o in s_opps) if s_opps else s_po
+            s_o = round((s_pf / max(1.0, s_po)) * 100.0, 1)
+            s_d = round((s_pa / max(1.0, s_pd)) * 100.0, 1)
+            s_fg2m = sum(r.get("fg2_made", 0) for r in sub)
+            s_fg2a = sum(r.get("fg2_att", 0) for r in sub)
+            s_fg3m = sum(r.get("fg3_made", 0) for r in sub)
+            s_fg3a = sum(r.get("fg3_att", 0) for r in sub)
+            s_fga = s_fg2a + s_fg3a
+            return {
+                "gp": cnt,
+                "wins": sw,
+                "losses": cnt - sw,
+                "ortg": s_o,
+                "drtg": s_d,
+                "net_rtg": round(s_o - s_d, 1),
+                "efg_pct": round(((s_fg2m + 1.5 * s_fg3m) / s_fga) * 100.0, 1) if s_fga > 0 else 0.0,
+                "fg3_pct": round((s_fg3m / s_fg3a) * 100.0, 1) if s_fg3a > 0 else 0.0,
+            }
+
+        home_split = _team_split([r for r in rows if r.get("is_home") is True])
+        away_split = _team_split([r for r in rows if r.get("is_home") is False])
+        rows_recent = sorted(rows, key=lambda r: str(r.get("game_date") or ""), reverse=True)
+        last5_split = _team_split(rows_recent[:5])
+        trend_net = round(last5_split["net_rtg"] - net_rtg_w, 1) if last5_split["net_rtg"] is not None else None
+
         summary.append({
             "team_id": tid,
             "team_name": tname,
             "gp": n,
             "wins": wins,
             "losses": n - wins,
-            "ppg": round(sum(r["pts_for"] for r in rows) / n, 1),
-            "oppg": round(sum(r["pts_against"] for r in rows) / n, 1),
-            "pace": round(sum(r["pace"] for r in rows) / n, 1),
-            "ortg": round(sum(r["ortg"] for r in rows) / n, 1),
-            "drtg": round(sum(r["drtg"] for r in rows) / n, 1),
-            "net_rtg": round(sum(r["net_rtg"] for r in rows) / n, 1),
-            "efg_pct": round(sum(r["efg_pct"] for r in rows) / n, 1),
-            "ts_pct": round(sum(r["ts_pct"] for r in rows) / n, 1),
-            "tov_pct": round(sum(r["tov_pct"] for r in rows) / n, 1),
-            "orb_pct": round(sum(r["orb_pct"] for r in rows) / n, 1),
-            "drb_pct": round(sum(r.get("drb_pct", 0) for r in rows) / n, 1),
-            "ftr": round(sum(r["ftr"] for r in rows) / n, 3),
+            "ppg": round(tot_pts_for / n, 1),
+            "oppg": round(tot_pts_ag / n, 1),
+            "pace": pace_w,
+            "ortg": ortg_w,
+            "drtg": drtg_w,
+            "net_rtg": net_rtg_w,
+            "efg_pct": efg_w,
+            "ts_pct": ts_w,
+            "tov_pct": tov_w,
+            "orb_pct": orb_w,
+            "drb_pct": drb_w,
+            "ftr": ftr_w,
+            "opp_efg_pct": opp_efg_pct,
+            "opp_fg3_pct": opp_fg3_pct,
+            "opp_fg3_rate": opp_fg3_rate,
+            "opp_ftr": opp_ftr,
             "fgm": fgm_tot,
             "fga": fga_tot,
             "fg2_m": fg2_m,
@@ -576,6 +661,12 @@ def _aggregate_teams(
             "ast_fg_pct": ast_fg_pct,
             "max_run": sec["max_run"],
             "clutch_diff": cl["pts_for"] - cl["pts_ag"],
+            "close_w": close_w,
+            "close_l": close_l,
+            "home_split": home_split,
+            "away_split": away_split,
+            "last5_split": last5_split,
+            "trend_net": trend_net,
             "sec_poss_off": sec_poss_off,
             "sec_poss_def": sec_poss_def,
             "sec_to_shot": sec_to_shot,
@@ -597,9 +688,39 @@ def _aggregate_teams(
             "diet": {"rim": rim_pct, "mid": mid_pct, "c3": c3_pct, "atb3": atb3_pct},
         })
 
+    # Fuerza de Calendario (SOS) y Net Rating Ajustado (SRS estabilizado)
+    raw_net_map = {t["team_id"]: float(t["net_rtg"]) for t in summary}
+    gp_map = {t["team_id"]: int(t["gp"]) for t in summary}
+    opps_by_tid: dict[int, list[int]] = {
+        tid: [r.get("opponent_id") for r in rows if r.get("opponent_id") in raw_net_map]
+        for tid, rows in grouped.items()
+    }
+    srs_map = {tid: raw_net_map[tid] * (gp_map[tid] / (gp_map[tid] + 2.0)) for tid in raw_net_map}
+    for _ in range(30):
+        next_srs: dict[int, float] = {}
+        for tid in raw_net_map:
+            olist = opps_by_tid.get(tid) or []
+            avg_opp = (sum(srs_map[o] for o in olist) / len(olist)) if olist else 0.0
+            shrink = gp_map[tid] / (gp_map[tid] + 2.0)
+            next_srs[tid] = (raw_net_map[tid] + 0.85 * avg_opp) * shrink
+        mean_srs = sum(next_srs.values()) / max(1, len(next_srs))
+        srs_map = {tid: val - mean_srs for tid, val in next_srs.items()}
+
+    for t in summary:
+        tid = t["team_id"]
+        olist = opps_by_tid.get(tid) or []
+        sos_val = round((sum(srs_map[o] for o in olist) / len(olist)), 1) if olist else 0.0
+        t["sos"] = sos_val
+        t["adj_net_rtg"] = round(t["net_rtg"] + sos_val, 1)
+
     _assign_percentiles(
         summary,
-        [("pace", True), ("ortg", True), ("drtg", False), ("net_rtg", True), ("efg_pct", True), ("ts_pct", True), ("tov_pct", False), ("orb_pct", True), ("drb_pct", True), ("ftr", True)],
+        [
+            ("pace", True), ("ortg", True), ("drtg", False), ("net_rtg", True),
+            ("adj_net_rtg", True), ("sos", True),
+            ("efg_pct", True), ("ts_pct", True), ("tov_pct", False), ("orb_pct", True), ("drb_pct", True), ("ftr", True),
+            ("opp_efg_pct", False), ("opp_tov_pct", True), ("opp_ftr", False),
+        ],
     )
     summary.sort(key=lambda x: x["net_rtg"], reverse=True)
 
@@ -670,8 +791,14 @@ def _aggregate_players(
             grouped[row["player_id"]].append(row)
 
     assisted_by_scorer: dict[int, int] = defaultdict(int)
+    assisted_2_by_scorer: dict[int, int] = defaultdict(int)
+    assisted_3_by_scorer: dict[int, int] = defaultdict(int)
     for link in (assist_links or []):
-        assisted_by_scorer[int(link["scorer_id"])] += int(link.get("ast", 0))
+        if link.get("scorer_id") is not None:
+            sid_int = int(link["scorer_id"])
+            assisted_by_scorer[sid_int] += int(link.get("ast", 0))
+            assisted_2_by_scorer[sid_int] += int(link.get("ast_2", 0))
+            assisted_3_by_scorer[sid_int] += int(link.get("ast_3", 0))
 
     zone_counts: dict[int, dict[str, int]] = defaultdict(lambda: {"rim": 0, "paint": 0, "mid": 0, "c3": 0, "perim": 0, "tot": 0})
     for s in (shots or []):
@@ -707,13 +834,18 @@ def _aggregate_players(
         cnt = len(sub_rows)
         if cnt == 0:
             return {"gp": 0, "ppg": None, "ts": None, "gmsc": None, "tov": None}
-        s_sec = max(1, sum(r["seconds_played"] for r in sub_rows))
+        s_pts = sum(r.get("pts", 0) for r in sub_rows)
+        s_fga = sum(r.get("fg2_att", 0) + r.get("fg3_att", 0) for r in sub_rows)
+        s_fta = sum(r.get("ft_att", 0) for r in sub_rows)
+        s_tov = sum(r.get("tov", 0) for r in sub_rows)
+        s_tsa = s_fga + 0.44 * s_fta
+        s_poss = s_tsa + s_tov
         return {
             "gp": cnt,
-            "ppg": round(sum(r["pts"] for r in sub_rows) / cnt, 1),
-            "ts": round(sum(min(100.0, max(0.0, r.get("ts_pct", 0))) * r["seconds_played"] for r in sub_rows) / s_sec, 1),
+            "ppg": round(s_pts / cnt, 1),
+            "ts": round((s_pts / (2.0 * s_tsa)) * 100.0, 1) if s_tsa > 0 else 0.0,
             "gmsc": round(sum(r["game_score"] for r in sub_rows) / cnt, 1),
-            "tov": round(sum(min(100.0, max(0.0, r.get("tov_pct", 0))) * r["seconds_played"] for r in sub_rows) / s_sec, 1),
+            "tov": round((s_tov / s_poss) * 100.0, 1) if s_poss > 0 else 0.0,
         }
 
     summary = []
@@ -791,6 +923,16 @@ def _aggregate_players(
         d_top_ts = round(sp_top["ts"] - sp_rest["ts"], 1) if (sp_top["ts"] is not None and sp_rest["ts"] is not None) else None
         trend_gmsc = round(sp_last5["gmsc"] - gmsc_mean, 1) if sp_last5["gmsc"] is not None else None
 
+        tot_pts = sum(r["pts"] for r in rows)
+        tot_trb = sum(r["trb"] for r in rows)
+        tot_stl = sum(r.get("stl", 0) for r in rows)
+        tot_blk = sum(r.get("blk", 0) for r in rows)
+        tot_tsa = fga + 0.44 * ft_a
+        tot_poss_used = tot_tsa + tot_tov
+        ts_exact = round((tot_pts / (2.0 * tot_tsa)) * 100.0, 1) if tot_tsa > 0 else 0.0
+        tov_exact = round((tot_tov / tot_poss_used) * 100.0, 1) if tot_poss_used > 0 else 0.0
+        ppp_exact = round(tot_pts / tot_poss_used, 2) if tot_poss_used > 0 else 0.0
+
         summary.append({
             "player_id": pid,
             "full_name": rows[0]["full_name"],
@@ -798,16 +940,28 @@ def _aggregate_players(
             "team_name": rows[0]["team_name"],
             "gp": n,
             "mpg": mpg,
+            "tot_min": round(tot_sec / 60.0, 1),
+            "tot_pts": int(tot_pts),
+            "tot_trb": int(tot_trb),
+            "tot_ast": int(tot_ast),
+            "tot_stl": int(tot_stl),
+            "tot_blk": int(tot_blk),
+            "tot_tov": int(tot_tov),
+            "pts_40": round((tot_pts * 2400.0) / tot_sec, 1),
+            "ast_40": ast_40_val,
+            "tov_40": round((tot_tov * 2400.0) / tot_sec, 1),
+            "fga_40": round((fga * 2400.0) / tot_sec, 1),
+            "fg3a_40": round((fg3_a * 2400.0) / tot_sec, 1),
             "position_group": pos_group,
             "player_archetype": archetype,
             "role_tier": classify_role_tier(mpg),
             "ppg": ppg_val,
-            "rpg": round(sum(r["trb"] for r in rows) / n, 1),
+            "rpg": round(tot_trb / n, 1),
             "orb_pg": round(sum(r.get("orb", 0) for r in rows) / n, 1),
             "drb_pg": round(sum(r.get("drb", r.get("trb", 0) - r.get("orb", 0)) for r in rows) / n, 1),
             "apg": apg_val,
-            "stl_pg": round(sum(r.get("stl", 0) for r in rows) / n, 1),
-            "blk_pg": round(sum(r.get("blk", 0) for r in rows) / n, 1),
+            "stl_pg": round(tot_stl / n, 1),
+            "blk_pg": round(tot_blk / n, 1),
             "tov_pg": round(tot_tov / n, 1),
             "pf_pg": round(sum(r.get("pf", 0) for r in rows) / n, 1),
             "fg2_pct": round((fg2_m / fg2_a) * 100.0, 1) if fg2_a > 0 else 0.0,
@@ -827,23 +981,25 @@ def _aggregate_players(
             "ft_apg": round(ft_a / n, 1),
             "ast_tov": round(tot_ast / tot_tov, 2) if tot_tov > 0 else float(tot_ast),
             "avg_ast_pct": ast_pct_val,
-            "avg_ts_pct": w_avg("ts_pct", 100.0),
+            "avg_ts_pct": ts_exact,
             "avg_usg_pct": usg_val,
-            "avg_tov_pct": w_avg("tov_pct", 100.0),
+            "avg_tov_pct": tov_exact,
             "avg_orb_pct": w_avg("orb_pct", 100.0),
             "avg_drb_pct": w_avg("drb_pct", 100.0),
             "ftr": round(ft_a / fga, 2) if fga > 0 else 0.0,
             "ftr_pct": round((ft_a / fga) * 100.0, 1) if fga > 0 else 0.0,
-            "stocks": round(sum(r.get("stl", 0) + r.get("blk", 0) for r in rows) / n, 1),
+            "stocks": round((tot_stl + tot_blk) / n, 1),
             "plus_minus_pg": round(sum(r.get("plus_minus", 0) for r in rows) / n, 1),
             "fg3_rate": round((fg3_a / fga) * 100.0, 1) if fga > 0 else 0.0,
-            "stl_40": round((sum(r.get("stl", 0) for r in rows) * 2400.0) / tot_sec, 1),
-            "blk_40": round((sum(r.get("blk", 0) for r in rows) * 2400.0) / tot_sec, 1),
+            "stl_40": round((tot_stl * 2400.0) / tot_sec, 1),
+            "blk_40": round((tot_blk * 2400.0) / tot_sec, 1),
             "pfd_40": round((sum(r.get("pfd", 0) for r in rows) * 2400.0) / tot_sec, 1),
             "pf_40": round((sum(r.get("pf", 0) for r in rows) * 2400.0) / tot_sec, 1),
             "foul_diff_40": round((sum(r.get("pfd", 0) - r.get("pf", 0) for r in rows) * 2400.0) / tot_sec, 1),
             "foul_trouble_pct": round((sum(1 for r in rows if r.get("pf", 0) >= 4) / n) * 100.0, 1),
             "assisted_fg_pct": round(min(100.0, (assisted_by_scorer.get(int(pid), 0) / fgm) * 100.0), 1) if fgm > 0 else 0.0,
+            "assisted_fg2_pct": round(min(100.0, (assisted_2_by_scorer.get(int(pid), 0) / fg2_m) * 100.0), 1) if fg2_m > 0 else None,
+            "assisted_fg3_pct": round(min(100.0, (assisted_3_by_scorer.get(int(pid), 0) / fg3_m) * 100.0), 1) if fg3_m > 0 else None,
             "_raw_zones": zc,
             "team_pace": tctx["team_pace"],
             "team_ast_fg_pct": tctx["team_ast_fg_pct"],
@@ -851,7 +1007,7 @@ def _aggregate_players(
             "avg_ppt3": ppt3_val,
             "avg_pptc": round(((2.0 * fg2_m + 3.0 * fg3_m) / fga), 2) if fga > 0 else 0.0,
             "avg_shot_share_fg": w_avg("shot_share_fg", 100.0),
-            "ppp": round(sum(r.get("ppp", 0) * r["seconds_played"] for r in rows) / tot_sec, 2),
+            "ppp": ppp_exact,
             "game_score": round(gmsc_mean, 1),
             "gmsc_std": gmsc_std,
             "reb_per_40": reb_40_val,
@@ -1246,7 +1402,22 @@ def _build_league_payload(data_dir: Path, league_key: str, league_label: str, le
     team_confs = {t["id"]: (t.get("conference") or "Sin Zona") for t in teams_raw}
     team_logos = {t["id"]: (t.get("logo_url") or "") for t in teams_raw}
 
-    games_meta = _lj("games_meta.json")
+    games_meta_raw = _lj("games_meta.json")
+    seen_sig: set[tuple[str, int, int]] = set()
+    games_meta: list[dict[str, Any]] = []
+    valid_gids: set[str] = set()
+    for g in games_meta_raw:
+        gid = str(g.get("id") or "")
+        hid, aid = g.get("home_team_id"), g.get("away_team_id")
+        if hid is not None and aid is not None:
+            sig = (str(g.get("game_date") or "")[:10], int(hid), int(aid))
+            if sig in seen_sig:
+                continue
+            seen_sig.add(sig)
+        games_meta.append(g)
+        if gid:
+            valid_gids.add(gid)
+
     upcoming_raw = _lj("upcoming_games.json")
     for g in games_meta:
         teams.setdefault(g["home_team_id"], _format_team_name(g["home_team_name"]))
@@ -1270,11 +1441,11 @@ def _build_league_payload(data_dir: Path, league_key: str, league_label: str, le
             prev["full_name"] = v
             players_meta[pid] = prev
 
-    team_stats = _lj("team_game_stats.json")
-    player_stats = _lj("player_game_stats.json")
-    shots = _lj("shots.json")
-    stints = _lj("lineup_stints.json")
-    deep_metrics = _lj("pbp_deep_metrics.json") or _lj("team_deep_metrics.json")
+    team_stats = [r for r in _lj("team_game_stats.json") if not valid_gids or str(r.get("game_id")) in valid_gids]
+    player_stats = [r for r in _lj("player_game_stats.json") if not valid_gids or str(r.get("game_id")) in valid_gids]
+    shots = [r for r in _lj("shots.json") if not valid_gids or str(r.get("game_id")) in valid_gids]
+    stints = [r for r in _lj("lineup_stints.json") if not valid_gids or str(r.get("game_id")) in valid_gids]
+    deep_metrics = [r for r in (_lj("pbp_deep_metrics.json") or _lj("team_deep_metrics.json")) if not valid_gids or str(r.get("game_id")) in valid_gids]
 
     game_phases = _classify_game_phases(games_meta, league_key)
     game_dates = {g.get("id"): str(g.get("game_date") or "")[:19] for g in games_meta if g.get("id")}
@@ -1297,6 +1468,7 @@ def _build_league_payload(data_dir: Path, league_key: str, league_label: str, le
         t["team_name"] = teams.get(t.get("team_id"), f"Equipo {t.get('team_id')}")
         t["opp_name"] = teams.get(t.get("opponent_id"), f"Equipo {t.get('opponent_id')}")
         t["phase"] = game_phases.get(t.get("game_id"), "REGULAR")
+        t["game_date"] = game_dates.get(t.get("game_id"), "")
 
     for p in player_stats:
         raw_pn = players_meta.get(p.get("player_id"), {}).get("full_name", f"Jugador {p.get('player_id')}")
@@ -1362,6 +1534,84 @@ def _build_league_payload(data_dir: Path, league_key: str, league_label: str, le
     shots_compact, shots_lookups = _encode_shots_compact(shots, teams, team_confs, players_meta)
     zones_list = sorted({t["conference"] for t in bundle_all["teams_summary"] if t.get("conference")})
 
+    # Boxscores compactos por partido (para Modal de Boxscore y Game Log por jugador)
+    # Formato fila jugador: [pid, min, pts, trb, ast, stl, blk, tov, fg2m, fg2a, fg3m, fg3a, ftm, fta, pm, gmsc]
+    ts_by_gid: dict[str, dict[int, dict[str, Any]]] = defaultdict(dict)
+    for t_r in team_stats:
+        ts_by_gid[str(t_r.get("game_id"))][int(t_r["team_id"])] = t_r
+    ps_by_gid_tid: dict[tuple[str, int], list[list[Any]]] = defaultdict(list)
+    for p_r in player_stats:
+        if (p_r.get("seconds_played") or 0) <= 0:
+            continue
+        ps_by_gid_tid[(str(p_r.get("game_id")), int(p_r["team_id"]))].append([
+            int(p_r["player_id"]),
+            round(float(p_r.get("seconds_played", 0)) / 60.0, 1),
+            int(p_r.get("pts", 0)),
+            int(p_r.get("trb", 0)),
+            int(p_r.get("ast", 0)),
+            int(p_r.get("stl", 0)),
+            int(p_r.get("blk", 0)),
+            int(p_r.get("tov", 0)),
+            int(p_r.get("fg2_made", 0)),
+            int(p_r.get("fg2_att", 0)),
+            int(p_r.get("fg3_made", 0)),
+            int(p_r.get("fg3_att", 0)),
+            int(p_r.get("ft_made", 0)),
+            int(p_r.get("ft_att", 0)),
+            int(p_r.get("plus_minus", 0)),
+            round(float(p_r.get("game_score", 0.0)), 1),
+        ])
+    q_by_gid: dict[str, dict[str, Any]] = {str(dm.get("game_id")): dm.get("quarters", {}) for dm in deep_metrics if dm.get("game_id")}
+
+    game_boxscores: dict[str, Any] = {}
+    for g in games_meta:
+        gid = str(g.get("id") or "")
+        hid, aid = g.get("home_team_id"), g.get("away_team_id")
+        if not gid or hid is None or aid is None:
+            continue
+        h_box = sorted(ps_by_gid_tid.get((gid, int(hid)), []), key=lambda x: x[2], reverse=True)
+        a_box = sorted(ps_by_gid_tid.get((gid, int(aid)), []), key=lambda x: x[2], reverse=True)
+        if not h_box and not a_box:
+            continue
+        hts = ts_by_gid.get(gid, {}).get(int(hid), {})
+        ats = ts_by_gid.get(gid, {}).get(int(aid), {})
+        qm = q_by_gid.get(gid, {})
+        hq = [int(qm.get(str(hid), {}).get(str(q), {}).get("pts_for", 0)) for q in (1, 2, 3, 4)] if str(hid) in qm else []
+        aq = [int(qm.get(str(aid), {}).get(str(q), {}).get("pts_for", 0)) for q in (1, 2, 3, 4)] if str(aid) in qm else []
+        game_boxscores[gid] = {
+            "d": _format_date_es(g.get("game_date")),
+            "iso": str(g.get("game_date") or "")[:10],
+            "h": int(hid),
+            "a": int(aid),
+            "hs": int(g.get("home_score") or hts.get("pts_for") or 0),
+            "as": int(g.get("away_score") or ats.get("pts_for") or 0),
+            "hq": hq,
+            "aq": aq,
+            "hff": [
+                round(float(hts.get("ortg", 0)), 1),
+                round(float(hts.get("efg_pct", 0)), 1),
+                round(float(hts.get("tov_pct", 0)), 1),
+                round(float(hts.get("orb_pct", 0)), 1),
+                round(float(hts.get("ftr", 0)), 2),
+                round(float(hts.get("pace", 0)), 1),
+            ] if hts else [],
+            "aff": [
+                round(float(ats.get("ortg", 0)), 1),
+                round(float(ats.get("efg_pct", 0)), 1),
+                round(float(ats.get("tov_pct", 0)), 1),
+                round(float(ats.get("orb_pct", 0)), 1),
+                round(float(ats.get("ftr", 0)), 2),
+                round(float(ats.get("pace", 0)), 1),
+            ] if ats else [],
+            "hb": h_box,
+            "ab": a_box,
+        }
+
+    played_dates = [str(g.get("game_date") or "")[:10] for g in games_meta if g.get("home_score") is not None and g.get("game_date")]
+    last_game_iso = max(played_dates) if played_dates else ""
+    now_dt = datetime.now()
+    updated_es = f"{now_dt.day:02d}-{MONTHS_ES[now_dt.month]} · {now_dt.strftime('%H:%M')}"
+
     return {
         "meta": {
             "league_key": league_key,
@@ -1376,9 +1626,12 @@ def _build_league_payload(data_dir: Path, league_key: str, league_label: str, le
             "playoff_games_count": len({t["game_id"] for t in team_stats if t["phase"] == "PLAYOFF"}),
             "stints_count": len(stints),
             "shots_count": len(shots),
+            "last_updated": updated_es,
+            "last_game_date": _format_date_es(last_game_iso) if last_game_iso else "",
         },
         "shots_compact": shots_compact,
         "shots_lookups": shots_lookups,
+        "game_boxscores": game_boxscores,
         "team_games": team_games,
         "upcoming_games": upcoming_games,
         **bundle_all,
@@ -1474,6 +1727,7 @@ def build_talar_analytics_html(
     logo_fed_uri = _encode_asset_uri("logo_federal.png")
     logo_arg_uri = _encode_asset_uri("logo_argentina.png")
     logo_lnb_uri = _encode_asset_uri("logo_lnb.png")
+    logo_ldd_uri = _encode_asset_uri("logo_desarrollo.png") or logo_lnb_uri
     logo_talar_uri = _encode_asset_uri("logo_el_talar.jpg")
     favicon_svg = (
         "data:image/svg+xml,"
@@ -1541,7 +1795,7 @@ def build_talar_analytics_html(
                 "desarrollo",
                 "Liga de Desarrollo",
                 "Liga Próximo (AdC) · Temporada 2026",
-                logo_lnb_uri,
+                logo_ldd_uri,
             )
         datasets["federal"] = _build_league_payload(
             DATA_DIR,
@@ -1711,7 +1965,7 @@ def build_talar_analytics_html(
       </nav>
 
       <div class="nav-right">
-        <button class="quick-search-trigger" onclick="openQuickSearch()" title="Buscar cualquier club o jugador en las 3 ligas (Ctrl+K o /)">
+        <button class="quick-search-trigger" onclick="openQuickSearch()" title="Buscar cualquier club o jugador en las 4 ligas (Ctrl+K o /)">
           <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
           <span class="qs-lbl">Buscar club o jugador…</span>
           <kbd class="qs-kbd">Ctrl K</kbd>
@@ -1771,10 +2025,11 @@ def build_talar_analytics_html(
             </div>
             <div class="control-group">
               <div class="segmented" id="profilePhaseSeg" title="Filtrar todo el perfil por instancia">
-                <button class="seg-btn active" onclick="setProfilePhase('ALL', this)">Todos</button>
-                <button class="seg-btn" onclick="setProfilePhase('REGULAR', this)">Fase Regular</button>
-                <button class="seg-btn" onclick="setProfilePhase('PLAYOFF', this)">Playoffs</button>
+                <button class="seg-btn active" data-phase="ALL" onclick="setProfilePhase('ALL', this)">Todos</button>
+                <button class="seg-btn" data-phase="REGULAR" onclick="setProfilePhase('REGULAR', this)">Fase Regular</button>
+                <button class="seg-btn" data-phase="PLAYOFF" onclick="setProfilePhase('PLAYOFF', this)">Playoffs</button>
               </div>
+              <button type="button" class="btn-ghost-sm" onclick="copyCurrentShareLink()" title="Copiar enlace directo a este equipo">Copiar enlace</button>
             </div>
           </div>
 
@@ -1792,6 +2047,7 @@ def build_talar_analytics_html(
 
           <!-- SUB-TAB 1: RESUMEN (ESTILO IMAGEN 1) -->
           <div id="ptab-resumen" class="ptab-pane active">
+            <div id="resumenSplitsBar" class="splits-strip"></div>
             <div class="grid-2-eq">
               <div class="card">
                 <div class="card-header">
@@ -1858,7 +2114,7 @@ def build_talar_analytics_html(
               <div class="card-header">
                 <div>
                   <h3 class="card-title">Rendimiento por Cuarto</h3>
-                  <p class="card-desc">Saldo acumulado de puntos y efectividad ajustada (eFG%) por período del equipo</p>
+                  <p class="card-desc">Saldo promedio por partido, acumulado y efectividad ajustada (eFG%) por período del equipo</p>
                 </div>
               </div>
               <div id="profileQuartersGrid" class="quarter-grid"></div>
@@ -1964,6 +2220,18 @@ def build_talar_analytics_html(
                     <button class="seg-btn" onclick="setRosterPosFilter('Exterior', this)">Exterior</button>
                     <button class="seg-btn" onclick="setRosterPosFilter('Interior', this)">Interior</button>
                   </div>
+                  <div class="segmented" id="rosterScaleSeg" title="Escala estadística de volumen">
+                    <button class="seg-btn active" data-scale="PER_GAME" onclick="setPlayerStatScale('PER_GAME')">Por PJ</button>
+                    <button class="seg-btn" data-scale="PER_40" onclick="setPlayerStatScale('PER_40')">Por 40m</button>
+                    <button class="seg-btn" data-scale="TOTAL" onclick="setPlayerStatScale('TOTAL')">Totales</button>
+                  </div>
+                  <div class="segmented" id="rosterPresetSeg" title="Agrupación de columnas">
+                    <button class="seg-btn active" data-preset="CORE" onclick="setRosterPreset('CORE', this)">Resumen</button>
+                    <button class="seg-btn" data-preset="SHOOTING" onclick="setRosterPreset('SHOOTING', this)">Tiro</button>
+                    <button class="seg-btn" data-preset="ADVANCED" onclick="setRosterPreset('ADVANCED', this)">Avanzadas</button>
+                    <button class="seg-btn" data-preset="ALL" onclick="setRosterPreset('ALL', this)">Todo</button>
+                  </div>
+                  <button type="button" class="btn-ghost-sm" onclick="exportActiveTableCsv('roster')" title="Descargar tabla del plantel en CSV">CSV</button>
                 </div>
               </div>
               <div class="table-wrap"><table id="rosterTable" class="pro-table"></table></div>
@@ -2048,10 +2316,10 @@ def build_talar_analytics_html(
             <h2 class="section-h2">Panorama de Liga</h2>
             <p class="section-sub">Mapa de eficiencia colectiva, hallazgos automáticos, líderes y ranking completo de equipos (clic en cualquier club para abrir su perfil)</p>
           </div>
-          <div class="segmented" title="Filtrar Panorama por instancia">
-            <button class="seg-btn active" onclick="setSectionPhase('overview', 'ALL', this)">Todos</button>
-            <button class="seg-btn" onclick="setSectionPhase('overview', 'REGULAR', this)">Fase Regular</button>
-            <button class="seg-btn" onclick="setSectionPhase('overview', 'PLAYOFF', this)">Playoffs</button>
+          <div class="segmented" id="overviewPhaseSeg" title="Filtrar Panorama por instancia">
+            <button class="seg-btn active" data-phase="ALL" onclick="setSectionPhase('overview', 'ALL', this)">Todos</button>
+            <button class="seg-btn" data-phase="REGULAR" onclick="setSectionPhase('overview', 'REGULAR', this)">Fase Regular</button>
+            <button class="seg-btn" data-phase="PLAYOFF" onclick="setSectionPhase('overview', 'PLAYOFF', this)">Playoffs</button>
           </div>
         </div>
 
@@ -2077,14 +2345,24 @@ def build_talar_analytics_html(
           <div class="card-header">
             <div>
               <h3 class="card-title">Tabla Integral de Equipos</h3>
-              <p class="card-desc">Celdas coloreadas por percentil · Clic en encabezados para ordenar o ver el ayuda memoria · Clic en un club para entrar a su perfil</p>
+              <p class="card-desc">Celdas con lectura por percentil · Elegí una vista temática para analizar sin scroll infinito · Clic en un club para entrar a su perfil</p>
             </div>
-            <div class="legend-row">
-              <span><i class="legend-dot d-rim"></i>Aro</span>
-              <span><i class="legend-dot d-mid"></i>Pintura / Media</span>
-              <span><i class="legend-dot d-c3"></i>3P Esquina</span>
-              <span><i class="legend-dot d-atb3"></i>3P 45° / Eje</span>
+            <div class="control-group">
+              <div class="segmented" id="teamTablePresetSeg" title="Vista de columnas">
+                <button class="seg-btn active" data-preset="CORE" onclick="setTeamTablePreset('CORE', this)">Resumen</button>
+                <button class="seg-btn" data-preset="FACTORS" onclick="setTeamTablePreset('FACTORS', this)">Four Factors</button>
+                <button class="seg-btn" data-preset="DEFENSE" onclick="setTeamTablePreset('DEFENSE', this)">Defensa y Faltas</button>
+                <button class="seg-btn" data-preset="TEMPO" onclick="setTeamTablePreset('TEMPO', this)">Reloj 24s y Desgaste</button>
+                <button class="seg-btn" data-preset="ALL" onclick="setTeamTablePreset('ALL', this)">Todo (45)</button>
+              </div>
+              <button type="button" class="btn-ghost-sm" onclick="exportActiveTableCsv('teams')" title="Descargar tabla de equipos en CSV">CSV</button>
             </div>
+          </div>
+          <div id="overviewDietLegend" class="legend-row" style="margin-bottom:10px">
+            <span><i class="legend-dot d-rim"></i>Aro</span>
+            <span><i class="legend-dot d-mid"></i>Pintura / Media</span>
+            <span><i class="legend-dot d-c3"></i>3P Esquina</span>
+            <span><i class="legend-dot d-atb3"></i>3P 45° / Eje</span>
           </div>
           <div class="table-wrap"><table id="overviewTeamsTable" class="pro-table"></table></div>
         </div>
@@ -2138,11 +2416,11 @@ def build_talar_analytics_html(
               <button class="seg-btn" data-sub="shortlist" onclick="switchPlayersSubTab('shortlist', this)">Mi Shortlist <span id="shortlistTabCount" class="sl-count-badge">0</span></button>
               <button class="seg-btn" data-sub="percentiles" onclick="switchPlayersSubTab('percentiles', this)">Percentiles</button>
             </div>
-            <div class="segmented" title="Filtrar Scouting por instancia o jerarquía del rival">
-              <button class="seg-btn active" onclick="setSectionPhase('players', 'ALL', this)">Todos</button>
-              <button class="seg-btn" onclick="setSectionPhase('players', 'REGULAR', this)">Fase Regular</button>
-              <button class="seg-btn" onclick="setSectionPhase('players', 'PLAYOFF', this)">Playoffs</button>
-              <button class="seg-btn" onclick="setSectionPhase('players', 'TOP25', this)">Top 25%</button>
+            <div class="segmented" id="playersPhaseSeg" title="Filtrar Scouting por instancia o jerarquía del rival">
+              <button class="seg-btn active" data-phase="ALL" onclick="setSectionPhase('players', 'ALL', this)">Todos</button>
+              <button class="seg-btn" data-phase="REGULAR" onclick="setSectionPhase('players', 'REGULAR', this)">Fase Regular</button>
+              <button class="seg-btn" data-phase="PLAYOFF" onclick="setSectionPhase('players', 'PLAYOFF', this)">Playoffs</button>
+              <button class="seg-btn" data-phase="TOP25" onclick="setSectionPhase('players', 'TOP25', this)">Top 25%</button>
             </div>
           </div>
         </div>
@@ -2166,17 +2444,30 @@ def build_talar_analytics_html(
               </div>
             </div>
             <div class="control-group">
+              <div class="segmented" id="playersScaleSeg" title="Escala estadística de volumen">
+                <button class="seg-btn active" data-scale="PER_GAME" onclick="setPlayerStatScale('PER_GAME')">Por PJ</button>
+                <button class="seg-btn" data-scale="PER_40" onclick="setPlayerStatScale('PER_40')">Por 40m</button>
+                <button class="seg-btn" data-scale="TOTAL" onclick="setPlayerStatScale('TOTAL')">Totales</button>
+              </div>
+              <div class="segmented" id="playersPresetSeg" title="Vista de columnas">
+                <button class="seg-btn active" data-preset="CORE" onclick="setPlayersPreset('CORE', this)">Resumen</button>
+                <button class="seg-btn" data-preset="SHOOTING" onclick="setPlayersPreset('SHOOTING', this)">Tiro</button>
+                <button class="seg-btn" data-preset="ADVANCED" onclick="setPlayersPreset('ADVANCED', this)">Avanzadas</button>
+                <button class="seg-btn" data-preset="ALL" onclick="setPlayersPreset('ALL', this)">Todo</button>
+              </div>
               <select id="playerTeamSelect" class="pro-select" onchange="renderPlayers()"></select>
               <input id="playerSearchInput" class="pro-input" type="text" placeholder="Buscar jugador o club..." oninput="renderPlayers()" />
               <label style="font-size:0.77rem;display:inline-flex;align-items:center;gap:5px;cursor:pointer;color:var(--text-secondary)">
                 <input type="checkbox" id="playerIncludeLowSample" onchange="renderPlayers()" /> Incluir &lt;10 min o &lt;5 PJ
               </label>
               <span id="playersCountTag" class="status-chip"></span>
+              <button type="button" class="btn-ghost-sm" onclick="exportActiveTableCsv('players')" title="Descargar tabla filtrada en CSV">CSV</button>
             </div>
           </div>
 
           <div class="card">
             <div class="table-wrap"><table id="playersTable" class="pro-table"></table></div>
+            <div id="playersPaginationWrap" class="table-pagination"></div>
           </div>
         </div>
 
@@ -2273,7 +2564,7 @@ def build_talar_analytics_html(
             <div class="card-header">
               <div>
                 <h3 class="card-title">Carpeta de Seguimiento · Mi Shortlist de Mercado ★</h3>
-                <p class="card-desc">Tus jugadores guardados con estrella (se conservan en este navegador) + notas tácticas propias y exportación a CSV o PDF</p>
+                <p class="card-desc">Tus jugadores guardados con estrella (sincronizados en la nube entre dispositivos) + notas tácticas propias y exportación a CSV o PDF</p>
               </div>
               <div class="control-group no-print">
                 <button class="btn-outline-sm" onclick="exportShortlistCsv()">Exportar CSV / Excel</button>
@@ -2344,6 +2635,9 @@ def build_talar_analytics_html(
               <p class="card-desc">Escribí para buscar y comparar mano a mano cualquier par de jugadores de la liga con sus mapas de tiro</p>
             </div>
             <div class="control-group">
+              <label style="font-size:0.77rem;display:inline-flex;align-items:center;gap:5px;cursor:pointer;color:var(--text-secondary)">
+                <input type="checkbox" id="cmpCrossLeague" onchange="onCmpCrossLeagueToggle()" /> Todas las ligas
+              </label>
               <div class="ac-wrap">
                 <input id="cmpPlayerAInput" class="pro-input" style="width:100%" type="text" placeholder="Jugador A..." autocomplete="off" oninput="onCmpPlayerInput('A')" onfocus="onCmpPlayerInput('A')" />
                 <div id="cmpPlayerASugg" class="ac-list"></div>
@@ -2374,8 +2668,12 @@ def build_talar_analytics_html(
             <button class="icon-swap-btn" onclick="swapPrematchTeams()" title="Invertir Equipo Propio y Rival">⇄</button>
             <label style="font-size:0.8rem;color:var(--text-secondary);font-weight:600">Rival:</label>
             <select id="preTeamB" class="pro-select" onchange="renderPrematch()"></select>
+            <button id="preNextGameBtn" type="button" class="btn-outline-sm" style="display:none" onclick="loadPrematchNextGame()"></button>
           </div>
-          <button class="btn-primary" onclick="window.print()">Imprimir / Exportar PDF</button>
+          <div class="control-group">
+            <button type="button" class="btn-ghost-sm" onclick="copyCurrentShareLink()" title="Copiar enlace directo a este informe pre-partido">Copiar enlace</button>
+            <button class="btn-primary" onclick="window.print()">Imprimir / Exportar PDF</button>
+          </div>
         </div>
         <div class="card" id="prematchSheet"></div>
       </section>
@@ -2411,6 +2709,20 @@ def build_talar_analytics_html(
 
   <!-- FLOATING UNCLIPPED TOOLTIP -->
   <div id="floatingTip"></div>
+
+  <!-- GAME BOXSCORE MODAL -->
+  <div id="gameBoxscoreModal" class="modal-backdrop" onclick="if(event.target===this) closeGameBoxscoreModal()">
+    <div class="modal-card modal-card-xl">
+      <div class="modal-head">
+        <h3 id="gameBoxscoreTitle">Planilla del Partido</h3>
+        <button class="close-btn" onclick="closeGameBoxscoreModal()">&times;</button>
+      </div>
+      <div id="gameBoxscoreBody" style="max-height:76vh;overflow-y:auto"></div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTICE -->
+  <div id="toastNotice" class="toast-notice" role="status" aria-live="polite"></div>
 
   <!-- FIXTURE COMPLETO MODAL -->
   <div id="fixtureModal" class="modal-backdrop" onclick="if(event.target===this) closeTeamFixtureModal()">
