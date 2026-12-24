@@ -155,13 +155,6 @@ const METRICS = {
     formula: "PTS + 0.4·FGM − 0.7·FGA − 0.4·(FTA−FTM) + 0.7·ORB + 0.3·DRB + STL + 0.7·AST + 0.7·BLK − 0.4·PF − TOV",
     read: "~10 es sólido; 15–18 destacado; >20 dominante."
   },
-  Std: {
-    title: "Estabilidad (σ Game Score)",
-    tip: "Desvío estándar del rendimiento partido a partido.",
-    desc: "Mide cuánto oscila el Game Score de un jugador entre sus mejores y peores noches.",
-    formula: "σ = Desvío Estándar Muestral (Game Score por partido)",
-    read: "Valor bajo = regularidad; valor alto = perfil explosivo o de rachas."
-  },
   OnOff: {
     title: "Impacto On / Off (NET)",
     tip: "Diferencia en el Net Rating del equipo con el jugador en cancha vs. en el banco.",
@@ -315,13 +308,6 @@ const METRICS = {
     desc: "Eficiencia terminal individual considerando tiros de campo, libres y pérdidas.",
     formula: "PPP = PTS / (FGA + 0.44·FTA + TOV)",
     read: ">1.05 alta rentabilidad ofensiva; <0.85 baja eficiencia."
-  },
-  PACE40: {
-    title: "Ritmo en Cancha (Pace 40)",
-    tip: "Posesiones cada 40 minutos cuando el jugador está en pista.",
-    desc: "Mide a qué velocidad juega el partido durante los minutos de este jugador.",
-    formula: "Pace 40 = (Posesiones en cancha / Minutos) × 40",
-    read: "Detecta qué jugadores aceleran hacia transición (>76) o pausan el juego (<70)."
   },
   Rank99: {
     title: "Ranking Compuesto (0–99)",
@@ -483,20 +469,6 @@ const METRICS = {
     desc: "Resume si el equipo gana o pierde la batalla física del contacto arbitral.",
     formula: "Balance = PFD/PJ − PF/PJ",
     read: "Positivo = genera más faltas de las que comete."
-  },
-  FoulDiff40: {
-    title: "Balance de Faltas cada 40m (PFD−PF/40)",
-    tip: "Diferencia entre faltas provocadas y cometidas proyectada a 40 min.",
-    desc: "Mide el saldo de disciplina y generación de contacto normalizado por tiempo.",
-    formula: "((PFD − PF) / Minutos) × 40",
-    read: "+3.0 o más identifica jugadores que cargan de faltas al rival."
-  },
-  FoulTrouble: {
-    title: "Riesgo de Foul Trouble (% ≥4 Faltas)",
-    tip: "Porcentaje de partidos en los que el jugador cometió 4 o más faltas.",
-    desc: "Alerta de scouting para detectar jugadores clave que suelen condicionarse por faltas.",
-    formula: "% ≥4F = (Partidos con PF ≥ 4 / PJ) × 100",
-    read: ">35% en un titular rival sugiere atacarlo en el Q1."
   },
   ShotQuality: {
     title: "eFG% Esperado por Zonas (x-eFG%)",
@@ -1001,15 +973,30 @@ function inZone(item) {
   return state.zone === 'ALL' || item.conference === state.zone;
 }
 
+const EMPTY_PHASE_BUNDLE = Object.freeze({
+  teams_summary: [],
+  quarters_by_team: {},
+  assist_links: [],
+  shot_synergy: [],
+  players_summary: [],
+  lineups_summary: [],
+  on_off_rows: [],
+  rotations_by_team: {},
+});
+
 function getProfileBundle() {
   const ph = state.profilePhase || 'ALL';
   if (ph === 'ALL') return DATA;
+  if (ph === 'REGULAR' && ((DATA.meta && DATA.meta.playoff_games_count) || 0) === 0) return DATA;
+  if (ph === 'PLAYOFF' && ((DATA.meta && DATA.meta.playoff_games_count) || 0) === 0) return EMPTY_PHASE_BUNDLE;
   return (DATA.phases && DATA.phases[ph]) || DATA;
 }
 
 function getPhaseData(sec) {
   const ph = (state.sectionPhase && state.sectionPhase[sec]) || 'ALL';
   if (ph === 'ALL') return DATA;
+  if (ph === 'REGULAR' && ((DATA.meta && DATA.meta.playoff_games_count) || 0) === 0) return DATA;
+  if (ph === 'PLAYOFF' && ((DATA.meta && DATA.meta.playoff_games_count) || 0) === 0) return EMPTY_PHASE_BUNDLE;
   return (DATA.phases && DATA.phases[ph]) || DATA;
 }
 
@@ -1119,7 +1106,14 @@ async function ensurePhaseLoaded(leagueKey, phase, showUi = true) {
   }
   const info = typeof LEAGUE_MANIFEST !== 'undefined' ? LEAGUE_MANIFEST[leagueKey] : null;
   const url = info && info.phaseUrls && info.phaseUrls[phase];
-  if (!url) return base;
+  if (!url || url === '__BASE__') {
+    base.phases[phase] = base;
+    return base;
+  }
+  if (url === '__EMPTY__') {
+    base.phases[phase] = EMPTY_PHASE_BUNDLE;
+    return EMPTY_PHASE_BUNDLE;
+  }
 
   const cacheKey = `${leagueKey}:${phase}`;
   if (_phaseFetchMap[cacheKey]) return _phaseFetchMap[cacheKey];
@@ -1195,7 +1189,7 @@ function renderLanding() {
     const playersCnt = info.players_count !== undefined ? info.players_count : (ds.players_summary || []).length;
     const thirdVal = m.has_zones ? m.zones_count : playersCnt;
     const thirdLbl = m.has_zones ? 'Zonas' : 'Jugadores';
-    const freshLbl = m.last_game_date ? `Últ. fecha ${m.last_game_date}` : '2026';
+    const freshLbl = m.last_game_date ? `Últ. fecha ${m.last_game_date}` : ((m.subtitle || '').split('·').pop().trim() || 'Vigente');
     return `
       <div class="league-card" data-league="${key}" onclick="enterLeague('${key}')" onkeydown="if(event.key==='Enter'||event.key===' ') enterLeague('${key}')" role="button" tabindex="0">
         <div class="league-card-top">
@@ -4607,22 +4601,6 @@ function findPlayerAnyLeague(pid) {
   return { player: null, ds: DATA };
 }
 
-function openCompareFromScouting() {
-  const pid = state.simTargetPid || Number(document.getElementById('playerPctSelect')?.value || 0);
-  if (pid) {
-    const found = findPlayerAnyLeague(pid).player;
-    if (found) {
-      state.cmpPlayerAPid = found.player_id;
-      const inpA = document.getElementById('cmpPlayerAInput');
-      if (inpA) inpA.value = `${found.full_name} (${found.team_name})`;
-    }
-  }
-  switchMainView('compare');
-  setTimeout(() => {
-    document.getElementById('cmpPlayerAInput')?.closest('.card')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-  }, 50);
-}
-
 function compareTwoPlayers(pidA, pidB) {
   closePlayerDrawer();
   const a = findPlayerAnyLeague(pidA).player;
@@ -5394,8 +5372,15 @@ function openGameBoxscore(gameId) {
   const aName = lkTeams[String(bx.a)] || `Equipo ${bx.a}`;
   const hWin = bx.hs >= bx.as;
 
+  const otCount = bx.gm && bx.gm > 40 ? Math.round((bx.gm - 40) / 5) : 0;
+  const otBadge = otCount > 0
+    ? `<span class="badge badge-accent" style="margin-left:6px;font-size:0.64rem;vertical-align:middle">${otCount === 1 ? 'OT' : `${otCount}OT`}</span>`
+    : '';
   const qHtml = (bx.hq && bx.hq.length === 4 && bx.aq && bx.aq.length === 4)
-    ? `<div class="bx-quarters">${[0, 1, 2, 3].map(i => `<div><div style="color:var(--text-muted);font-size:0.65rem">Q${i + 1}</div><div><strong>${bx.hq[i]}</strong>-${bx.aq[i]}</div></div>`).join('')}</div>`
+    ? `<div class="bx-quarters">${[0, 1, 2, 3].map(i => `<div><div style="color:var(--text-muted);font-size:0.65rem">${i === 3 && otCount > 0 ? `Q4+${otCount === 1 ? 'OT' : `${otCount}OT`}` : `Q${i + 1}`}</div><div><strong>${bx.hq[i]}</strong>-${bx.aq[i]}</div></div>`).join('')}</div>`
+    : '';
+  const incompNote = bx.incomp
+    ? `<div style="margin:0 0 12px;padding:8px 12px;border-radius:8px;background:var(--warn-bg);border:1px solid rgba(217,119,6,0.28);font-size:0.75rem;color:var(--text-secondary)">Planilla estadística parcial en origen: el marcador oficial cuenta para la tabla, pero las tasas de eficiencia (ORtg/DRtg/Pace) de este partido se excluyen de los promedios para no distorsionar los ratings.</div>`
     : '';
 
   const ffHtml = (bx.hff && bx.hff.length >= 5 && bx.aff && bx.aff.length >= 5) ? `
@@ -5446,7 +5431,7 @@ function openGameBoxscore(gameId) {
         ${teamLogoHtml(hName, 40)}
       </div>
       <div style="text-align:center">
-        <div class="bx-score-num"><span style="color:${hWin ? 'var(--pos)' : 'var(--text)'}">${bx.hs}</span> <span style="color:var(--text-muted);font-size:1.3rem">–</span> <span style="color:${!hWin ? 'var(--pos)' : 'var(--text)'}">${bx.as}</span></div>
+        <div class="bx-score-num"><span style="color:${hWin ? 'var(--pos)' : 'var(--text)'}">${bx.hs}</span> <span style="color:var(--text-muted);font-size:1.3rem">–</span> <span style="color:${!hWin ? 'var(--pos)' : 'var(--text)'}">${bx.as}</span>${otBadge}</div>
         ${qHtml}
       </div>
       <div class="team-inline" style="cursor:pointer" onclick="closeGameBoxscoreModal(); openTeamProfile('${aName.replace(/'/g, "\\'")}')">
@@ -5454,6 +5439,7 @@ function openGameBoxscore(gameId) {
         <div><div style="font-weight:800;font-size:1rem;color:${!hWin ? 'var(--info)' : 'var(--text)'}">${aName}</div><div style="font-size:0.71rem;color:var(--text-muted)">Visitante</div></div>
       </div>
     </div>
+    ${incompNote}
     ${ffHtml}
     ${renderTeamBox(hName, bx.hb || [], 'var(--accent)')}
     ${renderTeamBox(aName, bx.ab || [], 'var(--info)')}

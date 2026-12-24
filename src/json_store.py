@@ -18,10 +18,14 @@ def load_json(path: Path, default: Any) -> Any:
     return json.loads(text)
 
 
-def save_json(path: Path, data: Any) -> None:
-    """Escribe un archivo JSON creando carpetas padre si hace falta."""
+def save_json(path: Path, data: Any, compact: bool = True) -> None:
+    """Escribe un archivo JSON (compacto por defecto para reducir ~37% el tamaño en disco y Git)."""
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding="utf-8")
+    if compact:
+        payload = json.dumps(data, ensure_ascii=False, separators=(",", ":"))
+    else:
+        payload = json.dumps(data, ensure_ascii=False, indent=2)
+    path.write_text(payload, encoding="utf-8")
 
 
 def merge_rows(

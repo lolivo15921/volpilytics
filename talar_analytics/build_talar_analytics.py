@@ -1,14 +1,13 @@
 """Genera la plataforma independiente Talar Analytics (enfoque por equipos, ancho completo).
 
-No modifica ni pisa ningún archivo del prototipo anterior (`src/build_dashboard.py`,
-`web/`, `reports/el_talar_analytics.html` ni `reports/dashboard_prototipo.html`).
-Lee directamente los datos desde `data/` (Liga Federal) y `data_la/` (Liga Argentina)
-y genera `talar_analytics/talar_analytics.html`.
+Lee los datos de las 4 competencias (`data_lnb/`, `data_la/`, `data_ldd/`, `data/`)
+y genera `talar_analytics/talar_analytics.html` más los bundles optimizados en `talar_analytics/data/`.
 """
 
 from __future__ import annotations
 
 import base64
+import hashlib
 import json
 import math
 import re
@@ -17,8 +16,6 @@ from collections import defaultdict
 from datetime import datetime
 from pathlib import Path
 from typing import Any
-
-import pandas as pd
 
 TALAR_DIR = Path(__file__).resolve().parent
 BASE_DIR = TALAR_DIR.parent
@@ -30,12 +27,11 @@ from src.analytics import (  # noqa: E402
     classify_role_tier,
     compute_on_off_splits,
     compute_team_rotations,
-    find_similar_players,
+    infer_game_minutes,
     infer_position_group,
     map_zone_family,
-    predict_position_ml,
 )
-from src.config import DATA_DIR  # noqa: E402
+from src.config import DATA_DIR, LEAGUE_SEASON_CONFIG  # noqa: E402
 from src.position_features import (  # noqa: E402
     build_player_position_features,
     map_shot_zone_geo,
@@ -393,14 +389,23 @@ def _aggregate_teams(
         ast_fg_pct = round((sec["assisted_fgm"] / sec["total_fgm"]) * 100.0, 1) if sec["total_fgm"] > 0 else 0.0
         cl = clutch_agg[tid]
 
+        # Excluir boxscores oficialmente corruptos/incompletos (p. ej. sin tiros fallados registrados) de tasas de eficiencia,
+        # manteniendo el resultado oficial en PJ, G/P y PPG/OPPG.
+        rate_rows = [r for r in rows if not r.get("incomplete_box")] or rows
+        opp_rate_rows = [
+            opp_by_game[(r["game_id"], r.get("opponent_id"))]
+            for r in rate_rows
+            if (r["game_id"], r.get("opponent_id")) in opp_by_game
+        ]
+
         # Totales de tiro y distribución de plays (estilo ficha de equipo)
-        fg2_m = int(sum(r.get("fg2_made", 0) for r in rows))
-        fg2_a = int(sum(r.get("fg2_att", 0) for r in rows))
-        fg3_m = int(sum(r.get("fg3_made", 0) for r in rows))
-        fg3_a = int(sum(r.get("fg3_att", 0) for r in rows))
-        ft_m = int(sum(r.get("ft_made", 0) for r in rows))
-        ft_a = int(sum(r.get("ft_att", 0) for r in rows))
-        tov_tot = int(sum(r.get("tov", 0) for r in rows))
+        fg2_m = int(sum(r.get("fg2_made", 0) for r in rate_rows))
+        fg2_a = int(sum(r.get("fg2_att", 0) for r in rate_rows))
+        fg3_m = int(sum(r.get("fg3_made", 0) for r in rate_rows))
+        fg3_a = int(sum(r.get("fg3_att", 0) for r in rate_rows))
+        ft_m = int(sum(r.get("ft_made", 0) for r in rate_rows))
+        ft_a = int(sum(r.get("ft_att", 0) for r in rate_rows))
+        tov_tot = int(sum(r.get("tov", 0) for r in rate_rows))
         fgm_tot = fg2_m + fg3_m
         fga_tot = fg2_a + fg3_a
 
@@ -470,41 +475,51 @@ def _aggregate_teams(
         net_tired, tov_tired = _fat_net(ft_ag["tired"])
         fatigue_delta = round(net_tired - net_fresh, 1) if (net_fresh is not None and net_tired is not None) else None
 
-        opp_rows = [opp_by_game[(r["game_id"], r.get("opponent_id"))] for r in rows if (r["game_id"], r.get("opponent_id")) in opp_by_game]
-        tot_pts_for = sum(r.get("pts_for", 0) for r in rows)
-        tot_pts_ag = sum(r.get("pts_against", 0) for r in rows)
-        tot_orb = sum(r.get("orb", 0) for r in rows)
-        tot_drb = sum(r.get("drb", 0) for r in rows)
-        tot_poss_off = sum(float(r.get("possessions", 0) or 0) for r in rows)
+        tot_pts_for_all = sum(r.get("pts_for", 0) for r in rows)
+        tot_pts_ag_all = sum(r.get("pts_against", 0) for r in rows)
+        tot_pts_for_r = sum(r.get("pts_for", 0) for r in rate_rows)
+        tot_pts_ag_r = sum(r.get("pts_against", 0) for r in rate_rows)
+        tot_orb = sum(r.get("orb", 0) for r in rate_rows)
+        tot_drb = sum(r.get("drb", 0) for r in rate_rows)
+        tot_poss_off = sum(float(r.get("possessions", 0) or 0) for r in rate_rows)
         if tot_poss_off <= 0:
             tot_poss_off = max(1.0, fga_tot + 0.44 * ft_a - tot_orb + tov_tot)
-        tot_poss_def = sum(float(o.get("possessions", 0) or 0) for o in opp_rows) if opp_rows else tot_poss_off
+        tot_poss_def = sum(float(o.get("possessions", 0) or 0) for o in opp_rate_rows) if opp_rate_rows else tot_poss_off
         if tot_poss_def <= 0:
             tot_poss_def = tot_poss_off
-        tot_team_min = sum(float(r.get("total_seconds", 12000) or 12000) for r in rows) / 300.0
+        tot_team_min = sum(
+            float(
+                r.get("game_minutes")
+                or infer_game_minutes(
+                    r.get("total_seconds", 0),
+                    opp_by_game.get((r["game_id"], r.get("opponent_id")), {}).get("total_seconds", 0),
+                )
+            )
+            for r in rate_rows
+        )
 
         pace_w = round(((0.5 * (tot_poss_off + tot_poss_def)) / max(1.0, tot_team_min)) * 40.0, 1)
-        ortg_w = round((tot_pts_for / max(1.0, tot_poss_off)) * 100.0, 1)
-        drtg_w = round((tot_pts_ag / max(1.0, tot_poss_def)) * 100.0, 1)
+        ortg_w = round((tot_pts_for_r / max(1.0, tot_poss_off)) * 100.0, 1)
+        drtg_w = round((tot_pts_ag_r / max(1.0, tot_poss_def)) * 100.0, 1)
         net_rtg_w = round(ortg_w - drtg_w, 1)
         efg_w = round(((fgm_tot + 0.5 * fg3_m) / max(1, fga_tot)) * 100.0, 1)
-        ts_w = round((tot_pts_for / max(1.0, 2.0 * (fga_tot + 0.44 * ft_a))) * 100.0, 1)
+        ts_w = round((tot_pts_for_r / max(1.0, 2.0 * (fga_tot + 0.44 * ft_a))) * 100.0, 1)
         tov_w = round((tov_tot / max(1.0, fga_tot + 0.44 * ft_a + tov_tot)) * 100.0, 1)
         ftr_w = round(ft_a / max(1, fga_tot), 3)
 
-        opp_fg2_m = sum(o.get("fg2_made", 0) for o in opp_rows)
-        opp_fg2_a = sum(o.get("fg2_att", 0) for o in opp_rows)
-        opp_fg3_m = sum(o.get("fg3_made", 0) for o in opp_rows)
-        opp_fg3_a = sum(o.get("fg3_att", 0) for o in opp_rows)
-        opp_ft_a = sum(o.get("ft_att", 0) for o in opp_rows)
-        opp_orb_tot = sum(o.get("orb", 0) for o in opp_rows)
-        opp_drb_tot = sum(o.get("drb", 0) for o in opp_rows)
+        opp_fg2_m = sum(o.get("fg2_made", 0) for o in opp_rate_rows)
+        opp_fg2_a = sum(o.get("fg2_att", 0) for o in opp_rate_rows)
+        opp_fg3_m = sum(o.get("fg3_made", 0) for o in opp_rate_rows)
+        opp_fg3_a = sum(o.get("fg3_att", 0) for o in opp_rate_rows)
+        opp_ft_a = sum(o.get("ft_att", 0) for o in opp_rate_rows)
+        opp_orb_tot = sum(o.get("orb", 0) for o in opp_rate_rows)
+        opp_drb_tot = sum(o.get("drb", 0) for o in opp_rate_rows)
         opp_fga_tot = opp_fg2_a + opp_fg3_a
         opp_fgm_tot = opp_fg2_m + opp_fg3_m
-        tot_opp_tov = sum(o.get("tov", 0) for o in opp_rows)
+        tot_opp_tov = sum(o.get("tov", 0) for o in opp_rate_rows)
 
-        orb_w = round((tot_orb / max(1, tot_orb + opp_drb_tot)) * 100.0, 1) if opp_rows else round(sum(r["orb_pct"] for r in rows) / n, 1)
-        drb_w = round((tot_drb / max(1, tot_drb + opp_orb_tot)) * 100.0, 1) if opp_rows else round(sum(r.get("drb_pct", 0) for r in rows) / n, 1)
+        orb_w = round((tot_orb / max(1, tot_orb + opp_drb_tot)) * 100.0, 1) if opp_rate_rows else round(sum(r["orb_pct"] for r in rate_rows) / len(rate_rows), 1)
+        drb_w = round((tot_drb / max(1, tot_drb + opp_orb_tot)) * 100.0, 1) if opp_rate_rows else round(sum(r.get("drb_pct", 0) for r in rate_rows) / len(rate_rows), 1)
         opp_efg_pct = round(((opp_fgm_tot + 0.5 * opp_fg3_m) / opp_fga_tot) * 100.0, 1) if opp_fga_tot > 0 else None
         opp_fg3_pct = round((opp_fg3_m / opp_fg3_a) * 100.0, 1) if opp_fg3_a > 0 else None
         opp_fg3_rate = round((opp_fg3_a / opp_fga_tot) * 100.0, 1) if opp_fga_tot > 0 else None
@@ -512,10 +527,10 @@ def _aggregate_teams(
         opp_tov_pct = round((tot_opp_tov / (opp_fga_tot + 0.44 * opp_ft_a + tot_opp_tov)) * 100.0, 1) if (opp_fga_tot + tot_opp_tov) > 0 else None
 
         pts_per_orb = round(sec["second_chance_pts"] / tot_orb, 2) if tot_orb > 0 else 0.0
-        tot_stl = sum(r.get("stl", 0) for r in rows)
+        tot_stl = sum(r.get("stl", 0) for r in rate_rows)
         live_tov_pct = round((tot_stl / tot_opp_tov) * 100.0, 1) if tot_opp_tov > 0 else None
-        pf_pg = round(sum(r.get("pf", 0) for r in rows) / n, 1)
-        pfd_pg = round(sum(r.get("pfd", 0) for r in rows) / n, 1)
+        pf_pg = round(sum(r.get("pf", 0) for r in rate_rows) / len(rate_rows), 1)
+        pfd_pg = round(sum(r.get("pfd", 0) for r in rate_rows) / len(rate_rows), 1)
         foul_diff = round(pfd_pg - pf_pg, 1)
         dr = def_rim_agg[tid]
         opp_rim_freq = round((dr["rim_att"] / dr["tot"]) * 100.0, 1) if dr["tot"] > 0 else None
@@ -530,17 +545,18 @@ def _aggregate_teams(
             if cnt == 0:
                 return {"gp": 0, "wins": 0, "losses": 0, "ortg": None, "drtg": None, "net_rtg": None, "efg_pct": None, "fg3_pct": None}
             sw = sum(1 for r in sub if r.get("won"))
-            s_pf = sum(r.get("pts_for", 0) for r in sub)
-            s_pa = sum(r.get("pts_against", 0) for r in sub)
-            s_po = sum(float(r.get("possessions", 0) or 0) for r in sub)
-            s_opps = [opp_by_game[(r["game_id"], r.get("opponent_id"))] for r in sub if (r["game_id"], r.get("opponent_id")) in opp_by_game]
+            sub_r = [r for r in sub if not r.get("incomplete_box")] or sub
+            s_pf = sum(r.get("pts_for", 0) for r in sub_r)
+            s_pa = sum(r.get("pts_against", 0) for r in sub_r)
+            s_po = sum(float(r.get("possessions", 0) or 0) for r in sub_r)
+            s_opps = [opp_by_game[(r["game_id"], r.get("opponent_id"))] for r in sub_r if (r["game_id"], r.get("opponent_id")) in opp_by_game]
             s_pd = sum(float(o.get("possessions", 0) or 0) for o in s_opps) if s_opps else s_po
             s_o = round((s_pf / max(1.0, s_po)) * 100.0, 1)
             s_d = round((s_pa / max(1.0, s_pd)) * 100.0, 1)
-            s_fg2m = sum(r.get("fg2_made", 0) for r in sub)
-            s_fg2a = sum(r.get("fg2_att", 0) for r in sub)
-            s_fg3m = sum(r.get("fg3_made", 0) for r in sub)
-            s_fg3a = sum(r.get("fg3_att", 0) for r in sub)
+            s_fg2m = sum(r.get("fg2_made", 0) for r in sub_r)
+            s_fg2a = sum(r.get("fg2_att", 0) for r in sub_r)
+            s_fg3m = sum(r.get("fg3_made", 0) for r in sub_r)
+            s_fg3a = sum(r.get("fg3_att", 0) for r in sub_r)
             s_fga = s_fg2a + s_fg3a
             return {
                 "gp": cnt,
@@ -565,8 +581,8 @@ def _aggregate_teams(
             "gp": n,
             "wins": wins,
             "losses": n - wins,
-            "ppg": round(tot_pts_for / n, 1),
-            "oppg": round(tot_pts_ag / n, 1),
+            "ppg": round(tot_pts_for_all / n, 1),
+            "oppg": round(tot_pts_ag_all / n, 1),
             "pace": pace_w,
             "ortg": ortg_w,
             "drtg": drtg_w,
@@ -729,9 +745,8 @@ def _aggregate_players(
     shots: list[dict[str, Any]] | None = None,
     assist_links: list[dict[str, Any]] | None = None,
     teams_summary: list[dict[str, Any]] | None = None,
-    skip_sim_map: bool = False,
     players_meta: dict[int, dict[str, Any]] | None = None,
-) -> tuple[list[dict[str, Any]], dict[str, list[dict[str, Any]]]]:
+) -> list[dict[str, Any]]:
     grouped: dict[int, list[dict[str, Any]]] = defaultdict(list)
     for row in player_stats:
         if row.get("seconds_played", 0) > 0:
@@ -834,13 +849,14 @@ def _aggregate_players(
         usg_val = w_avg("usg_pct", 100.0)
         ppt3_val = round((3.0 * fg3_m / fg3_a), 2) if fg3_a > 0 else 0.0
         archetype = classify_player_archetype(pos_group, usg_val, ast_pct_val, ppt3_val, fg3_share, reb_40_val, ppg_val)
-        tctx = team_ctx.get(rows[0]["team_id"], {"team_pace": 72.0, "team_ast_fg_pct": 55.0})
+        sorted_by_date = sorted(rows, key=lambda r: str(r.get("game_date") or ""), reverse=True)
+        latest_row = sorted_by_date[0]
+        tctx = team_ctx.get(latest_row["team_id"], {"team_pace": 72.0, "team_ast_fg_pct": 55.0})
 
         top_rows = [r for r in rows if r.get("opponent_id") in top_team_ids]
         rest_rows = [r for r in rows if r.get("opponent_id") is not None and r.get("opponent_id") not in top_team_ids]
         home_rows = [r for r in rows if r.get("is_home") is True]
         away_rows = [r for r in rows if r.get("is_home") is False]
-        sorted_by_date = sorted(rows, key=lambda r: str(r.get("game_date") or ""), reverse=True)
         last5_rows = sorted_by_date[:5]
 
         sp_top = _split_agg(top_rows)
@@ -864,9 +880,9 @@ def _aggregate_players(
 
         summary.append({
             "player_id": pid,
-            "full_name": rows[0]["full_name"],
-            "team_id": rows[0]["team_id"],
-            "team_name": rows[0]["team_name"],
+            "full_name": latest_row["full_name"],
+            "team_id": latest_row["team_id"],
+            "team_name": latest_row["team_name"],
             "gp": n,
             "mpg": mpg,
             "tot_min": round(tot_sec / 60.0, 1),
@@ -984,23 +1000,11 @@ def _aggregate_players(
         ],
     )
     summary.sort(key=lambda x: x["game_score"], reverse=True)
-
-    sim_map: dict[str, list[dict[str, Any]]] = {}
-    if not skip_sim_map:
-        df_p = pd.DataFrame(summary)
-        if not df_p.empty:
-            for pid in df_p["player_id"].tolist():
-                sim_df = find_similar_players(df_p, int(pid), top_n=5, same_role=True, same_position=True)
-                if len(sim_df) < 3:
-                    sim_df = find_similar_players(df_p, int(pid), top_n=5, same_role=False, same_position=True)
-                if not sim_df.empty:
-                    sim_map[str(int(pid))] = sim_df[
-                        ["player_id", "full_name", "team_name", "position_group", "player_archetype", "role_tier", "mpg", "ppg", "avg_ts_pct", "avg_usg_pct", "avg_ppt2", "avg_ppt3", "avg_pptc", "avg_ast_pct", "reb_per_40", "similarity_pct"]
-                    ].to_dict("records")
-    return summary, sim_map
+    return summary
 
 
 def _classify_game_phases(games_meta: list[dict[str, Any]], league_key: str = "federal") -> dict[str, str]:
+    playoff_start = str(LEAGUE_SEASON_CONFIG.get(league_key, {}).get("playoff_start") or "2099-01-01")
     phases: dict[str, str] = {}
     for g in games_meta:
         gid = g.get("id")
@@ -1013,12 +1017,7 @@ def _classify_game_phases(games_meta: list[dict[str, Any]], league_key: str = "f
             phases[gid] = "REGULAR"
         else:
             d = str(g.get("game_date") or "")[:10]
-            if league_key == "federal":
-                # Liga Federal 2026: Fase Regular Feb-May, Playoffs desde Junio 2026
-                phases[gid] = "PLAYOFF" if d >= "2026-06-01" else "REGULAR"
-            else:
-                # LNB / Liga Argentina (temporada AdC Oct-May): Oct-Abr es Fase Regular
-                phases[gid] = "PLAYOFF" if d >= "2027-05-01" else "REGULAR"
+            phases[gid] = "PLAYOFF" if d >= playoff_start else "REGULAR"
     return phases
 
 
@@ -1032,19 +1031,17 @@ def _build_phase_bundle(
     team_confs: dict[int, str],
     team_logos: dict[int, str],
     players_meta: dict[int, dict[str, Any]],
-    skip_sim_map: bool = False,
 ) -> dict[str, Any]:
     teams_summary, pbp_insights = _aggregate_teams(team_stats, deep_metrics, shots)
     for t in teams_summary:
         t["conference"] = team_confs.get(t["team_id"], "Sin Zona")
         t["logo_url"] = team_logos.get(t["team_id"], "")
 
-    players_summary, sim_map = _aggregate_players(
+    players_summary = _aggregate_players(
         player_stats,
         shots=shots,
         assist_links=pbp_insights.get("assist_links"),
         teams_summary=teams_summary,
-        skip_sim_map=skip_sim_map,
         players_meta=players_meta,
     )
     for p in players_summary:
@@ -1186,7 +1183,6 @@ def _build_phase_bundle(
         "assist_links": pbp_insights["assist_links"],
         "shot_synergy": pbp_insights["shot_synergy"],
         "players_summary": players_summary,
-        "sim_map": sim_map,
         "lineups_summary": lineups_summary,
         "on_off_rows": on_off_rows,
         "rotations_by_team": rotations_by_team,
@@ -1435,6 +1431,9 @@ def _build_league_payload(data_dir: Path, league_key: str, league_label: str, le
 
     bundle_all = _build_phase_bundle(team_stats, player_stats, shots, stints, deep_metrics, teams, team_confs, team_logos, players_meta)
 
+    playoff_games_count = len({t["game_id"] for t in team_stats if t["phase"] == "PLAYOFF"})
+    regular_games_count = len({t["game_id"] for t in team_stats if t["phase"] == "REGULAR"})
+
     def _filter_phase(ph: str) -> dict[str, Any]:
         ts_f = [t for t in team_stats if t["phase"] == ph]
         ps_f = [p for p in player_stats if p["phase"] == ph]
@@ -1443,8 +1442,11 @@ def _build_league_payload(data_dir: Path, league_key: str, league_label: str, le
         dm_f = [d for d in deep_metrics if game_phases.get(d.get("game_id"), "REGULAR") == ph]
         return _build_phase_bundle(ts_f, ps_f, sh_f, st_f, dm_f, teams, team_confs, team_logos, players_meta)
 
-    bundle_reg = _filter_phase("REGULAR")
-    bundle_po = _filter_phase("PLAYOFF")
+    # Evitar duplicar el bundle completo de Fase Regular o Playoffs vacíos cuando aún no hay Playoffs
+    phases_out: dict[str, Any] = {}
+    if playoff_games_count > 0:
+        phases_out["REGULAR"] = _filter_phase("REGULAR")
+        phases_out["PLAYOFF"] = _filter_phase("PLAYOFF")
 
     # Filtro especial: partidos jugados frente a rivales del Top 25% (por Net Rating)
     all_ts_sorted = bundle_all["teams_summary"]
@@ -1456,30 +1458,18 @@ def _build_league_payload(data_dir: Path, league_key: str, league_label: str, le
     st_top = [s for s in stints if game_opponents.get((s.get("game_id"), s.get("team_id"))) in top_team_ids]
     top_game_ids = {t["game_id"] for t in ts_top}
     dm_top = [d for d in deep_metrics if d.get("game_id") in top_game_ids]
-    bundle_top25 = _build_phase_bundle(ts_top, ps_top, sh_top, st_top, dm_top, teams, team_confs, team_logos, players_meta, skip_sim_map=True)
+    bundle_top25 = _build_phase_bundle(ts_top, ps_top, sh_top, st_top, dm_top, teams, team_confs, team_logos, players_meta)
     # Conservar q_splits del conjunto completo en los jugadores de TOP25 para mostrarlo en la ficha
     full_q_map = {p["player_id"]: p.get("q_splits") for p in bundle_all["players_summary"]}
     for p in bundle_top25["players_summary"]:
         p["q_splits"] = full_q_map.get(p["player_id"], p.get("q_splits"))
+    phases_out["TOP25"] = bundle_top25
 
-    po_team_map = {t["team_id"]: t for t in bundle_po["teams_summary"]}
-    for t in bundle_all["teams_summary"]:
-        po = po_team_map.get(t["team_id"])
-        t["po_gp"] = po["gp"] if po else 0
-        t["po_wins"] = po["wins"] if po else 0
-        t["po_losses"] = po["losses"] if po else 0
-        t["po_net_rtg"] = po["net_rtg"] if po else None
-
-    po_player_map = {p["player_id"]: p for p in bundle_po["players_summary"]}
     for p in bundle_all["players_summary"]:
         p["league"] = league_label
         p["league_key"] = league_key
-        po = po_player_map.get(p["player_id"])
-        p["po_gp"] = po["gp"] if po else 0
-        p["po_ppg"] = po["ppg"] if po else None
-        p["po_ts_pct"] = po["avg_ts_pct"] if po else None
 
-    for b in (bundle_reg, bundle_po, bundle_top25):
+    for b in phases_out.values():
         for p in b["players_summary"]:
             p["league"] = league_label
             p["league_key"] = league_key
@@ -1532,6 +1522,8 @@ def _build_league_payload(data_dir: Path, league_key: str, league_label: str, le
         qm = q_by_gid.get(gid, {})
         hq = [int(qm.get(str(hid), {}).get(str(q), {}).get("pts_for", 0)) for q in (1, 2, 3, 4)] if str(hid) in qm else []
         aq = [int(qm.get(str(aid), {}).get(str(q), {}).get("pts_for", 0)) for q in (1, 2, 3, 4)] if str(aid) in qm else []
+        is_incomp = bool(hts.get("incomplete_box") or ats.get("incomplete_box"))
+        g_min = int(hts.get("game_minutes") or ats.get("game_minutes") or 40)
         game_boxscores[gid] = {
             "d": _format_date_es(g.get("game_date")),
             "iso": str(g.get("game_date") or "")[:10],
@@ -1539,6 +1531,7 @@ def _build_league_payload(data_dir: Path, league_key: str, league_label: str, le
             "a": int(aid),
             "hs": int(g.get("home_score") or hts.get("pts_for") or 0),
             "as": int(g.get("away_score") or ats.get("pts_for") or 0),
+            "gm": g_min,
             "hq": hq,
             "aq": aq,
             "hff": [
@@ -1548,7 +1541,7 @@ def _build_league_payload(data_dir: Path, league_key: str, league_label: str, le
                 round(float(hts.get("orb_pct", 0)), 1),
                 round(float(hts.get("ftr", 0)), 2),
                 round(float(hts.get("pace", 0)), 1),
-            ] if hts else [],
+            ] if (hts and not is_incomp) else [],
             "aff": [
                 round(float(ats.get("ortg", 0)), 1),
                 round(float(ats.get("efg_pct", 0)), 1),
@@ -1556,15 +1549,16 @@ def _build_league_payload(data_dir: Path, league_key: str, league_label: str, le
                 round(float(ats.get("orb_pct", 0)), 1),
                 round(float(ats.get("ftr", 0)), 2),
                 round(float(ats.get("pace", 0)), 1),
-            ] if ats else [],
+            ] if (ats and not is_incomp) else [],
             "hb": h_box,
             "ab": a_box,
         }
+        if is_incomp:
+            game_boxscores[gid]["incomp"] = 1
 
     played_dates = [str(g.get("game_date") or "")[:10] for g in games_meta if g.get("home_score") is not None and g.get("game_date")]
     last_game_iso = max(played_dates) if played_dates else ""
-    now_dt = datetime.now()
-    updated_es = f"{now_dt.day:02d}-{MONTHS_ES[now_dt.month]} · {now_dt.strftime('%H:%M')}"
+    last_game_fmt = _format_date_es(last_game_iso) if last_game_iso else ""
 
     return {
         "meta": {
@@ -1576,12 +1570,12 @@ def _build_league_payload(data_dir: Path, league_key: str, league_label: str, le
             "zones_count": len(zones_list),
             "has_zones": len(zones_list) > 1,
             "games_count": len({t["game_id"] for t in team_stats}),
-            "regular_games_count": len({t["game_id"] for t in team_stats if t["phase"] == "REGULAR"}),
-            "playoff_games_count": len({t["game_id"] for t in team_stats if t["phase"] == "PLAYOFF"}),
+            "regular_games_count": regular_games_count,
+            "playoff_games_count": playoff_games_count,
             "stints_count": len(stints),
             "shots_count": len(shots),
-            "last_updated": updated_es,
-            "last_game_date": _format_date_es(last_game_iso) if last_game_iso else "",
+            "last_updated": last_game_fmt,
+            "last_game_date": last_game_fmt,
         },
         "shots_compact": shots_compact,
         "shots_lookups": shots_lookups,
@@ -1589,11 +1583,7 @@ def _build_league_payload(data_dir: Path, league_key: str, league_label: str, le
         "team_games": team_games,
         "upcoming_games": upcoming_games,
         **bundle_all,
-        "phases": {
-            "REGULAR": bundle_reg,
-            "PLAYOFF": bundle_po,
-            "TOP25": bundle_top25,
-        },
+        "phases": phases_out,
     }
 
 
@@ -1613,13 +1603,21 @@ def _write_split_data_bundles(datasets: dict[str, Any], data_dir: Path) -> dict[
         )
 
         phase_urls: dict[str, str] = {}
-        for ph, ph_data in phases.items():
+        for ph in ("REGULAR", "PLAYOFF", "TOP25"):
             ph_file = data_dir / f"{key}_phase_{ph}.json"
-            ph_file.write_text(
-                json.dumps(_sanitize_for_json(ph_data), ensure_ascii=False, allow_nan=False, separators=(",", ":")),
-                encoding="utf-8",
-            )
-            phase_urls[ph] = f"data/{key}_phase_{ph}.json"
+            if ph in phases:
+                ph_file.write_text(
+                    json.dumps(_sanitize_for_json(phases[ph]), ensure_ascii=False, allow_nan=False, separators=(",", ":")),
+                    encoding="utf-8",
+                )
+                phase_urls[ph] = f"data/{key}_phase_{ph}.json"
+            else:
+                if ph_file.exists():
+                    ph_file.unlink()
+                if ph == "REGULAR":
+                    phase_urls[ph] = "__BASE__"
+                elif ph == "PLAYOFF":
+                    phase_urls[ph] = "__EMPTY__"
 
         manifest[key] = {
             "meta": _sanitize_for_json(ds.get("meta") or {}),
@@ -1678,11 +1676,16 @@ def build_talar_analytics_html(
     out.parent.mkdir(parents=True, exist_ok=True)
     data_out_dir = out.parent / "data"
 
-    logo_fed_uri = _encode_asset_uri("logo_federal.png")
-    logo_arg_uri = _encode_asset_uri("logo_argentina.png")
-    logo_lnb_uri = _encode_asset_uri("logo_lnb.png")
-    logo_ldd_uri = _encode_asset_uri("logo_desarrollo.png") or logo_lnb_uri
-    logo_talar_uri = _encode_asset_uri("logo_el_talar.jpg")
+    def _asset_ref(filename: str) -> str:
+        if single_file:
+            return _encode_asset_uri(filename)
+        return f"assets/{filename}" if (ASSETS_DIR / filename).exists() else ""
+
+    logo_fed_uri = _asset_ref("logo_federal.png")
+    logo_arg_uri = _asset_ref("logo_argentina.png")
+    logo_lnb_uri = _asset_ref("logo_lnb.png")
+    logo_ldd_uri = _asset_ref("logo_desarrollo.png") or logo_lnb_uri
+    logo_talar_uri = _asset_ref("logo_el_talar.jpg")
     favicon_svg = (
         "data:image/svg+xml,"
         "%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E"
@@ -1730,7 +1733,7 @@ def build_talar_analytics_html(
                 lnb_dir,
                 "lnb",
                 "La Liga Nacional",
-                "Asociación de Clubes (AdC) · Temporada 2026",
+                f"Asociación de Clubes (AdC) · {LEAGUE_SEASON_CONFIG['lnb']['season_label']}",
                 logo_lnb_uri,
             )
         la_dir = BASE_DIR / "data_la"
@@ -1739,7 +1742,7 @@ def build_talar_analytics_html(
                 la_dir,
                 "argentina",
                 "La Liga Argentina",
-                "Asociación de Clubes (AdC) · Temporada 2026",
+                f"Asociación de Clubes (AdC) · {LEAGUE_SEASON_CONFIG['argentina']['season_label']}",
                 logo_arg_uri,
             )
         ldd_dir = BASE_DIR / "data_ldd"
@@ -1748,14 +1751,14 @@ def build_talar_analytics_html(
                 ldd_dir,
                 "desarrollo",
                 "Liga de Desarrollo",
-                "Liga Próximo (AdC) · Temporada 2026",
+                f"Liga Próximo (AdC) · {LEAGUE_SEASON_CONFIG['desarrollo']['season_label']}",
                 logo_ldd_uri,
             )
         datasets["federal"] = _build_league_payload(
             DATA_DIR,
             "federal",
             "La Liga Federal",
-            "Confederación Argentina de Básquetbol (CAB) · Temporada 2026",
+            f"Confederación Argentina de Básquetbol (CAB) · {LEAGUE_SEASON_CONFIG['federal']['season_label']}",
             logo_fed_uri,
         )
 
@@ -1785,6 +1788,14 @@ def build_talar_analytics_html(
 
     css_text = (WEB_DIR / "styles.css").read_text(encoding="utf-8")
     js_text = (WEB_DIR / "app.js").read_text(encoding="utf-8")
+    css_v = hashlib.sha256(css_text.encode("utf-8")).hexdigest()[:10]
+    js_v = hashlib.sha256(js_text.encode("utf-8")).hexdigest()[:10]
+    style_tag = f"<style>{css_text}</style>" if single_file else f'<link rel="stylesheet" href="web/styles.css?v={css_v}" />'
+    app_script_tag = (
+        f"<script>\n    const LEAGUE_MANIFEST = {manifest_json};\n    const DATASETS = {datasets_json};\n    let DATA = DATASETS.federal || DATASETS.argentina || DATASETS.lnb || {{}};\n    {js_text}\n  </script>"
+        if single_file
+        else f'<script>\n    const LEAGUE_MANIFEST = {manifest_json};\n    const DATASETS = {datasets_json};\n    let DATA = DATASETS.federal || DATASETS.argentina || DATASETS.lnb || {{}};\n  </script>\n  <script src="web/app.js?v={js_v}"></script>'
+    )
 
     html = f"""<!DOCTYPE html>
 <html lang="es">
@@ -1793,7 +1804,7 @@ def build_talar_analytics_html(
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Talar Analytics · Plataforma de Inteligencia en Básquet</title>
   <link rel="icon" type="image/svg+xml" href="{favicon_svg}" />
-  <style>{css_text}</style>
+  {style_tag}
 </head>
 <body>
   <!-- ========== PANTALLA DE ACCESO CON CONTRASEÑA (WEBGL 4K 3D BASKETBALL) ========== -->
@@ -2758,12 +2769,7 @@ def build_talar_analytics_html(
     </div>
   </div>
 
-  <script>
-    const LEAGUE_MANIFEST = {manifest_json};
-    const DATASETS = {datasets_json};
-    let DATA = DATASETS.federal || DATASETS.argentina || DATASETS.lnb || {{}};
-    {js_text}
-  </script>
+  {app_script_tag}
 </body>
 </html>"""
 

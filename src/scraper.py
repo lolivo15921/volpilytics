@@ -14,7 +14,7 @@ from urllib.parse import urljoin
 import httpx
 from bs4 import BeautifulSoup
 
-from src.config import BASE_URL, DEFAULT_HEADERS, FIXTURE_URL, TEAM_STATS_URL, TRACKED_TEAM_NAMES
+from src.config import BASE_URL, DEFAULT_HEADERS, FIXTURE_URL, LEAGUE_SEASON_CONFIG, TEAM_STATS_URL, TRACKED_TEAM_NAMES
 
 
 @dataclass
@@ -101,12 +101,16 @@ class LigaFederalScraper:
 
     def fetch_fixture(
         self,
-        fecha_ini: str = "2026-01-01",
-        fecha_fin: str = "2027-12-31",
-        comp_cat_id: int = 5117,
+        fecha_ini: str | None = None,
+        fecha_fin: str | None = None,
+        comp_cat_id: int | None = None,
         only_tracked: bool = True,
     ) -> list[FixtureMatch]:
-        """Extrae el fixture oficial vía endpoint CargarFixture y filtra los 20 equipos."""
+        """Extrae el fixture oficial vía endpoint CargarFixture respetando el rango de temporada configurado."""
+        fed_cfg = LEAGUE_SEASON_CONFIG["federal"]
+        fecha_ini = fecha_ini or str(fed_cfg["season_start"])
+        fecha_fin = fecha_fin or str(fed_cfg["season_end"])
+        comp_cat_id = int(comp_cat_id if comp_cat_id is not None else fed_cfg["comp_cat_id"])
         soup = self._get_soup(
             FIXTURE_URL,
             params={
@@ -173,8 +177,10 @@ class LigaFederalScraper:
             )
         return matches
 
-    def fetch_team_conferences(self, fase_id: int = 18129) -> dict[int, dict[str, str]]:
+    def fetch_team_conferences(self, fase_id: int | None = None) -> dict[int, dict[str, str]]:
         """Extrae el mapa oficial team_id -> conferencia/zona desde tabla-posiciones."""
+        if fase_id is None:
+            fase_id = int(LEAGUE_SEASON_CONFIG["federal"]["fase_id"])
         resp = self.client.get(f"{BASE_URL}/api/clasificacion/{fase_id}/grupos")
         resp.raise_for_status()
         grupos = resp.json()
@@ -266,11 +272,15 @@ class LigaFederalScraper:
 
             # Normalización a media cancha (ataque hacia el aro izquierdo X≈5.6%, Y=50%)
             if raw_x > 50.0:
-                hc_x = round(100.0 - raw_x, 3)
-                hc_y = round(100.0 - raw_y, 3)
+                hc_x: float | None = round(100.0 - raw_x, 3)
+                hc_y: float | None = round(100.0 - raw_y, 3)
             else:
                 hc_x = round(raw_x, 3)
                 hc_y = round(raw_y, 3)
+
+            # Descartar coordenadas corruptas fuera de cancha (se conserva zone_code para el conteo por zona)
+            if not (0.0 <= hc_x <= 50.0 and 0.0 <= hc_y <= 100.0):
+                hc_x, hc_y = None, None
 
             comp_id = s.get("componente_id")
             player_id = int(comp_id) if comp_id and str(comp_id).isdigit() else None

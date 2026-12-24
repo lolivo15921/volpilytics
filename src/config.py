@@ -5,6 +5,7 @@ from __future__ import annotations
 import os
 from dataclasses import dataclass
 from pathlib import Path
+from typing import Any
 from dotenv import load_dotenv
 
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -64,5 +65,36 @@ TRACKED_TEAM_NAMES: set[str] = {t.name.upper() for t in TRACKED_TEAMS}
 
 SUPABASE_URL = os.getenv("SUPABASE_URL", "")
 SUPABASE_SERVICE_KEY = os.getenv("SUPABASE_SERVICE_KEY", "")
-SEASON_NAME = os.getenv("SEASON_NAME", "Liga Federal 2027")
+SEASON_NAME = os.getenv("SEASON_NAME", "Liga Federal 2026")
 PREMATCH_HOURS_AHEAD = int(os.getenv("PREMATCH_HOURS_AHEAD", "48"))
+
+# Configuración centralizada por torneo: evita mezclar temporadas y elimina fechas hardcodeadas.
+# Al abrir una nueva campaña, solo se actualiza este bloque (o las variables de entorno).
+LEAGUE_SEASON_CONFIG: dict[str, dict[str, Any]] = {
+    "lnb": {
+        "season_start": os.getenv("LNB_SEASON_START", "2026-09-01"),
+        "season_end": os.getenv("LNB_SEASON_END", "2027-07-31"),
+        "playoff_start": os.getenv("LNB_PLAYOFF_START", "2027-05-01"),
+        "season_label": os.getenv("LNB_SEASON_LABEL", "Temporada 2026/27"),
+    },
+    "argentina": {
+        "season_start": os.getenv("LA_SEASON_START", "2026-09-01"),
+        "season_end": os.getenv("LA_SEASON_END", "2027-07-31"),
+        "playoff_start": os.getenv("LA_PLAYOFF_START", "2027-05-01"),
+        "season_label": os.getenv("LA_SEASON_LABEL", "Temporada 2026/27"),
+    },
+    "desarrollo": {
+        "season_start": os.getenv("LDD_SEASON_START", "2026-09-01"),
+        "season_end": os.getenv("LDD_SEASON_END", "2027-07-31"),
+        "playoff_start": os.getenv("LDD_PLAYOFF_START", "2027-05-01"),
+        "season_label": os.getenv("LDD_SEASON_LABEL", "Temporada 2026/27"),
+    },
+    "federal": {
+        "season_start": os.getenv("FEDERAL_SEASON_START", "2026-01-15"),
+        "season_end": os.getenv("FEDERAL_SEASON_END", "2026-12-31"),
+        "playoff_start": os.getenv("FEDERAL_PLAYOFF_START", "2026-06-01"),
+        "season_label": os.getenv("FEDERAL_SEASON_LABEL", "Temporada 2026"),
+        "comp_cat_id": int(os.getenv("FEDERAL_COMP_CAT_ID", "5117")),
+        "fase_id": int(os.getenv("FEDERAL_FASE_ID", "18129")),
+    },
+}

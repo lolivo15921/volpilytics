@@ -187,8 +187,9 @@ def map_shot_zone_geo(
     if not zone_code:
         return "Pintura"
     up = zone_code.upper().strip()
+    is_left_hint = ("-IZ" in up or "SUPERIOR" in up) if ("-IZ" in up or "-DE" in up or "SUPERIOR" in up or "INFERIOR" in up) else (y < 50.0)
     if "FRANJA" in up:
-        return "3P Esquina Izq" if y < 50.0 else "3P Esquina Der"
+        return "3P Esquina Izq" if is_left_hint else "3P Esquina Der"
     base = up.split("-")[0]
     if base == "Z1":
         return "Aro / Restringido"
@@ -199,7 +200,7 @@ def map_shot_zone_geo(
     if base in ("Z8", "Z9"):
         return "Media Dist. Izq"
     if base == "Z7":
-        return "Media Dist. Izq" if y < 50.0 else "Media Dist. Der"
+        return "Media Dist. Izq" if is_left_hint else "Media Dist. Der"
     if base == "Z10":
         return "3P Esquina Der"
     if base == "Z14":

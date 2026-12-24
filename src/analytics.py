@@ -16,8 +16,22 @@ def estimate_possessions(fga: float, fta: float, orb: float, tov: float) -> floa
     return max(0.0, float(fga) + 0.44 * float(fta) - float(orb) + float(tov))
 
 
-def compute_team_advanced_metrics(team: dict[str, Any], opp: dict[str, Any], minutes: float = 40.0) -> dict[str, Any]:
-    """Calcula Pace, ORtg, DRtg, Net Rating y Four Factors para un equipo en un partido."""
+def infer_game_minutes(team_seconds: float, opp_seconds: float = 0.0) -> float:
+    """Infiere la duración real FIBA del partido (40, 45, 50...) evitando distorsión por prórrogas o boxscores incompletos."""
+    best_sec = max(float(team_seconds or 0.0), float(opp_seconds or 0.0))
+    if best_sec <= 0.0:
+        return 40.0
+    raw_min = best_sec / 300.0  # 5 jugadores * 60 seg
+    if raw_min <= 42.5:
+        return 40.0
+    ot_periods = max(0, int(round((raw_min - 40.0) / 5.0)))
+    return float(min(70, 40 + 5 * ot_periods))
+
+
+def compute_team_advanced_metrics(team: dict[str, Any], opp: dict[str, Any], minutes: float | None = None) -> dict[str, Any]:
+    """Calcula Pace (ajustado por prórrogas), ORtg, DRtg, Net Rating y Four Factors para un equipo en un partido."""
+    if minutes is None or minutes <= 0:
+        minutes = infer_game_minutes(team.get("total_seconds", 0), opp.get("total_seconds", 0))
     fga = team["fg2_att"] + team["fg3_att"]
     fgm = team["fg2_made"] + team["fg3_made"]
     opp_fga = opp["fg2_att"] + opp["fg3_att"]
