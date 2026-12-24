@@ -2438,14 +2438,39 @@ def build_talar_analytics_html(
               <div class="sim-ctrl-block">
                 <div class="sim-ctrl-label">1. Jugador Referencia</div>
                 <div class="ac-wrap" style="width:100%">
-                  <input id="simSearchInput" class="pro-input" style="width:100%" type="text" placeholder="Escribí un jugador o club..." autocomplete="off" oninput="onSimSearchInput()" onfocus="onSimSearchInput()" />
+                  <input id="simSearchInput" class="pro-input" style="width:100%" type="text" placeholder="Escribí un jugador o club (cualquier liga cargada)..." autocomplete="off" oninput="onSimSearchInput()" onfocus="onSimSearchInput()" />
                   <div id="simSuggestions" class="ac-list"></div>
                 </div>
                 <div id="simTargetMiniCard" class="sim-target-mini"></div>
+
+                <div style="margin-top:10px">
+                  <div style="font-size:0.71rem;font-weight:700;color:var(--text-secondary);margin-bottom:5px">Buscar candidatos en:</div>
+                  <div id="simLeagueChips" class="sim-league-chips"></div>
+                </div>
+
                 <div class="sim-checks-row">
-                  <label><input type="checkbox" id="simCrossLeague" onchange="renderSimExplorer()" /> Todas las ligas</label>
                   <label><input type="checkbox" id="simSamePos" checked onchange="renderSimExplorer()" /> Misma Posición</label>
-                  <label><input type="checkbox" id="simSameRole" checked onchange="renderSimExplorer()" /> Mismo Rol</label>
+                  <label><input type="checkbox" id="simSameRole" onchange="renderSimExplorer()" /> Mismo Rol</label>
+                  <label title="Oculta jugadores del mismo club que la referencia"><input type="checkbox" id="simExcludeTeam" onchange="renderSimExplorer()" /> Otro club</label>
+                </div>
+
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:9px">
+                  <div>
+                    <label style="display:block;font-size:0.69rem;font-weight:700;color:var(--text-muted);margin-bottom:3px">Mín. Min/PJ</label>
+                    <select id="simMinMpg" class="pro-select" style="width:100%;font-size:0.76rem;padding:5px 8px" onchange="renderSimExplorer()">
+                      <option value="8">≥ 8 min/PJ</option>
+                      <option value="12" selected>≥ 12 min/PJ</option>
+                      <option value="18">≥ 18 min/PJ</option>
+                      <option value="24">≥ 24 min/PJ</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label style="display:block;font-size:0.69rem;font-weight:700;color:var(--text-muted);margin-bottom:3px" title="Intra-liga compara el nivel relativo de cada jugador dentro de su propio torneo; Bruto compara números absolutos">Escala Multi-Liga</label>
+                    <select id="simNormMode" class="pro-select" style="width:100%;font-size:0.76rem;padding:5px 8px" onchange="renderSimExplorer()">
+                      <option value="INTRA" selected>Relativa a su liga</option>
+                      <option value="RAW">Números brutos</option>
+                    </select>
+                  </div>
                 </div>
               </div>
 
@@ -2463,7 +2488,7 @@ def build_talar_analytics_html(
 
               <div class="sim-ctrl-block" style="border-bottom:none;padding-bottom:0;margin-bottom:0">
                 <div class="sim-ctrl-label">3. Similar a la referencia, pero con…</div>
-                <p style="margin:0 0 8px;font-size:0.73rem;color:var(--text-muted)">Mové hacia la derecha para pedir <strong>más</strong> de ese rasgo (o izquierda para menos)</p>
+                <p style="margin:0 0 8px;font-size:0.73rem;color:var(--text-muted)">Hacia la derecha pide <strong>más</strong> (superar el objetivo no penaliza); hacia la izquierda pide menos</p>
                 <div id="simTraitSliders"></div>
                 <label class="sim-strict-toggle">
                   <input type="checkbox" id="simStrictMode" onchange="renderSimExplorer()" />
@@ -2479,7 +2504,7 @@ def build_talar_analytics_html(
                 <div class="card-header" style="margin-bottom:10px">
                   <div>
                     <h3 class="card-title">Resultados Ordenados por Coincidencia Dinámica</h3>
-                    <p class="card-desc">Los chips en verde/rojo muestran cuánto supera o queda por debajo del jugador referencia en los rasgos que ajustaste · Clic para abrir ficha</p>
+                    <p class="card-desc">Incluye desglose por pilares, coincidencia/diferencia principal y chips de delta respecto a la referencia · Clic para abrir ficha</p>
                   </div>
                 </div>
                 <div id="simExplorerBox"></div>
@@ -2491,18 +2516,22 @@ def build_talar_analytics_html(
         <!-- SUB-TAB 3: SIMULADOR DE ENCAJE (FIT ANALYZER) -->
         <div id="playersFitWrap" style="display:none">
           <div class="card">
-            <div class="card-header" style="margin-bottom:0">
+            <div class="card-header" style="margin-bottom:0;gap:12px">
               <div>
-                <h3 class="card-title">Simulador de Encaje en un Equipo (Fit Analyzer)</h3>
-                <p class="card-desc">Elegí un equipo destino y un jugador candidato para medir qué déficits cubre, si encaja en zonas frías de la cancha y con quién se superpone en el plantel</p>
+                <h3 class="card-title">Simulador de Encaje en un Equipo (Fit Analyzer v2)</h3>
+                <p class="card-desc">Evalúa cobertura de déficits según incumbencia posicional, necesidad de plantel, complemento de uso/recepción, zonas frías y simulación de reemplazo</p>
               </div>
-              <div class="control-group">
-                <label style="font-size:0.77rem;font-weight:600;color:var(--text-secondary)">Equipo Destino:</label>
-                <select id="fitTeamSelect" class="pro-select" onchange="renderFitAnalyzer()"></select>
-                <label style="font-size:0.77rem;display:inline-flex;align-items:center;gap:5px;cursor:pointer">
-                  <input type="checkbox" id="fitCrossLeague" checked onchange="onFitCandidateInput(false)" /> Todas las ligas
+              <div class="control-group" style="flex-wrap:wrap">
+                <label style="font-size:0.75rem;font-weight:700;color:var(--text-secondary)">Club Destino:</label>
+                <select id="fitTeamSelect" class="pro-select" onchange="onFitTeamChange()"></select>
+                <label style="font-size:0.75rem;font-weight:700;color:var(--text-secondary)">Modo:</label>
+                <select id="fitSwapSelect" class="pro-select" style="max-width:225px" onchange="onFitSwapChange()" title="Simulá sumar un refuerzo al plantel o reemplazar a un jugador saliente">
+                  <option value="">+ Refuerzo adicional</option>
+                </select>
+                <label style="font-size:0.75rem;display:inline-flex;align-items:center;gap:5px;cursor:pointer">
+                  <input type="checkbox" id="fitCrossLeague" checked onchange="onFitCandidateInput(false); renderFitAnalyzer()" /> 4 ligas
                 </label>
-                <div class="ac-wrap" style="min-width:290px">
+                <div class="ac-wrap" style="min-width:265px">
                   <input id="fitPlayerInput" class="pro-input" style="width:100%" type="text" placeholder="Buscar candidato (jugador o club)..." autocomplete="off" oninput="onFitCandidateInput(true)" onfocus="onFitCandidateInput(true)" />
                   <div id="fitPlayerSugg" class="ac-list"></div>
                 </div>

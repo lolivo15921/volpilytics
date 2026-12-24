@@ -671,10 +671,15 @@ const state = {
   pctSameRole: true,
   pctSamePos: true,
   simTargetPid: null,
-  simWeights: { creation: 35, efficiency: 25, shooting: 25, defense: 15 },
-  simTraits: { ppg: 0, apg: 0, avg_ts_pct: 0, fg3_rate: 0, reb_per_40: 0, stocks: 0, avg_tov_pct: 0 },
+  simTargetLeagues: null,
+  simWeights: { creation: 30, efficiency: 20, shooting: 25, defense: 15, physical: 10 },
+  simTraits: { ppg: 0, apg: 0, avg_ts_pct: 0, fg3_rate: 0, assisted_fg3_pct: 0, reb_per_40: 0, stocks: 0, avg_tov_pct: 0, height_cm: 0 },
   fitCandidatePid: null,
   fitCandidateLeague: null,
+  fitSwapPid: null,
+  fitRecPos: 'ALL',
+  fitRecLeague: 'ALL',
+  fitRecRole: 'ALL',
   cmpPlayerAPid: null,
   cmpPlayerBPid: null,
   shotMode: 'ZONES',
@@ -1240,6 +1245,11 @@ async function enterLeague(key) {
   state.rankScope = 'TORNEO';
   state.spotlightPid = null;
   state.simTargetPid = null;
+  state.simTargetLeagues = [key];
+  state.fitSwapPid = null;
+  state.fitRecPos = 'ALL';
+  state.fitRecLeague = 'ALL';
+  state.fitRecRole = 'ALL';
   state.cmpPlayerAPid = null;
   state.cmpPlayerBPid = null;
 
@@ -4006,29 +4016,107 @@ function renderOverviewTeamsTable(ts) {
 
 /* ========== GLOBAL VIEW 3: SCOUTING (TODOS LOS JUGADORES + SIMILITUD DINÁMICA + PERCENTILES) ========== */
 const SIM_PRESETS = {
-  balanced: { creation: 35, efficiency: 25, shooting: 25, defense: 15 },
-  shooter:  { creation: 15, efficiency: 30, shooting: 45, defense: 10 },
-  creator:  { creation: 55, efficiency: 20, shooting: 15, defense: 10 },
-  defender: { creation: 15, efficiency: 20, shooting: 15, defense: 50 },
-  big:      { creation: 15, efficiency: 25, shooting: 20, defense: 40 }
+  balanced: { creation: 30, efficiency: 20, shooting: 25, defense: 15, physical: 10 },
+  shooter:  { creation: 10, efficiency: 25, shooting: 45, defense: 10, physical: 10 },
+  creator:  { creation: 50, efficiency: 20, shooting: 15, defense: 10, physical: 5 },
+  defender: { creation: 10, efficiency: 15, shooting: 15, defense: 45, physical: 15 },
+  big:      { creation: 10, efficiency: 20, shooting: 15, defense: 35, physical: 20 }
 };
 
 const SIM_TRAIT_SPECS = [
-  { col: 'ppg',        label: 'Anotación (Pts/PJ)',       key: 'PPG',   higherBetter: true,  dec: 1, suf: '' },
-  { col: 'apg',        label: 'Asistencias (Ast/PJ)',     key: 'APG',   higherBetter: true,  dec: 1, suf: '' },
-  { col: 'avg_ts_pct', label: 'Eficiencia (TS%)',         key: 'TS',    higherBetter: true,  dec: 1, suf: '%' },
-  { col: 'fg3_rate',   label: 'Volumen de 3P (3PAr)',     key: null,    higherBetter: true,  dec: 1, suf: '%' },
-  { col: 'reb_per_40', label: 'Rebote (Reb/40)',          key: 'Reb40', higherBetter: true,  dec: 1, suf: '' },
-  { col: 'stocks',     label: 'Defensa (Rob + Tap)',      key: 'STOCKS',higherBetter: true,  dec: 1, suf: '' },
-  { col: 'avg_tov_pct',label: 'Cuidado Balón (menos TOV)',key: 'TOV',   higherBetter: false, dec: 1, suf: '%' }
+  { col: 'ppg',              label: 'Anotación (Pts/PJ)',       key: 'PPG',    higherBetter: true,  dec: 1, suf: '' },
+  { col: 'apg',              label: 'Asistencias (Ast/PJ)',     key: 'APG',    higherBetter: true,  dec: 1, suf: '' },
+  { col: 'avg_ts_pct',       label: 'Eficiencia (TS%)',         key: 'TS',     higherBetter: true,  dec: 1, suf: '%' },
+  { col: 'fg3_rate',         label: 'Volumen de 3P (3PAr)',     key: null,     higherBetter: true,  dec: 1, suf: '%' },
+  { col: 'assisted_fg3_pct', label: '3P Catch & Shoot (%Asist)',key: 'Ast3Pct',higherBetter: true,  dec: 0, suf: '%' },
+  { col: 'reb_per_40',       label: 'Rebote (Reb/40)',          key: 'Reb40',  higherBetter: true,  dec: 1, suf: '' },
+  { col: 'stocks',           label: 'Defensa (Rob + Tap)',      key: 'STOCKS', higherBetter: true,  dec: 1, suf: '' },
+  { col: 'avg_tov_pct',      label: 'Cuidado Balón (menos TOV)',key: 'TOV',    higherBetter: false, dec: 1, suf: '%' },
+  { col: 'height_cm',        label: 'Altura (cm)',              key: null,     higherBetter: true,  dec: 0, suf: ' cm' }
 ];
 
 const SIM_WEIGHT_SPECS = [
-  { id: 'creation',   label: 'Rol y Creación (USG, AST%, Absor.)' },
-  { id: 'efficiency', label: 'Eficiencia y Libres (TS%, FTr)' },
-  { id: 'shooting',   label: 'Mapa de Tiro (Zonas y % Asist.)' },
-  { id: 'defense',    label: 'Rebote y Defensa (ORB, DRB, Rob/Tap)' }
+  { id: 'creation',   label: 'Rol y Creación (USG, AST%, Ast/40)' },
+  { id: 'efficiency', label: 'Eficiencia y Libres (TS%, 2P%, 3P%, FTr)' },
+  { id: 'shooting',   label: 'Mapa de Tiro y Recepción (Zonas, 3PAr, C&S)' },
+  { id: 'defense',    label: 'Rebote y Defensa (ORB, DRB, Rob/Tap/Faltas)' },
+  { id: 'physical',   label: 'Altura e Impacto Neto (cm y Net On)' }
 ];
+
+const _LEAGUE_SHORT_NAMES = { lnb: 'LNB', argentina: 'Liga Arg.', desarrollo: 'LDD', federal: 'Federal' };
+const _LEAGUE_TIER_RANK = { lnb: 1, argentina: 2, desarrollo: 2.5, federal: 3 };
+const _leagueMomentsCache = {};
+
+function getLeagueStatMoments(ds, leagueKey, cols) {
+  const lk = leagueKey || (ds && ds.meta && ds.meta.league_key) || state.leagueKey || 'default';
+  if (!_leagueMomentsCache[lk]) _leagueMomentsCache[lk] = {};
+  const cache = _leagueMomentsCache[lk];
+  const base = ((ds && ds.players_summary) || []).filter(p => p.mpg >= 8 && p.gp >= 3);
+  const pool = base.length >= 10 ? base : ((ds && ds.players_summary) || []);
+  cols.forEach(c => {
+    if (cache[c]) return;
+    const vals = pool.map(x => x[c]).filter(v => v !== null && v !== undefined && !Number.isNaN(Number(v))).map(Number);
+    if (vals.length < 3) {
+      cache[c] = { mean: 0, std: 1 };
+      return;
+    }
+    const mean = vals.reduce((a, b) => a + b, 0) / vals.length;
+    const std = Math.sqrt(vals.reduce((a, b) => a + (b - mean) ** 2, 0) / vals.length) || 1;
+    cache[c] = { mean, std };
+  });
+  return cache;
+}
+
+function getSimActiveLeagues() {
+  const allKeys = getManifestKeys();
+  if (!state.simTargetLeagues || !state.simTargetLeagues.length) {
+    state.simTargetLeagues = [state.leagueKey || allKeys[0] || 'federal'];
+  }
+  return state.simTargetLeagues.filter(k => allKeys.includes(k));
+}
+
+function renderSimLeagueChips() {
+  const box = document.getElementById('simLeagueChips');
+  if (!box) return;
+  const allKeys = getManifestKeys();
+  const active = new Set(getSimActiveLeagues());
+  const allSelected = allKeys.every(k => active.has(k));
+  box.innerHTML = [
+    ...allKeys.map(k => `<button type="button" class="sim-lg-chip ${active.has(k) ? 'active' : ''}" onclick="toggleSimTargetLeague('${k}')">${_LEAGUE_SHORT_NAMES[k] || k}</button>`),
+    `<button type="button" class="sim-lg-chip all-btn ${allSelected ? 'active' : ''}" onclick="toggleAllSimLeagues()">Todas</button>`
+  ].join('');
+}
+
+async function toggleSimTargetLeague(lk) {
+  const cur = new Set(getSimActiveLeagues());
+  if (cur.has(lk)) {
+    if (cur.size === 1) return;
+    cur.delete(lk);
+  } else {
+    cur.add(lk);
+    if (!DATASETS[lk]) {
+      await ensureLeagueLoaded(lk, true);
+    }
+  }
+  state.simTargetLeagues = [...cur];
+  renderSimLeagueChips();
+  renderSimExplorer();
+}
+
+async function toggleAllSimLeagues() {
+  const allKeys = getManifestKeys();
+  const cur = new Set(getSimActiveLeagues());
+  if (allKeys.every(k => cur.has(k))) {
+    state.simTargetLeagues = [state.leagueKey || allKeys[0]];
+  } else {
+    if (getMissingLeagueKeys().length) {
+      await ensureAllLeaguesLoaded('Cargando las 4 ligas para Jugadores Similares…');
+    }
+    state.simTargetLeagues = [...allKeys];
+  }
+  renderSimLeagueChips();
+  renderSimExplorer();
+}
 
 function switchPlayersSubTab(tab, btn) {
   const seg = document.getElementById('playersSubTabSegmented');
@@ -4067,10 +4155,18 @@ function applySimPreset(name, btn) {
 
 function resetSimControls() {
   state.simWeights = { ...SIM_PRESETS.balanced };
-  state.simTraits = { ppg: 0, apg: 0, avg_ts_pct: 0, fg3_rate: 0, reb_per_40: 0, stocks: 0, avg_tov_pct: 0 };
+  state.simTraits = { ppg: 0, apg: 0, avg_ts_pct: 0, fg3_rate: 0, assisted_fg3_pct: 0, reb_per_40: 0, stocks: 0, avg_tov_pct: 0, height_cm: 0 };
+  state.simTargetLeagues = [state.leagueKey || 'federal'];
   const strictEl = document.getElementById('simStrictMode');
   if (strictEl) strictEl.checked = false;
+  const exEl = document.getElementById('simExcludeTeam');
+  if (exEl) exEl.checked = false;
+  const minEl = document.getElementById('simMinMpg');
+  if (minEl) minEl.value = '12';
+  const normEl = document.getElementById('simNormMode');
+  if (normEl) normEl.value = 'INTRA';
   document.querySelectorAll('.sim-preset-btn').forEach(b => b.classList.toggle('active', b.dataset.preset === 'balanced'));
+  renderSimLeagueChips();
   renderSimControls();
   renderSimExplorer();
 }
@@ -4106,6 +4202,7 @@ function onSimTraitInput(col, val) {
 }
 
 function renderSimControls() {
+  renderSimLeagueChips();
   const wBox = document.getElementById('simWeightsSliders');
   const tBox = document.getElementById('simTraitSliders');
   if (wBox) {
@@ -4263,42 +4360,79 @@ function exportActiveTableCsv(kind) {
   showToast(`CSV descargado (${rows.length} filas)`);
 }
 
+function matchPctTier(sim) {
+  if (sim >= 82) return 'pct-5';
+  if (sim >= 72) return 'pct-4';
+  if (sim >= 60) return 'pct-3';
+  if (sim >= 48) return 'pct-2';
+  return 'pct-1';
+}
+
 function computeSimilarPlayers(targetPid, samePos, sameRole, topN = 5, crossLeague = false, customOpts = null) {
-  const allPool = crossLeague && typeof DATASETS !== 'undefined'
-    ? Object.values(DATASETS).flatMap(ds => ds.players_summary || [])
-    : (DATA.players_summary || []);
-  const target = (DATA.players_summary || []).find(p => p.player_id === targetPid) || allPool.find(p => p.player_id === targetPid);
+  const targetLeagues = (customOpts && customOpts.targetLeagues)
+    ? customOpts.targetLeagues
+    : (crossLeague ? getManifestKeys() : [state.leagueKey || (DATA.meta && DATA.meta.league_key) || 'federal']);
+
+  const allPool = [];
+  targetLeagues.forEach(lk => {
+    const ds = (typeof DATASETS !== 'undefined' && DATASETS[lk]) || (lk === state.leagueKey ? DATA : null);
+    if (ds && ds.players_summary) {
+      ds.players_summary.forEach(p => allPool.push(p));
+    }
+  });
+
+  const targetRes = findPlayerAnyLeague(targetPid);
+  const target = targetRes.player || (DATA.players_summary || []).find(p => p.player_id === targetPid) || allPool.find(p => p.player_id === targetPid);
   if (!target) return [];
+  const targetDs = targetRes.ds || DATA;
+  const targetLgKey = target.league_key || (targetDs.meta && targetDs.meta.league_key) || state.leagueKey;
 
   const wCfg = (customOpts && customOpts.weights) || SIM_PRESETS.balanced;
   const traits = (customOpts && customOpts.traits) || {};
   const strict = Boolean(customOpts && customOpts.strict);
-  const wSum = Math.max(1, (wCfg.creation || 0) + (wCfg.efficiency || 0) + (wCfg.shooting || 0) + (wCfg.defense || 0));
+  const excludeSameTeam = Boolean(customOpts && customOpts.excludeSameTeam);
+  const minMpg = Number((customOpts && customOpts.minMpg) ?? 10);
+  const normMode = (customOpts && customOpts.normMode) || 'INTRA';
+  const wSum = Math.max(1, (wCfg.creation || 0) + (wCfg.efficiency || 0) + (wCfg.shooting || 0) + (wCfg.defense || 0) + (wCfg.physical || 0));
 
   const pillars = [
-    { name: 'Rol/Creación', weight: (wCfg.creation || 0) / wSum, cols: ['avg_usg_pct', 'avg_ast_pct', 'avg_shot_share_fg', 'avg_tov_pct'] },
-    { name: 'Eficiencia/FTr', weight: (wCfg.efficiency || 0) / wSum, cols: ['avg_ts_pct', 'ftr'] },
-    { name: 'Mapa de Tiro', weight: (wCfg.shooting || 0) / wSum, cols: ['shot_freq_rim', 'shot_freq_paint', 'shot_freq_mid', 'shot_freq_c3', 'shot_freq_perim', 'assisted_fg_pct'] },
-    { name: 'Rebote/Defensa', weight: (wCfg.defense || 0) / wSum, cols: ['avg_orb_pct', 'avg_drb_pct', 'stl_40', 'blk_40'] }
+    { id: 'creation',   name: 'Creación',    weight: (wCfg.creation || 0) / wSum,   cols: ['avg_usg_pct', 'avg_ast_pct', 'ast_40', 'avg_shot_share_fg', 'avg_tov_pct'] },
+    { id: 'efficiency', name: 'Eficiencia',  weight: (wCfg.efficiency || 0) / wSum, cols: ['avg_ts_pct', 'fg2_pct', 'fg3_pct', 'ftr'] },
+    { id: 'shooting',   name: 'Tiro y C&S',  weight: (wCfg.shooting || 0) / wSum,   cols: ['fg3_rate', 'shot_freq_rim', 'shot_freq_paint', 'shot_freq_mid', 'shot_freq_c3', 'shot_freq_perim', 'assisted_fg2_pct', 'assisted_fg3_pct'] },
+    { id: 'defense',    name: 'Defensa/Reb', weight: (wCfg.defense || 0) / wSum,    cols: ['avg_orb_pct', 'avg_drb_pct', 'reb_per_40', 'stl_40', 'blk_40', 'pf_40'] },
+    { id: 'physical',   name: 'Físico/Net',  weight: (wCfg.physical || 0) / wSum,   cols: ['height_cm', 'on_net'] }
   ].filter(pl => pl.weight > 0);
 
   const activeTraits = SIM_TRAIT_SPECS.filter(tr => (traits[tr.col] || 0) !== 0);
+  const targetNormNm = normText(target.full_name);
 
   let pool = allPool.filter(p =>
-    !(p.player_id === targetPid && p.league === target.league) &&
-    p.mpg >= 10 && p.gp >= 5 &&
+    p.player_id !== targetPid &&
+    normText(p.full_name) !== targetNormNm &&
+    p.mpg >= minMpg && p.gp >= 4 &&
+    (!excludeSameTeam || !(p.team_name === target.team_name && (p.league_key || state.leagueKey) === targetLgKey)) &&
     (!samePos || p.position_group === target.position_group) &&
     (!sameRole || p.role_tier === target.role_tier)
   );
+
+  // Deduplicar si el mismo jugador aparece en dos ligas distintas del pool (conservar mayor minutos)
+  const dedupMap = new Map();
+  pool.forEach(p => {
+    const nk = `${normText(p.full_name)}|${p.player_id}`;
+    const prev = dedupMap.get(nk);
+    if (!prev || (p.tot_min || 0) > (prev.tot_min || 0)) dedupMap.set(nk, p);
+  });
+  pool = [...dedupMap.values()];
 
   // Filtro estricto opcional: exigir superar al jugador referencia en cada rasgo ajustado
   if (strict && activeTraits.length) {
     pool = pool.filter(p => activeTraits.every(tr => {
       const shift = traits[tr.col];
-      const pv = Number(p[tr.col] ?? 0);
-      const tv = Number(target[tr.col] ?? 0);
+      const pRaw = p[tr.col];
+      const tRaw = target[tr.col];
+      if (pRaw === null || pRaw === undefined || tRaw === null || tRaw === undefined) return false;
       const wantHigher = tr.higherBetter ? (shift > 0) : (shift < 0);
-      return wantHigher ? (pv > tv) : (pv < tv);
+      return wantHigher ? (Number(pRaw) > Number(tRaw)) : (Number(pRaw) < Number(tRaw));
     }));
   }
   if (!pool.length) return [];
@@ -4306,53 +4440,119 @@ function computeSimilarPlayers(targetPid, samePos, sameRole, topN = 5, crossLeag
   const featureDefs = [];
   pillars.forEach(pl => {
     const perColW = pl.weight / pl.cols.length;
-    pl.cols.forEach(c => featureDefs.push({ c, w: perColW, pName: pl.name, shiftZ: 0 }));
+    pl.cols.forEach(c => featureDefs.push({ c, w: perColW, pId: pl.id, pName: pl.name, optional: (c === 'height_cm' || c === 'assisted_fg2_pct' || c === 'assisted_fg3_pct' || c === 'on_net') }));
   });
 
-  // Agregar los rasgos direccionales desplazados con peso dedicado para guiar la búsqueda
-  activeTraits.forEach(tr => {
-    const shift = traits[tr.col]; // -2, -1, +1, +2
-    const dir = tr.higherBetter ? 1 : -1;
-    featureDefs.push({
-      c: tr.col,
-      w: 0.22 * Math.abs(shift),
-      pName: tr.label.split(' ')[0],
-      shiftZ: dir * shift * 0.85
+  const allCols = [...new Set([...featureDefs.map(f => f.c), ...activeTraits.map(t => t.col)])];
+
+  const rawMeans = {}, rawStds = {};
+  if (normMode === 'RAW') {
+    const refAll = [target, ...allPool.filter(p => p.mpg >= 8 && p.gp >= 3)];
+    allCols.forEach(c => {
+      const vals = refAll.map(x => x[c]).filter(v => v !== null && v !== undefined && !Number.isNaN(Number(v))).map(Number);
+      if (vals.length < 3) { rawMeans[c] = 0; rawStds[c] = 1; return; }
+      const m = vals.reduce((a, b) => a + b, 0) / vals.length;
+      const s = Math.sqrt(vals.reduce((a, b) => a + (b - m) ** 2, 0) / vals.length) || 1;
+      rawMeans[c] = m; rawStds[c] = s;
     });
-  });
+  }
 
-  const all = [target, ...pool];
-  const means = {}, stds = {};
-  [...new Set(featureDefs.map(f => f.c))].forEach(c => {
-    const vals = all.map(x => Number(x[c] || 0));
-    const m = vals.reduce((a, b) => a + b, 0) / vals.length;
-    const s = Math.sqrt(vals.reduce((a, b) => a + (b - m) ** 2, 0) / vals.length) || 1;
-    means[c] = m; stds[c] = s;
-  });
+  const getZ = (playerObj, col) => {
+    const raw = playerObj[col];
+    if (raw === null || raw === undefined || Number.isNaN(Number(raw))) return null;
+    if (normMode === 'RAW') {
+      return Math.max(-4, Math.min(4, (Number(raw) - rawMeans[col]) / (rawStds[col] || 1)));
+    }
+    const lk = playerObj.league_key || targetLgKey;
+    const ds = (typeof DATASETS !== 'undefined' && DATASETS[lk]) || (lk === state.leagueKey ? DATA : targetDs);
+    const mom = getLeagueStatMoments(ds, lk, allCols)[col] || { mean: 0, std: 1 };
+    return Math.max(-4, Math.min(4, (Number(raw) - mom.mean) / (mom.std || 1)));
+  };
 
-  const totalW = Math.max(0.01, featureDefs.reduce((acc, f) => acc + f.w, 0));
+  const diffLabels = {
+    avg_ts_pct: { lbl: 'TS%', dec: 1, suf: '%' },
+    fg3_rate: { lbl: '3PAr', dec: 0, suf: '%' },
+    avg_ast_pct: { lbl: 'AST%', dec: 1, suf: '%' },
+    avg_usg_pct: { lbl: 'USG%', dec: 1, suf: '%' },
+    reb_per_40: { lbl: 'Reb/40', dec: 1, suf: '' },
+    blk_40: { lbl: 'Tap/40', dec: 1, suf: '' },
+    stl_40: { lbl: 'Rob/40', dec: 1, suf: '' },
+    assisted_fg3_pct: { lbl: '%3P C&S', dec: 0, suf: '%' },
+    height_cm: { lbl: 'altura', dec: 0, suf: ' cm' },
+    on_net: { lbl: 'Net On', dec: 1, suf: '' }
+  };
 
   return pool.map(p => {
-    let sqSum = 0;
+    let sqSum = 0, usedW = 0;
+    const pDistAcc = {}, pWAcc = {};
+
+    // 1) Distancia base de los 5 pilares (missing-safe para altura y C&S)
     featureDefs.forEach(f => {
-      const tz = ((Number(target[f.c] || 0) - means[f.c]) / stds[f.c]) + f.shiftZ;
-      const pz = (Number(p[f.c] || 0) - means[f.c]) / stds[f.c];
-      const diff = pz - tz;
-      sqSum += (f.w / totalW) * (diff * diff);
+      const tz = getZ(target, f.c);
+      const pz = getZ(p, f.c);
+      if (tz === null || pz === null) {
+        if (f.optional) return;
+      }
+      const d = (pz ?? 0) - (tz ?? 0);
+      sqSum += f.w * (d * d);
+      usedW += f.w;
+      pDistAcc[f.pId] = (pDistAcc[f.pId] || 0) + f.w * Math.abs(d);
+      pWAcc[f.pId] = (pWAcc[f.pId] || 0) + f.w;
     });
-    const dist = Math.sqrt(sqSum);
-    const sim = Number(Math.max(1, Math.min(99.9, Math.exp(-0.42 * dist) * 100)).toFixed(1));
+
+    // 2) Pérdida asimétrica (Hinge) en rasgos direccionales desplazados:
+    //    superar el objetivo pedido en la dirección deseada NO penaliza; solo penaliza quedarse corto
+    activeTraits.forEach(tr => {
+      const shift = traits[tr.col];
+      const tw = 0.24 * Math.abs(shift);
+      const tz = getZ(target, tr.col);
+      const pz = getZ(p, tr.col);
+      if (tz === null || pz === null) {
+        sqSum += tw * 1.1;
+        usedW += tw;
+        return;
+      }
+      const dir = tr.higherBetter ? 1 : -1;
+      const wantDir = dir * Math.sign(shift);
+      const targetShifted = tz + dir * shift * 0.85;
+      const surplus = (pz - targetShifted) * wantDir;
+      const pen = surplus >= 0 ? 0 : (surplus * surplus);
+      sqSum += tw * pen;
+      usedW += tw;
+    });
+
+    const dist = Math.sqrt(sqSum / Math.max(0.01, usedW));
+    const sim = Number(Math.max(5, Math.min(99.5, Math.exp(-0.46 * dist) * 100)).toFixed(1));
 
     const pillarScores = pillars.map(pl => {
-      const pFeats = featureDefs.filter(f => f.pName === pl.name);
-      const d = pFeats.reduce((acc, f) => {
-        const tz = (Number(target[f.c] || 0) - means[f.c]) / stds[f.c];
-        const pz = (Number(p[f.c] || 0) - means[f.c]) / stds[f.c];
-        return acc + Math.abs(pz - tz);
-      }, 0) / Math.max(1, pFeats.length);
-      return { name: pl.name, dist: d };
-    }).sort((a, b) => a.dist - b.dist);
-    return { ...p, similarity_pct: sim, sim_note: pillarScores.slice(0, 2).map(x => x.name).join(' · ') };
+      const avgAbs = pWAcc[pl.id] ? (pDistAcc[pl.id] / pWAcc[pl.id]) : 0.8;
+      const pct = Math.max(10, Math.min(99, Math.round(Math.exp(-0.52 * avgAbs) * 100)));
+      return { id: pl.id, name: pl.name, pct, dist: avgAbs };
+    });
+    const bestPillars = [...pillarScores].sort((a, b) => b.pct - a.pct);
+
+    let bigDiffTxt = '';
+    let maxZDiff = 0.75;
+    Object.entries(diffLabels).forEach(([col, meta]) => {
+      const tz = getZ(target, col);
+      const pz = getZ(p, col);
+      if (tz === null || pz === null) return;
+      const az = Math.abs(pz - tz);
+      if (az > maxZDiff) {
+        maxZDiff = az;
+        const rawD = Number(p[col]) - Number(target[col]);
+        const sgn = rawD > 0 ? '+' : '';
+        bigDiffTxt = `${sgn}${rawD.toFixed(meta.dec)}${meta.suf} ${meta.lbl}`;
+      }
+    });
+
+    const simNote = `✓ ${bestPillars.slice(0, 2).map(x => x.name).join(' y ')}${bigDiffTxt ? ` · △ ${bigDiffTxt}` : ''}`;
+    return {
+      ...p,
+      similarity_pct: sim,
+      sim_note: simNote,
+      sim_pillars: pillarScores
+    };
   }).sort((a, b) => b.similarity_pct - a.similarity_pct).slice(0, topN);
 }
 
@@ -4361,18 +4561,30 @@ function onSimSearchInput() {
   const box = document.getElementById('simSuggestions');
   if (!input || !box) return;
   const q = normText(input.value.trim());
-  const matches = (DATA.players_summary || []).filter(p => !q || normText(p.full_name).includes(q) || normText(p.team_name).includes(q)).slice(0, 10);
+  const seen = new Set();
+  const pool = [];
+  const addFrom = ds => {
+    ((ds && ds.players_summary) || []).forEach(p => {
+      const key = `${p.league_key || ''}:${p.player_id}`;
+      if (!seen.has(key)) { seen.add(key); pool.push(p); }
+    });
+  };
+  addFrom(DATA);
+  if (typeof DATASETS !== 'undefined') Object.values(DATASETS).forEach(addFrom);
+
+  const matches = pool.filter(p => !q || normText(p.full_name).includes(q) || normText(p.team_name).includes(q)).slice(0, 12);
   box.innerHTML = matches.length ? matches.map(p => `
-    <div class="ac-item" onmousedown="selectSimPlayer(${p.player_id})">
-      <div class="team-inline" style="gap:7px">${teamLogoHtml(p.team_name, 18)}<div><strong>${p.full_name}</strong><span class="entity-sub">${p.team_name}</span></div></div>
-      <div style="display:flex;gap:4px"><span class="role-pill">${p.position_group}</span><span class="role-pill role-${p.role_tier}">${p.role_tier}</span></div>
+    <div class="ac-item" onmousedown="selectSimPlayer(${p.player_id}, '${p.league_key || state.leagueKey || ''}')">
+      <div class="team-inline" style="gap:7px">${teamLogoHtml(p.team_name, 18)}<div><strong>${p.full_name}</strong><span class="entity-sub">${p.team_name}${p.league_key && p.league_key !== state.leagueKey ? ' · ' + (_LEAGUE_SHORT_NAMES[p.league_key] || p.league_key) : ''}</span></div></div>
+      <div style="display:flex;gap:4px"><span class="role-pill">${p.position_group}</span>${p.height_cm ? `<span class="role-pill">${fmtHeight(p.height_cm)}</span>` : ''}<span class="role-pill role-${p.role_tier}">${p.role_tier}</span></div>
     </div>
   `).join('') : '<div class="ac-item" style="color:var(--text-muted)">Sin coincidencias</div>';
   box.classList.add('open');
 }
 
-function selectSimPlayer(pid) {
-  const p = (DATA.players_summary || []).find(x => x.player_id === pid);
+function selectSimPlayer(pid, lgKey = '') {
+  const ds = (lgKey && typeof DATASETS !== 'undefined' && DATASETS[lgKey]) || null;
+  const p = (ds && (ds.players_summary || []).find(x => x.player_id === pid)) || findPlayerAnyLeague(pid).player;
   if (!p) return;
   state.simTargetPid = pid;
   document.getElementById('simSearchInput').value = `${p.full_name} (${p.team_name})`;
@@ -4436,17 +4648,23 @@ function renderSimExplorer() {
   if (!box) return;
   const pid = state.simTargetPid || (DATA.players_summary[0] && DATA.players_summary[0].player_id);
   const samePos = document.getElementById('simSamePos')?.checked ?? true;
-  const sameRole = document.getElementById('simSameRole')?.checked ?? true;
-  const crossLeague = document.getElementById('simCrossLeague')?.checked ?? false;
-  if (crossLeague && getMissingLeagueKeys().length) {
-    ensureAllLeaguesLoaded('Cargando las 4 ligas para Jugadores Similares…').then(() => renderSimExplorer());
+  const sameRole = document.getElementById('simSameRole')?.checked ?? false;
+  const excludeTeam = document.getElementById('simExcludeTeam')?.checked ?? false;
+  const minMpg = Number(document.getElementById('simMinMpg')?.value || 12);
+  const normMode = document.getElementById('simNormMode')?.value || 'INTRA';
+  const targetLeagues = getSimActiveLeagues();
+  const missingTarget = targetLeagues.filter(k => !DATASETS[k]);
+  if (missingTarget.length) {
+    Promise.all(missingTarget.map(k => ensureLeagueLoaded(k, true))).then(() => renderSimExplorer());
     return;
   }
+  const crossLeague = targetLeagues.length > 1 || (targetLeagues[0] && targetLeagues[0] !== state.leagueKey);
   const strictMode = document.getElementById('simStrictMode')?.checked ?? false;
-  const target = (DATA.players_summary || []).find(p => p.player_id === pid) || findPlayerAnyLeague(pid).player;
+  const target = findPlayerAnyLeague(pid).player || (DATA.players_summary || []).find(p => p.player_id === pid);
   if (!target) return;
 
-  // Mini tarjeta del jugador referencia
+  renderSimLeagueChips();
+
   const miniCard = document.getElementById('simTargetMiniCard');
   if (miniCard) {
     miniCard.innerHTML = `
@@ -4454,26 +4672,31 @@ function renderSimExplorer() {
         ${playerPhotoHtml(target, 34, true)} ${teamLogoHtml(target.team_name, 22)}
         <div style="min-width:0">
           <div style="font-weight:700;font-size:0.84rem">${target.full_name}</div>
-          <div style="font-size:0.72rem;color:var(--text-muted)">${target.team_name} · ${target.position_group} · ${target.role_tier}</div>
+          <div style="font-size:0.72rem;color:var(--text-muted)">${target.team_name} · ${target.position_group}${target.height_cm ? ' · ' + fmtHeight(target.height_cm) : ''} · ${target.role_tier}</div>
           <div style="font-size:0.73rem;color:var(--text-secondary);margin-top:2px"><strong>${target.ppg}</strong> pts · <strong>${target.apg}</strong> ast · <strong>${target.avg_ts_pct}%</strong> TS · <strong>${target.reb_per_40}</strong> r/40</div>
         </div>
       </div>
     `;
   }
 
-  const sims = computeSimilarPlayers(pid, samePos, sameRole, 10, crossLeague, {
+  const sims = computeSimilarPlayers(pid, samePos, sameRole, 12, crossLeague, {
+    targetLeagues,
     weights: state.simWeights,
     traits: state.simTraits,
-    strict: strictMode
+    strict: strictMode,
+    excludeSameTeam: excludeTeam,
+    minMpg,
+    normMode
   });
 
-  // Banner resumen del perfil buscado
   const banner = document.getElementById('simSummaryBanner');
   if (banner) {
     const activeMods = SIM_TRAIT_SPECS.filter(tr => (state.simTraits[tr.col] || 0) !== 0);
+    const lgLabel = targetLeagues.map(k => _LEAGUE_SHORT_NAMES[k] || k).join(' + ');
     const pills = [
       `<span class="sim-active-pill accent">Base: ${target.full_name}</span>`,
-      ...(crossLeague ? ['<span class="sim-active-pill">Todas las ligas (LNB + LAB + Federal)</span>'] : [`<span class="sim-active-pill">${DATA.meta.league_name}</span>`]),
+      `<span class="sim-active-pill">Mercado: ${lgLabel} (≥${minMpg}m)</span>`,
+      ...(crossLeague ? [`<span class="sim-active-pill">${normMode === 'INTRA' ? 'Escala intra-liga' : 'Escala bruta'}</span>`] : []),
       ...activeMods.map(tr => {
         const v = state.simTraits[tr.col];
         return `<span class="sim-active-pill pos">${tr.label.split(' (')[0]}: ${traitBadgeText(v)}${strictMode ? ' (estricto)' : ''}</span>`;
@@ -4490,22 +4713,40 @@ function renderSimExplorer() {
   }
 
   const deltaChip = (p, col, dec = 1, suf = '', higherBetter = true, isTarget = false) => {
-    const val = Number(p[col] ?? 0);
-    const baseStr = `${val.toFixed(dec)}${suf}`;
-    if (isTarget || (state.simTraits[col] || 0) === 0) return baseStr;
-    const diff = val - Number(target[col] ?? 0);
+    const rawP = p[col];
+    if (rawP === null || rawP === undefined || Number.isNaN(Number(rawP))) return '—';
+    const val = Number(rawP);
+    const baseStr = col === 'height_cm' ? fmtHeight(val) : `${val.toFixed(dec)}${suf}`;
+    if (isTarget || (state.simTraits[col] || 0) === 0 || target[col] === null || target[col] === undefined) return baseStr;
+    const diff = val - Number(target[col]);
     if (Math.abs(diff) < 0.05) return baseStr;
     const good = higherBetter ? diff > 0 : diff < 0;
     const sign = diff > 0 ? '+' : '';
-    return `<strong>${baseStr}</strong><span class="sim-delta-chip ${good ? 'pos' : 'neg'}">${sign}${diff.toFixed(dec)}</span>`;
+    const dStr = col === 'height_cm' ? `${sign}${Math.round(diff)}cm` : `${sign}${diff.toFixed(dec)}`;
+    return `<strong>${baseStr}</strong><span class="sim-delta-chip ${good ? 'pos' : 'neg'}">${dStr}</span>`;
+  };
+
+  const renderPillarBars = p => {
+    if (!p.sim_pillars || !p.sim_pillars.length) return '';
+    return `<div class="sim-pillar-strip" title="${p.sim_pillars.map(x => `${x.name}: ${x.pct}%`).join(' · ')}">${p.sim_pillars.slice(0, 4).map(x =>
+      `<span class="sim-p-chip"><span class="sim-p-lbl">${x.name.slice(0, 4)}</span><span class="sim-p-bar"><span style="width:${x.pct}%;background:${pctColorHex(x.pct)}"></span></span></span>`
+    ).join('')}</div>`;
   };
 
   const rowHtml = (p, isTarget = false) => `
     <tr class="${isTarget ? '' : 'clickable'}" style="${isTarget ? 'background:var(--accent-soft)' : ''}" onclick="${isTarget ? '' : `openPlayerDrawer(${p.player_id})`}">
-      <td class="left"><div class="team-inline">${starBtnHtml(p)} ${playerPhotoHtml(p, 26, true)} ${teamLogoHtml(p.team_name, 20)}<div><span class="entity-name">${p.full_name}${isTarget ? ' (Referencia)' : ''}</span><span class="entity-sub">${p.team_name}${crossLeague && p.league ? ' · ' + p.league : ''}${p.sim_note ? ' · ' + p.sim_note : ''}</span></div></div></td>
-      <td class="center"><span class="role-pill">${p.position_group}</span></td>
-      <td class="center"><span class="role-pill role-${p.role_tier}">${p.role_tier}</span></td>
-      <td class="center">${isTarget ? '<strong>100%</strong>' : `<span class="pct pct-5">${p.similarity_pct}%</span>`}</td>
+      <td class="left">
+        <div class="team-inline">
+          ${starBtnHtml(p)} ${playerPhotoHtml(p, 26, true)} ${teamLogoHtml(p.team_name, 20)}
+          <div>
+            <span class="entity-name">${p.full_name}${isTarget ? ' (Referencia)' : ''}</span>
+            <span class="entity-sub">${p.team_name}${crossLeague && p.league_key ? ' · ' + (_LEAGUE_SHORT_NAMES[p.league_key] || p.league) : ''}${p.sim_note ? ' · ' + p.sim_note : ''}</span>
+            ${isTarget ? '' : renderPillarBars(p)}
+          </div>
+        </div>
+      </td>
+      <td class="center"><span class="role-pill">${p.position_group}</span>${p.height_cm ? `<div style="font-size:0.67rem;color:var(--text-muted);margin-top:2px">${deltaChip(p, 'height_cm', 0, '', true, isTarget)}</div>` : ''}</td>
+      <td class="center">${isTarget ? '<strong>100%</strong>' : `<span class="pct ${matchPctTier(p.similarity_pct)}">${p.similarity_pct}%</span>`}</td>
       <td>${p.mpg}</td>
       <td>${deltaChip(p, 'ppg', 1, '', true, isTarget)}</td>
       <td>${deltaChip(p, 'apg', 1, '', true, isTarget)}</td>
@@ -4513,23 +4754,24 @@ function renderSimExplorer() {
       <td>${p.avg_usg_pct}%</td>
       <td>${p.avg_ast_pct}%</td>
       <td>${deltaChip(p, 'fg3_rate', 1, '%', true, isTarget)}</td>
+      <td>${deltaChip(p, 'assisted_fg3_pct', 0, '%', true, isTarget)}</td>
       <td>${deltaChip(p, 'avg_tov_pct', 1, '%', false, isTarget)}</td>
       <td>${deltaChip(p, 'stocks', 1, '', true, isTarget)}</td>
       <td>${deltaChip(p, 'reb_per_40', 1, '', true, isTarget)}</td>
-      <td class="center">${isTarget ? '<span style="font-size:0.72rem;color:var(--text-muted)">Ref.</span>' : `<button class="btn-outline-sm" style="padding:3px 8px;font-size:0.7rem" onclick="event.stopPropagation(); compareTwoPlayers(${target.player_id}, ${p.player_id})">Comparar</button>`}</td>
+      <td class="center">${isTarget ? '<span style="font-size:0.72rem;color:var(--text-muted)">Ref.</span>' : `<div style="display:flex;gap:4px;justify-content:center"><button class="btn-outline-sm" style="padding:3px 7px;font-size:0.69rem" onclick="event.stopPropagation(); compareTwoPlayers(${target.player_id}, ${p.player_id})">VS</button><button class="btn-outline-sm" style="padding:3px 7px;font-size:0.69rem" onclick="event.stopPropagation(); jumpToFitWithPlayer(${p.player_id}, '${p.league_key || state.leagueKey}')">Encaje</button></div>`}</td>
     </tr>
   `;
 
   box.innerHTML = `
     <div class="table-wrap"><table class="pro-table">
       <thead><tr class="col-head">
-        <th class="left">Jugador y Club</th><th class="center">Pos</th><th class="center">Rol</th><th class="center">Match</th>
+        <th class="left">Jugador, Club y Coincidencia</th><th class="center">Pos / Alt</th><th class="center">Match</th>
         <th>${mLabel('Min', 'Min')}</th><th>${mLabel('Pts', 'PPG')}</th><th>${mLabel('Ast', 'APG')}</th>
         <th>${mLabel('TS%', 'TS')}</th><th>${mLabel('USG%', 'USG')}</th><th>${mLabel('AST%', 'ASTPct')}</th>
-        <th>3PAr</th><th>${mLabel('TOV%', 'TOV')}</th><th>${mLabel('STOCKS', 'STOCKS')}</th><th>${mLabel('Reb/40', 'Reb40')}</th>
+        <th>3PAr</th><th>${mLabel('%3P C&S', 'Ast3Pct')}</th><th>${mLabel('TOV%', 'TOV')}</th><th>${mLabel('STOCKS', 'STOCKS')}</th><th>${mLabel('Reb/40', 'Reb40')}</th>
         <th class="center">Acción</th>
       </tr></thead>
-      <tbody>${rowHtml(target, true)}${sims.map(s => rowHtml(s, false)).join('') || '<tr><td colspan="15" class="left" style="color:var(--text-muted);padding:18px">Ningún jugador cumple los filtros actuales. Probá destildar "Exigir estrictamente superar al referencia" o "Mismo Rol".</td></tr>'}</tbody>
+      <tbody>${rowHtml(target, true)}${sims.map(s => rowHtml(s, false)).join('') || '<tr><td colspan="15" class="left" style="color:var(--text-muted);padding:18px">Ningún jugador cumple los filtros actuales. Probá sumar más ligas, bajar el mínimo de minutos o destildar "Exigir estrictamente".</td></tr>'}</tbody>
     </table></div>
   `;
   bindTooltips(box);
@@ -5807,12 +6049,179 @@ function renderPlayerQualityStripHtml(p) {
   `;
 }
 
-/* ========== MÓDULO C: SIMULADOR DE ENCAJE EN UN EQUIPO (FIT ANALYZER) ========== */
+/* ========== MÓDULO C: SIMULADOR DE ENCAJE EN UN EQUIPO (FIT ANALYZER v2) ========== */
+const _fitLeagueIndexCache = {};
+
+function _pctFromSorted(sortedArr, val, higherBetter = true) {
+  const n = sortedArr.length;
+  if (n <= 1) return 50;
+  let lo = 0, hi = n;
+  while (lo < hi) {
+    const mid = (lo + hi) >> 1;
+    if (sortedArr[mid] < val) lo = mid + 1;
+    else hi = mid;
+  }
+  const below = lo;
+  const rankFrac = higherBetter ? (below / n) : (1 - below / n);
+  return Math.max(1, Math.min(99, Math.round(rankFrac * 100)));
+}
+
+function getLeagueFitIndex(ds, leagueKey) {
+  const lk = leagueKey || (ds && ds.meta && ds.meta.league_key) || state.leagueKey || 'default';
+  if (_fitLeagueIndexCache[lk]) return _fitLeagueIndexCache[lk];
+  ensureShotsDecoded(ds);
+  const ps = (ds && ds.players_summary) || [];
+  const active = ps.filter(p => p.mpg >= 8 && p.gp >= 3);
+  const pool = active.length >= 10 ? active : ps;
+
+  const fields = ['avg_ppt3', 'fg3_pct', 'fg3_rate', 'avg_ts_pct', 'avg_ast_pct', 'avg_tov_pct', 'ftr', 'avg_orb_pct', 'avg_drb_pct', 'stocks', 'stl_40', 'blk_40', 'on_net', 'on_drtg', 'game_score', 'reb_per_40'];
+  const allSorted = {};
+  const posSorted = { Base: {}, Exterior: {}, Interior: {} };
+  fields.forEach(f => {
+    const validVal = v => v !== null && v !== undefined && !Number.isNaN(Number(v)) && (f !== 'on_drtg' || Number(v) >= 40);
+    allSorted[f] = pool.map(x => x[f]).filter(validVal).map(Number).sort((a, b) => a - b);
+    ['Base', 'Exterior', 'Interior'].forEach(pos => {
+      posSorted[pos][f] = pool.filter(x => x.position_group === pos).map(x => x[f]).filter(validVal).map(Number).sort((a, b) => a - b);
+    });
+  });
+
+  // Promedios de acierto por zona de ESTA liga (corrige sesgo cross-league en zonas frías)
+  const zoneTot = {};
+  ((ds && ds.shots) || []).forEach(s => {
+    const fam = s.shot_family;
+    if (!fam) return;
+    if (!zoneTot[fam]) zoneTot[fam] = { att: 0, made: 0 };
+    zoneTot[fam].att++;
+    if (s.made) zoneTot[fam].made++;
+  });
+  const zoneFg = {};
+  Object.entries(zoneTot).forEach(([fam, z]) => {
+    zoneFg[fam] = z.att ? (z.made / z.att) * 100 : 40;
+  });
+
+  // Mapa rápido de tiros por player_id en esta liga (para puntuar zonas frías en O(1))
+  const shotsByPid = {};
+  ((ds && ds.shots) || []).forEach(s => {
+    if (!s.player_id || !s.shot_family) return;
+    if (!shotsByPid[s.player_id]) shotsByPid[s.player_id] = {};
+    const m = shotsByPid[s.player_id];
+    if (!m[s.shot_family]) m[s.shot_family] = { att: 0, made: 0 };
+    m[s.shot_family].att++;
+    if (s.made) m[s.shot_family].made++;
+  });
+
+  // Promedio de producción posicional en la liga (para detectar huecos del plantel destino)
+  const posBench = {};
+  ['Base', 'Exterior', 'Interior'].forEach(pos => {
+    const sub = pool.filter(x => x.position_group === pos);
+    const wSum = sub.reduce((a, x) => a + (x.tot_min || x.mpg || 1), 0) || 1;
+    const wAvg = col => sub.reduce((a, x) => a + Number(x[col] || 0) * (x.tot_min || x.mpg || 1), 0) / wSum;
+    const hts = sub.map(x => x.height_cm).filter(Boolean);
+    posBench[pos] = {
+      gmsc: wAvg('game_score'),
+      ts: wAvg('avg_ts_pct'),
+      net: wAvg('on_net'),
+      avgHeight: hts.length ? (hts.reduce((a, b) => a + b, 0) / hts.length) : null
+    };
+  });
+
+  const idx = { allSorted, posSorted, zoneFg, shotsByPid, posBench };
+  _fitLeagueIndexCache[lk] = idx;
+  return idx;
+}
+
+const POS_FIT_DIM_WEIGHTS = {
+  Base:     { spacing: 1.15, eff: 1.10, creation: 1.45, ballsec: 1.35, ftr: 0.90, orb: 0.25, drb: 0.45, perimDef: 1.20, rimDef: 0.20 },
+  Exterior: { spacing: 1.35, eff: 1.15, creation: 0.80, ballsec: 1.00, ftr: 1.00, orb: 0.65, drb: 0.85, perimDef: 1.20, rimDef: 0.55 },
+  Interior: { spacing: 0.50, eff: 1.25, creation: 0.35, ballsec: 0.80, ftr: 1.15, orb: 1.45, drb: 1.45, perimDef: 0.65, rimDef: 1.45 }
+};
+
+function buildFitTeamContext(teamObj) {
+  const allTeams = DATA.teams_summary || [];
+  const destLgKey = state.leagueKey || (DATA.meta && DATA.meta.league_key) || 'federal';
+  const destIdx = getLeagueFitIndex(DATA, destLgKey);
+  const teamPctOf = (field, high) => computeRankInfo(allTeams, teamObj, field, high).pct;
+
+  const teamPcts = {
+    fg3_pct: teamPctOf('fg3_pct', true),
+    ts_pct: teamPctOf('ts_pct', true),
+    ast_fg_pct: teamPctOf('ast_fg_pct', true),
+    tov_pct: teamPctOf('tov_pct', false),
+    ftr: teamPctOf('ftr', true),
+    orb_pct: teamPctOf('orb_pct', true),
+    drb_pct: teamPctOf('drb_pct', true),
+    opp_tov_pct: teamPctOf('opp_tov_pct', true),
+    opp_efg_pct: teamPctOf('opp_efg_pct', false)
+  };
+
+  // Zonas frías reales del equipo destino
+  const teamShots = (DATA.shots || []).filter(s => s.team_name === teamObj.team_name);
+  const tzMap = {};
+  teamShots.forEach(s => {
+    if (!s.shot_family) return;
+    if (!tzMap[s.shot_family]) tzMap[s.shot_family] = { att: 0, made: 0 };
+    tzMap[s.shot_family].att++;
+    if (s.made) tzMap[s.shot_family].made++;
+  });
+  const coldZones = Object.entries(tzMap).map(([fam, z]) => {
+    const fg = z.att ? (z.made / z.att) * 100 : 0;
+    const lg = destIdx.zoneFg[fam] ?? fg;
+    return { fam, att: z.att, fg, diff: fg - lg };
+  }).filter(z => z.att >= 10 && z.diff <= -1.5).sort((a, b) => a.diff - b.diff).slice(0, 3);
+
+  // Análisis del plantel actual por posición
+  const destRoster = (DATA.players_summary || []).filter(p => p.team_name === teamObj.team_name && p.mpg >= 8);
+  const creatorLoad = destRoster.filter(p => p.mpg >= 14 && (p.avg_usg_pct || 0) >= 21 && (p.avg_ast_pct || 0) >= 16).length;
+  const posHealth = {};
+  ['Base', 'Exterior', 'Interior'].forEach(pos => {
+    const sub = destRoster.filter(p => p.position_group === pos);
+    const wSum = sub.reduce((a, x) => a + (x.tot_min || x.mpg || 1), 0);
+    const gmsc = wSum ? sub.reduce((a, x) => a + Number(x.game_score || 0) * (x.tot_min || x.mpg || 1), 0) / wSum : 0;
+    const ts = wSum ? sub.reduce((a, x) => a + Number(x.avg_ts_pct || 0) * (x.tot_min || x.mpg || 1), 0) / wSum : 0;
+    const hts = sub.map(x => x.height_cm).filter(Boolean);
+    const avgHt = hts.length ? (hts.reduce((a, b) => a + b, 0) / hts.length) : null;
+    const bench = destIdx.posBench[pos] || { gmsc: 7, ts: 52 };
+    const starters = sub.filter(p => p.mpg >= 18).length;
+    const depthLow = pos === 'Base' ? (sub.length < 2 || starters < 1) : (sub.length < 3 || starters < 2);
+    // Score de necesidad posicional (0..100, mayor = mayor hueco en esa posición)
+    const gmscGap = (bench.gmsc - gmsc) * 8.5;
+    const tsGap = (bench.ts - ts) * 1.4;
+    const needScore = Math.max(15, Math.min(96, Math.round(52 + gmscGap + tsGap + (depthLow ? 14 : 0))));
+    const tag = needScore >= 68 ? 'Hueco prioritario' : needScore >= 46 ? 'Equilibrado' : 'Cubierto';
+    const cls = needScore >= 68 ? 'warn' : needScore >= 46 ? 'neutral' : 'cover';
+    posHealth[pos] = { count: sub.length, starters, gmsc, ts, avgHt, needScore, tag, cls };
+  });
+
+  // Momentos de superposición sobre el plantel destino + liga
+  const overlapCols = ['avg_usg_pct', 'avg_ast_pct', 'avg_ts_pct', 'fg3_rate', 'reb_per_40', 'shot_freq_rim', 'shot_freq_c3', 'shot_freq_perim'];
+  const oMom = getLeagueStatMoments(DATA, destLgKey, overlapCols);
+
+  return { teamObj, destLgKey, destIdx, teamPcts, coldZones, destRoster, creatorLoad, posHealth, overlapCols, oMom };
+}
+
 function jumpToFitWithPlayer(pid, leagueKey) {
   state.fitCandidatePid = Number(pid);
   state.fitCandidateLeague = leagueKey || state.leagueKey;
   switchMainView('scouting');
   switchPlayersSubTab('fit');
+}
+
+function onFitTeamChange() {
+  state.fitSwapPid = null;
+  renderFitAnalyzer();
+}
+
+function onFitSwapChange() {
+  const val = document.getElementById('fitSwapSelect')?.value || '';
+  state.fitSwapPid = val ? Number(val) : null;
+  renderFitAnalyzer();
+}
+
+function setFitRecFilter(kind, val) {
+  if (kind === 'pos') state.fitRecPos = val;
+  else if (kind === 'league') state.fitRecLeague = val;
+  else if (kind === 'role') state.fitRecRole = val;
+  renderFitAnalyzer();
 }
 
 function getFitCandidatePool() {
@@ -5836,13 +6245,13 @@ function onFitCandidateInput(openList = true) {
   const q = normText(input.value.trim());
   const teamDest = document.getElementById('fitTeamSelect')?.value || '';
   const matches = getFitCandidatePool()
-    .filter(p => p.team_name !== teamDest && (!q || normText(p.full_name).includes(q) || normText(p.team_name).includes(q)))
+    .filter(p => !(p.team_name === teamDest && (p.league_key || state.leagueKey) === state.leagueKey) && (!q || normText(p.full_name).includes(q) || normText(p.team_name).includes(q)))
     .slice(0, 12);
 
   box.innerHTML = matches.length ? matches.map(p => `
     <div class="ac-item" onmousedown="selectFitCandidate(${p.player_id}, '${p.league_key || state.leagueKey}')">
-      <div class="team-inline" style="gap:7px">${teamLogoHtml(p.team_name, 18)}<div><strong>${p.full_name}</strong><span class="entity-sub">${p.team_name} · ${p.league || ''}</span></div></div>
-      <div style="display:flex;gap:4px"><span class="role-pill">${p.position_group}</span><span class="role-pill role-${p.role_tier}">${p.role_tier}</span></div>
+      <div class="team-inline" style="gap:7px">${teamLogoHtml(p.team_name, 18)}<div><strong>${p.full_name}</strong><span class="entity-sub">${p.team_name} · ${_LEAGUE_SHORT_NAMES[p.league_key] || p.league || ''}</span></div></div>
+      <div style="display:flex;gap:4px"><span class="role-pill">${p.position_group}</span>${p.height_cm ? `<span class="role-pill">${fmtHeight(p.height_cm)}</span>` : ''}<span class="role-pill role-${p.role_tier}">${p.role_tier}</span></div>
     </div>
   `).join('') : '<div class="ac-item" style="color:var(--text-muted)">Sin coincidencias</div>';
   box.classList.add('open');
@@ -5851,55 +6260,190 @@ function onFitCandidateInput(openList = true) {
 function selectFitCandidate(pid, leagueKey) {
   state.fitCandidatePid = Number(pid);
   state.fitCandidateLeague = leagueKey || state.leagueKey;
-  const found = findPlayerAnyLeague(pid).player;
+  const ds = (leagueKey && typeof DATASETS !== 'undefined' && DATASETS[leagueKey]) || null;
+  const found = (ds && (ds.players_summary || []).find(x => x.player_id === Number(pid))) || findPlayerAnyLeague(pid).player;
   const inp = document.getElementById('fitPlayerInput');
   if (inp && found) inp.value = `${found.full_name} (${found.team_name})`;
   document.getElementById('fitPlayerSugg')?.classList.remove('open');
   renderFitAnalyzer();
 }
 
-function computeFitForPair(teamObj, playerObj, playerDs) {
-  const allTeams = DATA.teams_summary || [];
-  const pPool = (playerDs && playerDs.players_summary) || (DATA.players_summary || []);
+function computeFitForPair(teamObj, playerObj, playerDs, teamCtx = null, swapPlayer = null) {
+  const ctx = teamCtx || buildFitTeamContext(teamObj);
+  const pLgKey = playerObj.league_key || (playerDs && playerDs.meta && playerDs.meta.league_key) || state.leagueKey;
+  const pIdx = getLeagueFitIndex(playerDs || DATA, pLgKey);
+  const pos = playerObj.position_group || 'Exterior';
+  const posW = POS_FIT_DIM_WEIGHTS[pos] || POS_FIT_DIM_WEIGHTS.Exterior;
 
-  const teamPctOf = (field, high) => computeRankInfo(allTeams, teamObj, field, high).pct;
-  const playerPctOf = (field, high) => {
-    const valid = pPool.filter(x => x[field] !== null && x[field] !== undefined && x.mpg >= 8);
-    if (valid.length <= 1) return 50;
-    const v = Number(playerObj[field] ?? 0);
-    const below = valid.filter(x => high ? Number(x[field]) < v : Number(x[field]) > v).length;
-    return Math.max(1, Math.min(99, Math.round((below / valid.length) * 100)));
+  // Percentil justo: 60% dentro de su propia posición + 40% liga completa (no castiga al Base por ORB ni al 5 por AST)
+  const pPctOf = (field, high) => {
+    const raw = playerObj[field];
+    if (raw === null || raw === undefined || Number.isNaN(Number(raw))) return 50;
+    const v = Number(raw);
+    if (field === 'on_drtg' && v < 40) return 50;
+    const pArr = (pIdx.posSorted[pos] && pIdx.posSorted[pos][field]) || [];
+    const aArr = pIdx.allSorted[field] || [];
+    const posP = pArr.length >= 5 ? _pctFromSorted(pArr, v, high) : _pctFromSorted(aArr, v, high);
+    const allP = _pctFromSorted(aArr, v, high);
+    return Math.round(0.60 * posP + 0.40 * allP);
   };
 
+  const tP = ctx.teamPcts;
   const dims = [
-    { name: 'Espaciado Exterior (3P)', tLbl: '3P%', tVal: `${teamObj.fg3_pct ?? 0}%`, tPct: teamPctOf('fg3_pct', true), pLbl: 'PPT 3', pVal: `${playerObj.avg_ppt3} (${playerObj.fg3_pct ?? 0}%)`, pPct: playerPctOf('avg_ppt3', true) },
-    { name: 'Eficiencia de Anotación', tLbl: 'TS%', tVal: `${teamObj.ts_pct}%`, tPct: teamPctOf('ts_pct', true), pLbl: 'TS%', pVal: `${playerObj.avg_ts_pct}%`, pPct: playerPctOf('avg_ts_pct', true) },
-    { name: 'Creación y Fluidez', tLbl: '% Asist.', tVal: `${teamObj.ast_fg_pct}%`, tPct: teamPctOf('ast_fg_pct', true), pLbl: 'AST%', pVal: `${playerObj.avg_ast_pct}%`, pPct: playerPctOf('avg_ast_pct', true) },
-    { name: 'Cuidado del Balón', tLbl: 'TOV%', tVal: `${teamObj.tov_pct}%`, tPct: teamPctOf('tov_pct', false), pLbl: 'TOV%', pVal: `${playerObj.avg_tov_pct ?? 0}%`, pPct: playerPctOf('avg_tov_pct', false) },
-    { name: 'Agresividad al Aro / Libres', tLbl: 'FTr', tVal: `${teamObj.ftr}`, tPct: teamPctOf('ftr', true), pLbl: 'FTr', pVal: `${playerObj.ftr}`, pPct: playerPctOf('ftr', true) },
-    { name: 'Rebote Ofensivo', tLbl: 'ORB%', tVal: `${teamObj.orb_pct}%`, tPct: teamPctOf('orb_pct', true), pLbl: 'ORB%', pVal: `${playerObj.avg_orb_pct ?? 0}%`, pPct: playerPctOf('avg_orb_pct', true) },
-    { name: 'Rebote Defensivo', tLbl: 'DRB%', tVal: `${teamObj.drb_pct}%`, tPct: teamPctOf('drb_pct', true), pLbl: 'DRB%', pVal: `${playerObj.avg_drb_pct ?? 0}%`, pPct: playerPctOf('avg_drb_pct', true) },
-    { name: 'Disrupción Defensiva', tLbl: 'Opp TOV%', tVal: `${teamObj.opp_tov_pct ?? '—'}%`, tPct: teamPctOf('opp_tov_pct', true), pLbl: 'STOCKS', pVal: `${playerObj.stocks}`, pPct: playerPctOf('stocks', true) }
+    { id: 'spacing',  name: 'Espaciado Exterior (3P)',  tLbl: '3P%',      tVal: `${teamObj.fg3_pct ?? 0}%`,     tPct: tP.fg3_pct,     pLbl: 'PPT 3',  pVal: `${playerObj.avg_ppt3} (${playerObj.fg3_pct ?? 0}%)`, pPct: Math.round(0.65 * pPctOf('avg_ppt3', true) + 0.35 * pPctOf('fg3_rate', true)) },
+    { id: 'eff',      name: 'Eficiencia de Anotación',  tLbl: 'TS%',      tVal: `${teamObj.ts_pct}%`,           tPct: tP.ts_pct,      pLbl: 'TS%',    pVal: `${playerObj.avg_ts_pct}%`,                           pPct: pPctOf('avg_ts_pct', true) },
+    { id: 'creation', name: 'Creación y Fluidez',       tLbl: '% Asist.', tVal: `${teamObj.ast_fg_pct}%`,       tPct: tP.ast_fg_pct,  pLbl: 'AST%',   pVal: `${playerObj.avg_ast_pct}%`,                          pPct: pPctOf('avg_ast_pct', true) },
+    { id: 'ballsec',  name: 'Cuidado del Balón',        tLbl: 'TOV%',     tVal: `${teamObj.tov_pct}%`,          tPct: tP.tov_pct,     pLbl: 'TOV%',   pVal: `${playerObj.avg_tov_pct ?? 0}%`,                     pPct: pPctOf('avg_tov_pct', false) },
+    { id: 'ftr',      name: 'Agresividad al Aro / TL',  tLbl: 'FTr',      tVal: `${teamObj.ftr}`,               tPct: tP.ftr,         pLbl: 'FTr',    pVal: `${playerObj.ftr}`,                                   pPct: pPctOf('ftr', true) },
+    { id: 'orb',      name: 'Rebote Ofensivo',          tLbl: 'ORB%',     tVal: `${teamObj.orb_pct}%`,          tPct: tP.orb_pct,     pLbl: 'ORB%',   pVal: `${playerObj.avg_orb_pct ?? 0}%`,                     pPct: pPctOf('avg_orb_pct', true) },
+    { id: 'drb',      name: 'Rebote Defensivo',         tLbl: 'DRB%',     tVal: `${teamObj.drb_pct}%`,          tPct: tP.drb_pct,     pLbl: 'DRB%',   pVal: `${playerObj.avg_drb_pct ?? 0}%`,                     pPct: pPctOf('avg_drb_pct', true) },
+    { id: 'perimDef', name: 'Disrupción Perimetral',    tLbl: 'Opp TOV%', tVal: `${teamObj.opp_tov_pct ?? '—'}%`,tPct: tP.opp_tov_pct, pLbl: 'Rob/40', pVal: `${f1(playerObj.stl_40)} (${playerObj.stocks} st)`,   pPct: Math.round(0.65 * pPctOf('stl_40', true) + 0.35 * pPctOf('stocks', true)) },
+    { id: 'rimDef',   name: 'Defensa / Protección Aro', tLbl: 'Opp eFG%', tVal: `${teamObj.opp_efg_pct ?? '—'}%`,tPct: tP.opp_efg_pct, pLbl: 'Tap/40', pVal: `${f1(playerObj.blk_40)} · DRtg ${f1(playerObj.on_drtg)}`, pPct: Math.round(0.55 * pPctOf('blk_40', true) + 0.45 * pPctOf('on_drtg', false)) }
   ];
 
-  let scoreSum = 0, wSum = 0, deficitsCovered = 0;
+  // PILAR 1 (40%): Cobertura de déficits ponderada por necesidad continua e incumbencia posicional
+  let defSum = 0, defW = 0, deficitsCovered = 0;
   dims.forEach(d => {
-    const needW = d.tPct < 45 ? 1.8 : 1.0;
+    const relW = posW[d.id] ?? 1.0;
+    const needW = (0.45 + 1.85 * Math.pow(Math.max(0, 100 - d.tPct) / 100, 1.35)) * relW;
     let status = 'neutral', statusLbl = 'Neutral';
-    if (d.tPct < 45 && d.pPct >= 62) { status = 'cover'; statusLbl = 'Cubre déficit'; deficitsCovered++; }
-    else if (d.tPct >= 45 && d.pPct >= 70) { status = 'boost'; statusLbl = 'Potencia fortaleza'; }
-    else if (d.tPct < 45 && d.pPct < 40) { status = 'warn'; statusLbl = 'No resuelve déficit'; }
+    if (relW < 0.45) {
+      status = 'neutral'; statusLbl = 'Rol secundario';
+    } else if (d.tPct < 45 && d.pPct >= 62) {
+      status = 'cover'; statusLbl = 'Cubre déficit'; deficitsCovered++;
+    } else if (d.tPct >= 45 && d.pPct >= 70) {
+      status = 'boost'; statusLbl = 'Potencia fortaleza';
+    } else if (d.tPct < 45 && d.pPct < 40) {
+      status = 'warn'; statusLbl = 'No resuelve déficit';
+    }
+    d.relW = relW;
     d.status = status;
     d.statusLbl = statusLbl;
-    scoreSum += d.pPct * needW;
-    wSum += needW;
+    defSum += d.pPct * needW;
+    defW += needW;
   });
+  const deficitScore = Math.round(defSum / Math.max(0.01, defW));
 
-  // Ajuste leve por compatibilidad de Pace
+  // PILAR 2 (25%): Necesidad posicional + Complemento de uso / juego sin balón (o Upgrade en modo Swap)
+  const pHealth = ctx.posHealth[pos] || { needScore: 55, avgHt: null };
+  let posUseScore = pHealth.needScore;
+  let usageNote = '';
+  const ast3 = playerObj.assisted_fg3_pct;
+  const ast2 = playerObj.assisted_fg2_pct;
+  const usg = Number(playerObj.avg_usg_pct || 18);
+  const astPct = Number(playerObj.avg_ast_pct || 10);
+
+  if (swapPlayer) {
+    // En modo reemplazo: premiar cuánto mejora el candidato sobre el jugador saliente
+    const dGmsc = (Number(playerObj.game_score || 0) - Number(swapPlayer.game_score || 0)) * 5.2;
+    const dTs = (Number(playerObj.avg_ts_pct || 50) - Number(swapPlayer.avg_ts_pct || 50)) * 1.4;
+    const samePosBonus = swapPlayer.position_group === pos ? 10 : -8;
+    posUseScore = Math.max(15, Math.min(98, Math.round(62 + dGmsc + dTs + samePosBonus)));
+    usageNote = swapPlayer.position_group === pos
+      ? `Reemplazo directo de ${swapPlayer.full_name} (${pos}): ${dGmsc >= 0 ? 'eleva' : 'reduce'} producción neta.`
+      : `Cambio de perfil posicional: sale ${swapPlayer.position_group} (${swapPlayer.full_name}) y entra ${pos}.`;
+  } else {
+    const isOffBall = ((ast3 !== null && ast3 !== undefined && ast3 >= 62) || (ast2 !== null && ast2 !== undefined && ast2 >= 58)) && usg <= 22.5;
+    const isBallDom = usg >= 24.5 && (ast3 === null || ast3 === undefined || ast3 < 52);
+    if (ctx.creatorLoad >= 2 && isOffBall) {
+      posUseScore += 12;
+      usageNote = `Excelente complemento sin balón (${ast3 != null ? Math.round(ast3) + '% 3P asist.' : 'finalizador'}): potencia a los ${ctx.creatorLoad} creadores ya existentes.`;
+    } else if (tP.ast_fg_pct < 45 && astPct >= 18) {
+      posUseScore += 11;
+      usageNote = `Aporta generación sobre el drible (AST% ${astPct}%) para un ataque con baja fluidez de pase.`;
+    } else if (ctx.creatorLoad >= 2 && isBallDom) {
+      posUseScore -= 13;
+      usageNote = `Alerta de choque de uso: ${teamObj.team_name} ya tiene ${ctx.creatorLoad} generadores de alto USG% y el candidato demanda ${usg}% USG%.`;
+    } else {
+      usageNote = `Balance de uso manejable (USG% ${usg}% · ${ast3 != null ? Math.round(ast3) + '% 3P C&S' : 'rol equilibrado'}).`;
+    }
+    posUseScore = Math.max(15, Math.min(98, Math.round(posUseScore)));
+  }
+
+  // PILAR 3 (15%): Sinergia de Zonas Frías (comparando al candidato contra SU PROPIA liga)
+  const candZonesRaw = pIdx.shotsByPid[playerObj.player_id] || {};
+  const candZoneMap = {};
+  Object.entries(candZonesRaw).forEach(([fam, z]) => {
+    const fg = z.att ? (z.made / z.att) * 100 : 0;
+    const lg = pIdx.zoneFg[fam] ?? fg;
+    candZoneMap[fam] = { fam, att: z.att, fg, diff: fg - lg };
+  });
+  let zoneScore = 58;
+  let coldZonesHelped = 0;
+  if (ctx.coldZones.length) {
+    let zAcc = 0, zCnt = 0;
+    ctx.coldZones.forEach(tz => {
+      const cz = candZoneMap[tz.fam];
+      if (cz && cz.att >= 4) {
+        const zP = Math.max(15, Math.min(98, Math.round(56 + cz.diff * 3.4)));
+        if (cz.diff >= 2.0) coldZonesHelped++;
+        zAcc += zP;
+        zCnt++;
+      } else {
+        zAcc += 46;
+        zCnt++;
+      }
+    });
+    zoneScore = Math.round(zAcc / Math.max(1, zCnt));
+  }
+
+  // Superposición real con el plantel destino (excluyendo al jugador saliente en modo Swap)
+  const overlaps = ctx.destRoster
+    .filter(rp => !swapPlayer || rp.player_id !== swapPlayer.player_id)
+    .map(rp => {
+      const sq = ctx.overlapCols.reduce((acc, c) => {
+        const std = (ctx.oMom[c] && ctx.oMom[c].std) || 1;
+        return acc + (((Number(rp[c] || 0) - Number(playerObj[c] || 0)) / std) ** 2);
+      }, 0) / ctx.overlapCols.length;
+      const sim = Number((Math.exp(-0.46 * Math.sqrt(sq)) * 100).toFixed(0));
+      return { ...rp, overlap_pct: sim, samePos: rp.position_group === pos };
+    })
+    .sort((a, b) => (b.samePos - a.samePos) || (b.overlap_pct - a.overlap_pct));
+
+  // PILAR 4 (20%): Impacto Neto, Ritmo, Altura y Penalización por Redundancia
+  const gmscPct = pPctOf('game_score', true);
+  const netPct = pPctOf('on_net', true);
+  let impactScore = Math.round(0.55 * gmscPct + 0.45 * netPct);
   const paceDiff = Math.abs((playerObj.team_pace || 72) - (teamObj.pace || 72));
-  const pacePenalty = paceDiff > 6 ? 4 : 0;
-  const fitScore = Math.max(15, Math.min(99, Math.round((scoreSum / Math.max(1, wSum)) - pacePenalty)));
-  return { fitScore, dims, deficitsCovered, paceDiff };
+  if (paceDiff <= 3.5) impactScore += 4;
+  else if (paceDiff > 6.5) impactScore -= 6;
+  const htBonus = (playerObj.height_cm && pHealth.avgHt && (playerObj.height_cm - pHealth.avgHt) >= 4) ? 5 : 0;
+  impactScore += htBonus;
+  const topSamePosStarter = overlaps.find(o => o.samePos && o.mpg >= 18);
+  const redundancyPenalty = (!swapPlayer && topSamePosStarter && topSamePosStarter.overlap_pct >= 78) ? 10 : 0;
+  impactScore = Math.max(15, Math.min(98, impactScore - redundancyPenalty));
+
+  // Factor transparente de salto de categoría (cross-league translation)
+  const destTier = _LEAGUE_TIER_RANK[ctx.destLgKey] ?? 2;
+  const candTier = _LEAGUE_TIER_RANK[pLgKey] ?? destTier;
+  const tierGap = candTier - destTier; // >0: sube de categoría (ej. Federal -> LNB); <0: baja de categoría
+  let tierAdj = 0;
+  let tierNotice = '';
+  if (tierGap >= 0.5) {
+    tierAdj = -Math.round(tierGap * 3.5);
+    tierNotice = `Salto de categoría (${_LEAGUE_SHORT_NAMES[pLgKey] || pLgKey} → ${_LEAGUE_SHORT_NAMES[ctx.destLgKey] || ctx.destLgKey}): se aplicó ajuste de traducción (${tierAdj} pts)`;
+  } else if (tierGap <= -0.5) {
+    tierAdj = 2;
+    tierNotice = `Experiencia en categoría superior (${_LEAGUE_SHORT_NAMES[pLgKey] || pLgKey} → ${_LEAGUE_SHORT_NAMES[ctx.destLgKey] || ctx.destLgKey})`;
+  }
+
+  const rawFit = 0.40 * deficitScore + 0.25 * posUseScore + 0.15 * zoneScore + 0.20 * impactScore + tierAdj;
+  const fitScore = Math.max(15, Math.min(99, Math.round(rawFit)));
+
+  return {
+    fitScore,
+    subScores: { deficit: deficitScore, posUse: posUseScore, zones: zoneScore, impact: impactScore },
+    dims,
+    deficitsCovered,
+    coldZonesHelped,
+    candZoneMap,
+    overlaps: overlaps.slice(0, 3),
+    redundancyPenalty,
+    paceDiff,
+    usageNote,
+    tierNotice,
+    tierGap
+  };
 }
 
 function renderFitAnalyzer() {
@@ -5914,10 +6458,32 @@ function renderFitAnalyzer() {
   const teamObj = (DATA.teams_summary || []).find(t => t.team_name === teamName);
   if (!teamObj) return;
 
-  // Si no hay candidato elegido, elegir automáticamente uno bueno de otro club
+  const teamCtx = buildFitTeamContext(teamObj);
+
+  // Poblar selector de Reemplazo (Swap) con la rotación actual del club destino
+  const swapSel = document.getElementById('fitSwapSelect');
+  if (swapSel) {
+    const rosterSorted = [...teamCtx.destRoster].sort((a, b) => (b.mpg || 0) - (a.mpg || 0));
+    swapSel.innerHTML = `<option value="">+ Refuerzo adicional</option>` +
+      rosterSorted.map(rp => `<option value="${rp.player_id}">Reemplazar a: ${rp.full_name} (${rp.position_group} · ${rp.mpg}m)</option>`).join('');
+    if (state.fitSwapPid && rosterSorted.some(r => r.player_id === state.fitSwapPid)) {
+      swapSel.value = String(state.fitSwapPid);
+    } else {
+      state.fitSwapPid = null;
+      swapSel.value = '';
+    }
+  }
+  const swapPlayer = state.fitSwapPid ? teamCtx.destRoster.find(r => r.player_id === state.fitSwapPid) || null : null;
+
+  // Si no hay candidato elegido, elegir automáticamente el #1 mejor encaje real para este club
   let candRes = state.fitCandidatePid ? findPlayerAnyLeague(state.fitCandidatePid) : { player: null, ds: DATA };
-  if (!candRes.player || candRes.player.team_name === teamName) {
-    const fallback = (DATA.players_summary || []).find(p => p.team_name !== teamName && p.mpg >= 18);
+  if (state.fitCandidateLeague && typeof DATASETS !== 'undefined' && DATASETS[state.fitCandidateLeague]) {
+    const exactDs = DATASETS[state.fitCandidateLeague];
+    const exactP = (exactDs.players_summary || []).find(p => p.player_id === state.fitCandidatePid);
+    if (exactP) candRes = { player: exactP, ds: exactDs };
+  }
+  if (!candRes.player || (candRes.player.team_name === teamName && (candRes.player.league_key || state.leagueKey) === state.leagueKey)) {
+    const fallback = (DATA.players_summary || []).find(p => p.team_name !== teamName && p.mpg >= 16);
     if (fallback) {
       state.fitCandidatePid = fallback.player_id;
       state.fitCandidateLeague = fallback.league_key || state.leagueKey;
@@ -5929,84 +6495,160 @@ function renderFitAnalyzer() {
   const cand = candRes.player;
   if (!cand) { out.innerHTML = ''; return; }
 
-  const fit = computeFitForPair(teamObj, cand, candRes.ds);
+  const fit = computeFitForPair(teamObj, cand, candRes.ds, teamCtx, swapPlayer);
 
-  // Zonas frías del equipo vs zonas calientes del candidato
-  const teamShots = (DATA.shots || []).filter(s => s.team_name === teamName);
-  const candShots = (candRes.ds.shots || []).filter(s => s.player_id === cand.player_id);
-  const zoneProfile = list => {
-    const m = {};
-    list.forEach(s => { if (!m[s.shot_family]) m[s.shot_family] = { att: 0, made: 0 }; m[s.shot_family].att++; if (s.made) m[s.shot_family].made++; });
-    return Object.entries(m).map(([fam, z]) => {
-      const fg = z.att ? (z.made / z.att) * 100 : 0;
-      const lg = leagueZoneAvg[fam]?.fg ?? fg;
-      return { fam, att: z.att, fg, diff: fg - lg };
-    });
-  };
-  const teamCold = zoneProfile(teamShots).filter(z => z.att >= 10 && z.diff <= -1.5).sort((a, b) => a.diff - b.diff).slice(0, 3);
-  const candZoneMap = Object.fromEntries(zoneProfile(candShots).map(z => [z.fam, z]));
-
-  // Superposición con el plantel actual del equipo destino
-  const destRoster = (DATA.players_summary || []).filter(p => p.team_name === teamName && p.mpg >= 8);
-  const overlapCols = ['avg_usg_pct', 'avg_ast_pct', 'avg_ts_pct', 'fg3_rate', 'reb_per_40', 'shot_freq_rim', 'shot_freq_c3', 'shot_freq_perim'];
-  const allForOverlap = [cand, ...destRoster];
-  const oMeans = {}, oStds = {};
-  overlapCols.forEach(c => {
-    const vals = allForOverlap.map(x => Number(x[c] || 0));
-    const m = vals.reduce((a, b) => a + b, 0) / Math.max(1, vals.length);
-    const s = Math.sqrt(vals.reduce((a, b) => a + (b - m) ** 2, 0) / Math.max(1, vals.length)) || 1;
-    oMeans[c] = m; oStds[c] = s;
+  // Top 10 recomendaciones filtrables del mercado (ultrarrápido gracias a _fitLeagueIndexCache)
+  const recPos = state.fitRecPos || 'ALL';
+  const recLg = state.fitRecLeague || 'ALL';
+  const recRole = state.fitRecRole || 'ALL';
+  const rawPool = getFitCandidatePool();
+  const seenRec = new Set();
+  const poolRecs = rawPool.filter(p => {
+    const plk = p.league_key || state.leagueKey;
+    if (p.team_name === teamName && plk === state.leagueKey) return false;
+    if (p.mpg < 14 || p.gp < 4) return false;
+    if (recPos !== 'ALL' && p.position_group !== recPos) return false;
+    if (recLg === 'CURRENT' && plk !== state.leagueKey) return false;
+    if (recLg !== 'ALL' && recLg !== 'CURRENT' && plk !== recLg) return false;
+    if (recRole !== 'ALL' && p.role_tier !== recRole) return false;
+    const dk = `${normText(p.full_name)}|${p.player_id}`;
+    if (seenRec.has(dk)) return false;
+    seenRec.add(dk);
+    return true;
   });
-  const overlaps = destRoster.map(rp => {
-    const sq = overlapCols.reduce((acc, c) => acc + (((Number(rp[c] || 0) - Number(cand[c] || 0)) / oStds[c]) ** 2), 0) / overlapCols.length;
-    const sim = Number((Math.exp(-0.45 * Math.sqrt(sq)) * 100).toFixed(0));
-    return { ...rp, overlap_pct: sim, samePos: rp.position_group === cand.position_group };
-  }).sort((a, b) => (b.samePos - a.samePos) || (b.overlap_pct - a.overlap_pct)).slice(0, 3);
 
-  // Top 5 recomendaciones automáticas del mercado para este equipo
-  const poolRecs = getFitCandidatePool().filter(p => p.team_name !== teamName && p.mpg >= 16 && p.gp >= 4);
   const topFits = poolRecs.map(p => {
     const dsOfP = (typeof DATASETS !== 'undefined' && DATASETS[p.league_key]) || DATA;
-    const f = computeFitForPair(teamObj, p, dsOfP);
-    return { p, fitScore: f.fitScore, covered: f.deficitsCovered };
-  }).sort((a, b) => (b.fitScore - a.fitScore) || (b.covered - a.covered)).slice(0, 5);
+    const f = computeFitForPair(teamObj, p, dsOfP, teamCtx, swapPlayer);
+    return { p, fitScore: f.fitScore, covered: f.deficitsCovered, sub: f.subScores, tierGap: f.tierGap };
+  }).sort((a, b) => (b.fitScore - a.fitScore) || (b.covered - a.covered)).slice(0, 10);
 
-  const scoreClr = fit.fitScore >= 75 ? '#059669' : fit.fitScore >= 58 ? '#d97706' : '#dc2626';
+  // Top 3 déficits reales del equipo destino para el strip diagnóstico
+  const teamDeficitsTop = [
+    { lbl: '3P%', pct: teamCtx.teamPcts.fg3_pct, val: `${teamObj.fg3_pct ?? 0}%` },
+    { lbl: 'TS%', pct: teamCtx.teamPcts.ts_pct, val: `${teamObj.ts_pct}%` },
+    { lbl: '% Asist.', pct: teamCtx.teamPcts.ast_fg_pct, val: `${teamObj.ast_fg_pct}%` },
+    { lbl: 'TOV%', pct: teamCtx.teamPcts.tov_pct, val: `${teamObj.tov_pct}%` },
+    { lbl: 'ORB%', pct: teamCtx.teamPcts.orb_pct, val: `${teamObj.orb_pct}%` },
+    { lbl: 'DRB%', pct: teamCtx.teamPcts.drb_pct, val: `${teamObj.drb_pct}%` },
+    { lbl: 'Opp eFG%', pct: teamCtx.teamPcts.opp_efg_pct, val: `${teamObj.opp_efg_pct ?? '—'}%` },
+    { lbl: 'Opp TOV%', pct: teamCtx.teamPcts.opp_tov_pct, val: `${teamObj.opp_tov_pct ?? '—'}%` }
+  ].sort((a, b) => a.pct - b.pct).slice(0, 3);
+
+  const scoreClr = fit.fitScore >= 75 ? '#047857' : fit.fitScore >= 58 ? '#b45309' : '#be123c';
   const r = 38, C = 2 * Math.PI * r;
   const dash = `${((fit.fitScore / 100) * C).toFixed(1)} ${C.toFixed(1)}`;
   const verdict = fit.fitScore >= 75
-    ? `Encaje muy alto: cubre ${fit.deficitsCovered} déficit(s) reales de ${teamObj.team_name} y eleva el techo del plantel.`
+    ? `Encaje muy alto: cubre ${fit.deficitsCovered} déficit(s) clave de ${teamObj.team_name} y complementa la rotación.`
     : fit.fitScore >= 58
-      ? `Encaje sólido: aporta valor en ${fit.deficitsCovered} área(s) de necesidad con adaptación táctica manejable.`
-      : `Encaje moderado/bajo: sus principales virtudes no atacan los mayores déficits actuales de ${teamObj.team_name}.`;
+      ? `Encaje sólido: suma valor en ${fit.deficitsCovered} área(s) de necesidad con adaptación táctica manejable.`
+      : `Encaje moderado/bajo: sus fortalezas no atacan las prioridades actuales de ${teamObj.team_name} o hay redundancia.`;
 
   const paceNote = Math.abs((cand.team_pace || 72) - (teamObj.pace || 72)) <= 3.5
-    ? `Ritmo muy compatible (${cand.team_pace} pos/40m en su equipo vs. ${teamObj.pace} en ${teamObj.team_name}).`
+    ? `Ritmo muy compatible (${cand.team_pace} vs. ${teamObj.pace} pos/40m).`
     : (cand.team_pace > teamObj.pace
-      ? `Viene de un contexto más rápido (Pace ${cand.team_pace} vs. ${teamObj.pace} en ${teamObj.team_name}): podría requerir adaptación a más juego estacionado.`
-      : `Viene de un contexto más pausado (Pace ${cand.team_pace} vs. ${teamObj.pace} en ${teamObj.team_name}): ganaría posesiones en transición.`);
+      ? `Viene de un ritmo más rápido (${cand.team_pace} vs. ${teamObj.pace} pos/40m): requerirá adaptación a más 5×5 estacionado.`
+      : `Viene de un ritmo más pausado (${cand.team_pace} vs. ${teamObj.pace} pos/40m): ganará posesiones en transición.`);
+
+  // Tarjeta What-If Swap si se eligió un jugador saliente
+  let swapHtml = '';
+  if (swapPlayer) {
+    const swapMetrics = [
+      { lbl: 'Pts / 40m', a: cand.pts_40, b: swapPlayer.pts_40, dec: 1, suf: '', high: true },
+      { lbl: 'TS%', a: cand.avg_ts_pct, b: swapPlayer.avg_ts_pct, dec: 1, suf: '%', high: true },
+      { lbl: '3P%', a: cand.fg3_pct, b: swapPlayer.fg3_pct, dec: 1, suf: '%', high: true },
+      { lbl: 'AST%', a: cand.avg_ast_pct, b: swapPlayer.avg_ast_pct, dec: 1, suf: '%', high: true },
+      { lbl: 'Reb / 40m', a: cand.reb_per_40, b: swapPlayer.reb_per_40, dec: 1, suf: '', high: true },
+      { lbl: 'STOCKS', a: cand.stocks, b: swapPlayer.stocks, dec: 1, suf: '', high: true },
+      { lbl: 'TOV%', a: cand.avg_tov_pct, b: swapPlayer.avg_tov_pct, dec: 1, suf: '%', high: false },
+      { lbl: 'Net On', a: cand.on_net, b: swapPlayer.on_net, dec: 1, suf: '', high: true },
+      ...(cand.height_cm && swapPlayer.height_cm ? [{ lbl: 'Altura', a: cand.height_cm, b: swapPlayer.height_cm, dec: 0, suf: ' cm', high: true }] : [])
+    ];
+    swapHtml = `
+      <div class="card fit-swap-card">
+        <div class="card-header" style="margin-bottom:10px">
+          <div>
+            <h3 class="card-title">Simulación de Reemplazo (What-If): Entra ${cand.full_name} ↔ Sale ${swapPlayer.full_name}</h3>
+            <p class="card-desc">Delta directo por indicador al reemplazar a ${swapPlayer.full_name} (${swapPlayer.position_group} · ${swapPlayer.mpg} min/PJ) en la rotación de ${teamObj.team_name}</p>
+          </div>
+          <button class="btn-outline-sm" onclick="compareTwoPlayers(${cand.player_id}, ${swapPlayer.player_id})">Comparar completo →</button>
+        </div>
+        <div class="fit-swap-grid">
+          ${swapMetrics.map(m => {
+            const va = Number(m.a ?? 0), vb = Number(m.b ?? 0);
+            const d = va - vb;
+            const good = m.high ? d > 0.05 : d < -0.05;
+            const bad = m.high ? d < -0.05 : d > 0.05;
+            const sgn = d > 0 ? '+' : '';
+            const aTxt = m.lbl === 'Altura' ? fmtHeight(va) : `${va.toFixed(m.dec)}${m.suf}`;
+            const bTxt = m.lbl === 'Altura' ? fmtHeight(vb) : `${vb.toFixed(m.dec)}${m.suf}`;
+            return `<div class="fit-swap-cell">
+              <div class="kpi-label">${m.lbl}</div>
+              <div style="font-size:0.96rem;font-weight:800;margin:2px 0">${aTxt} <span class="sim-delta-chip ${good ? 'pos' : bad ? 'neg' : ''}">${sgn}${d.toFixed(m.dec)}${m.suf === ' cm' ? 'cm' : ''}</span></div>
+              <div style="font-size:0.68rem;color:var(--text-muted)">Saliente: ${bTxt}</div>
+            </div>`;
+          }).join('')}
+        </div>
+      </div>
+    `;
+  }
+
+  const subBarsHtml = [
+    { lbl: 'Déficits (40%)', val: fit.subScores.deficit },
+    { lbl: 'Posición / Uso (25%)', val: fit.subScores.posUse },
+    { lbl: 'Zonas Frías (15%)', val: fit.subScores.zones },
+    { lbl: 'Impacto / Redund. (20%)', val: fit.subScores.impact }
+  ].map(sb => `
+    <div class="fit-sub-item">
+      <div style="display:flex;justify-content:space-between;font-size:0.7rem;color:var(--text-secondary)"><span>${sb.lbl}</span><strong>${sb.val}</strong></div>
+      <div class="fit-sub-track"><div style="width:${sb.val}%;background:${pctColorHex(sb.val)}"></div></div>
+    </div>
+  `).join('');
 
   out.innerHTML = `
+    <div class="card fit-needs-strip">
+      <div class="fit-needs-col">
+        <div class="fit-needs-title">Diagnóstico de ${teamObj.team_name} · Mayores Déficits</div>
+        <div class="fit-needs-pills">
+          ${teamDeficitsTop.map(d => `<span class="fit-need-pill"><strong>${d.lbl}</strong> ${d.val} <span style="color:var(--neg)">(P${d.pct})</span></span>`).join('')}
+        </div>
+      </div>
+      <div class="fit-needs-col">
+        <div class="fit-needs-title">Balance Posicional del Plantel (clic para filtrar mercado)</div>
+        <div class="fit-needs-pills">
+          ${['Base', 'Exterior', 'Interior'].map(pos => {
+            const ph = teamCtx.posHealth[pos];
+            const active = state.fitRecPos === pos;
+            return `<button type="button" class="fit-pos-pill ${ph.cls} ${active ? 'selected' : ''}" onclick="setFitRecFilter('pos', '${active ? 'ALL' : pos}')" title="${ph.count} jugadores · GmSc prom. ${ph.gmsc.toFixed(1)}${ph.avgHt ? ' · Alt. prom. ' + fmtHeight(ph.avgHt) : ''}">
+              <strong>${pos}s</strong> · ${ph.tag}${ph.avgHt ? ` (${fmtHeight(ph.avgHt)})` : ''}
+            </button>`;
+          }).join('')}
+        </div>
+      </div>
+    </div>
+
     <div class="fit-hero-card">
       <div style="text-align:center">
         <svg viewBox="0 0 96 96" width="96" height="96">
-          <circle cx="48" cy="48" r="${r}" fill="none" stroke="#e2e8f0" stroke-width="8"/>
+          <circle cx="48" cy="48" r="${r}" fill="none" stroke="#e7e3d8" stroke-width="8"/>
           <circle cx="48" cy="48" r="${r}" fill="none" stroke="${scoreClr}" stroke-width="8" stroke-linecap="round" stroke-dasharray="${dash}" transform="rotate(-90 48 48)"/>
-          <text x="48" y="47" text-anchor="middle" fill="#0f172a" font-size="22" font-weight="800">${fit.fitScore}</text>
-          <text x="48" y="61" text-anchor="middle" fill="#64748b" font-size="8.5" font-weight="700">FIT / 100</text>
+          <text x="48" y="47" text-anchor="middle" fill="#141413" font-size="22" font-weight="800">${fit.fitScore}</text>
+          <text x="48" y="61" text-anchor="middle" fill="#78716c" font-size="8.5" font-weight="700">FIT / 100</text>
         </svg>
       </div>
       <div>
         <div class="team-inline" style="gap:10px;flex-wrap:wrap;margin-bottom:6px">
           ${playerPhotoHtml(cand, 42, true)}
           <div>
-            <div style="font-size:1.12rem;font-weight:800">${cand.full_name} <span style="color:var(--text-muted);font-weight:500">→</span> <span style="color:var(--accent)">${teamObj.team_name}</span></div>
+            <div style="font-size:1.12rem;font-weight:800">${cand.full_name} <span style="color:var(--text-muted);font-weight:500">${swapPlayer ? '↔' : '→'}</span> <span style="color:var(--accent)">${teamObj.team_name}</span>${swapPlayer ? ` <span class="fit-badge boost" style="vertical-align:middle;margin-left:4px">Por ${swapPlayer.full_name}</span>` : ''}</div>
             <div class="team-inline" style="gap:6px;font-size:0.78rem;color:var(--text-secondary)">
-              ${teamLogoHtml(cand.team_name, 18)} <span>Actual: ${cand.team_name} (${cand.league || ''}) · ${cand.position_group} · ${cand.role_tier} · ${cand.ppg} pts · ${cand.avg_ts_pct}% TS</span>
+              ${teamLogoHtml(cand.team_name, 18)} <span>Actual: ${cand.team_name} (${_LEAGUE_SHORT_NAMES[cand.league_key] || cand.league || ''}) · ${cand.position_group}${cand.height_cm ? ' · ' + fmtHeight(cand.height_cm) : ''} · ${cand.role_tier} · ${cand.ppg} pts · ${cand.avg_ts_pct}% TS</span>
             </div>
           </div>
         </div>
-        <div style="font-size:0.84rem;color:var(--text);font-weight:500">${verdict}</div>
+        <div style="font-size:0.83rem;color:var(--text);font-weight:500;margin-bottom:8px">${verdict}</div>
+        ${fit.tierNotice ? `<div class="fit-tier-note">${fit.tierNotice}</div>` : ''}
+        <div class="fit-sub-grid">${subBarsHtml}</div>
       </div>
       <div style="display:flex;flex-direction:column;gap:7px;align-items:flex-end">
         <div class="team-inline" style="gap:6px">${starBtnHtml(cand)} ${teamLogoHtml(teamObj, 38)}</div>
@@ -6014,12 +6656,14 @@ function renderFitAnalyzer() {
       </div>
     </div>
 
+    ${swapHtml}
+
     <div class="grid-2">
       <div class="card">
         <div class="card-header">
           <div>
             <h3 class="card-title">Matriz: Déficits de ${teamObj.team_name} vs. Aporte del Candidato</h3>
-            <p class="card-desc">Cruza los percentiles del club destino contra los percentiles del jugador en cada dimensión táctica</p>
+            <p class="card-desc">Percentiles del club (Ofensivos y Defensivos) cruzados contra percentiles posicionales de ${cand.full_name} (${cand.position_group})</p>
           </div>
         </div>
         <div class="table-wrap"><table class="pro-table">
@@ -6027,8 +6671,8 @@ function renderFitAnalyzer() {
             <th class="left">Dimensión</th><th>Equipo (Perc)</th><th>Candidato (Perc)</th><th class="center">Diagnóstico</th>
           </tr></thead>
           <tbody>${fit.dims.map(d => `
-            <tr>
-              <td class="left"><strong>${d.name}</strong></td>
+            <tr style="${d.relW < 0.45 ? 'opacity:0.62' : ''}">
+              <td class="left"><strong>${d.name}</strong>${d.relW >= 1.25 ? ' <span style="font-size:0.64rem;color:var(--accent);font-weight:700">★ Clave ' + cand.position_group + '</span>' : ''}</td>
               <td>${d.tVal} <span style="color:var(--text-muted);font-size:0.72rem">(P${d.tPct})</span></td>
               <td><strong>${d.pVal}</strong> <span style="color:var(--text-muted);font-size:0.72rem">(P${d.pPct})</span></td>
               <td class="center"><span class="fit-badge ${d.status}">${d.statusLbl}</span></td>
@@ -6042,11 +6686,11 @@ function renderFitAnalyzer() {
           <div class="card-header">
             <div>
               <h3 class="card-title">Zonas Frías de ${teamObj.team_name} vs. Acierto del Candidato</h3>
-              <p class="card-desc">Sectores donde el equipo tira por debajo de la liga y cómo rinde ${cand.full_name} ahí</p>
+              <p class="card-desc">Sectores donde el club tira por debajo de su liga vs. rendimiento de ${cand.full_name} respecto a su propia liga</p>
             </div>
           </div>
-          ${teamCold.length ? teamCold.map(tz => {
-            const cz = candZoneMap[tz.fam];
+          ${teamCtx.coldZones.length ? teamCtx.coldZones.map(tz => {
+            const cz = fit.candZoneMap[tz.fam];
             const helps = cz && cz.att >= 4 && cz.diff >= 2;
             return `<div class="insight-item" style="justify-content:space-between;border-left:3px solid ${helps ? 'var(--pos)' : 'var(--border-strong)'}">
               <div>
@@ -6054,7 +6698,7 @@ function renderFitAnalyzer() {
                 <span class="entity-sub">${teamObj.team_name}: ${tz.fg.toFixed(1)}% (${tz.diff.toFixed(1)}% vs liga)</span>
               </div>
               <div style="text-align:right">
-                ${cz && cz.att >= 3 ? `<strong>${cz.fg.toFixed(1)}%</strong> (${cz.att} tiros)<span class="entity-sub ${cz.diff >= 0 ? 'pos-txt' : 'neg-txt'}">${cz.diff > 0 ? '+' : ''}${cz.diff.toFixed(1)}% vs liga</span>` : '<span style="font-size:0.74rem;color:var(--text-muted)">Bajo volumen</span>'}
+                ${cz && cz.att >= 3 ? `<strong>${cz.fg.toFixed(1)}%</strong> (${cz.att} tiros)<span class="entity-sub ${cz.diff >= 0 ? 'pos-txt' : 'neg-txt'}">${cz.diff > 0 ? '+' : ''}${cz.diff.toFixed(1)}% vs su liga</span>` : '<span style="font-size:0.74rem;color:var(--text-muted)">Bajo volumen</span>'}
               </div>
             </div>`;
           }).join('') : '<p class="card-desc">El equipo no presenta zonas frías marcadas en su mapa de tiros.</p>'}
@@ -6063,40 +6707,84 @@ function renderFitAnalyzer() {
         <div class="card">
           <div class="card-header">
             <div>
-              <h3 class="card-title">Superposición con el Plantel Actual</h3>
-              <p class="card-desc">Jugadores de ${teamObj.team_name} con perfil más parecido (para evaluar complemento o reemplazo)</p>
+              <h3 class="card-title">Superposición y Complemento de Uso</h3>
+              <p class="card-desc">Jugadores actuales de ${teamObj.team_name} con perfil más parecido${swapPlayer ? ` (excluyendo a ${swapPlayer.full_name})` : ''}</p>
             </div>
           </div>
-          ${overlaps.map(o => `
+          ${fit.overlaps.map(o => `
             <div class="insight-item" style="justify-content:space-between;cursor:pointer" onclick="openPlayerDrawer(${o.player_id})">
-              <div class="team-inline" style="gap:8px">${playerPhotoHtml(o, 28, true)}<div><strong>${o.full_name}</strong><span class="entity-sub">${o.position_group} · ${o.role_tier} · ${o.ppg} pts · ${o.mpg}m</span></div></div>
-              <span class="fit-badge ${o.overlap_pct >= 72 ? 'warn' : 'neutral'}">${o.overlap_pct}% similitud</span>
+              <div class="team-inline" style="gap:8px">${playerPhotoHtml(o, 28, true)}<div><strong>${o.full_name}</strong><span class="entity-sub">${o.position_group}${o.height_cm ? ' · ' + fmtHeight(o.height_cm) : ''} · ${o.role_tier} · ${o.ppg} pts · ${o.mpg}m</span></div></div>
+              <span class="fit-badge ${o.overlap_pct >= 78 && o.samePos ? 'warn' : 'neutral'}">${o.overlap_pct}% similitud</span>
             </div>
           `).join('')}
-          <div style="margin-top:10px;padding:9px 11px;border-radius:8px;background:var(--surface-elevated);border:1px solid var(--border);font-size:0.77rem;color:var(--text-secondary)">
-            <strong>Contexto Ritmo / Uso:</strong> ${paceNote} (USG% candidato: <strong>${cand.avg_usg_pct}%</strong>).
+          <div style="margin-top:10px;padding:9px 11px;border-radius:8px;background:var(--surface-elevated);border:1px solid var(--border);font-size:0.77rem;color:var(--text-secondary);line-height:1.45">
+            <div><strong>Uso y Juego sin Balón:</strong> ${fit.usageNote}</div>
+            <div style="margin-top:4px"><strong>Ritmo:</strong> ${paceNote}${fit.redundancyPenalty ? ' <strong style="color:var(--neg)">(-10 pts por redundancia con titular)</strong>' : ''}</div>
           </div>
         </div>
       </div>
     </div>
 
     <div class="card">
-      <div class="card-header">
+      <div class="card-header" style="gap:10px">
         <div>
-          <h3 class="card-title">Top 5 Mejores Encajes Detectados en el Mercado para ${teamObj.team_name}</h3>
-          <p class="card-desc">Candidatos con ≥16 min/PJ que mejor cubren los déficits actuales del club · Clic para simular su encaje</p>
+          <h3 class="card-title">Top 10 Mejores Encajes en el Mercado para ${teamObj.team_name}${swapPlayer ? ` (Reemplazando a ${swapPlayer.full_name})` : ''}</h3>
+          <p class="card-desc">Ordenados por Fit Score v2 (≥14 min/PJ) · Filtrá por posición, liga origen o rol · Clic para simular</p>
+        </div>
+        <div class="control-group" style="flex-wrap:wrap">
+          <div class="segmented">
+            ${['ALL', 'Base', 'Exterior', 'Interior'].map(v => `<button class="seg-btn ${recPos === v ? 'active' : ''}" onclick="setFitRecFilter('pos', '${v}')">${v === 'ALL' ? 'Todas Pos.' : v}</button>`).join('')}
+          </div>
+          <select class="pro-select" style="font-size:0.76rem;padding:5px 8px" onchange="setFitRecFilter('league', this.value)">
+            <option value="ALL" ${recLg === 'ALL' ? 'selected' : ''}>Todas las ligas</option>
+            <option value="CURRENT" ${recLg === 'CURRENT' ? 'selected' : ''}>Solo liga actual</option>
+            ${getManifestKeys().map(k => `<option value="${k}" ${recLg === k ? 'selected' : ''}>${_LEAGUE_SHORT_NAMES[k] || k}</option>`).join('')}
+          </select>
+          <select class="pro-select" style="font-size:0.76rem;padding:5px 8px" onchange="setFitRecFilter('role', this.value)">
+            <option value="ALL" ${recRole === 'ALL' ? 'selected' : ''}>Cualquier rol</option>
+            <option value="Titular" ${recRole === 'Titular' ? 'selected' : ''}>Titular</option>
+            <option value="Normal" ${recRole === 'Normal' ? 'selected' : ''}>Rotación</option>
+          </select>
         </div>
       </div>
-      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px">
-        ${topFits.map(({ p, fitScore, covered }) => `
-          <div class="insight-item" style="margin:0;justify-content:space-between;cursor:pointer" onclick="selectFitCandidate(${p.player_id}, '${p.league_key || state.leagueKey}')">
-            <div class="team-inline" style="gap:8px;min-width:0">${playerPhotoHtml(p, 28, true)} ${teamLogoHtml(p.team_name, 20)}<div style="min-width:0"><strong style="font-size:0.8rem">${p.full_name}</strong><span class="entity-sub">${p.team_name} · ${p.position_group} · ${covered} déficits</span></div></div>
-            <span class="pct pct-5" style="min-width:46px">${fitScore}</span>
+      <div class="fit-recs-grid">
+        ${topFits.length ? topFits.map(({ p, fitScore, covered, sub, tierGap }) => `
+          <div class="fit-rec-card" onclick="selectFitCandidate(${p.player_id}, '${p.league_key || state.leagueKey}')">
+            <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px">
+              <div class="team-inline" style="gap:8px;min-width:0">
+                ${playerPhotoHtml(p, 30, true)} ${teamLogoHtml(p.team_name, 20)}
+                <div style="min-width:0">
+                  <div style="font-size:0.82rem;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${p.full_name}</div>
+                  <div class="entity-sub">${p.team_name} · ${_LEAGUE_SHORT_NAMES[p.league_key] || p.league || ''}</div>
+                </div>
+              </div>
+              <span class="pct ${matchPctTier(fitScore)}" style="min-width:42px">${fitScore}</span>
+            </div>
+            <div style="display:flex;flex-wrap:wrap;gap:4px;margin-top:7px;font-size:0.68rem">
+              <span class="role-pill">${p.position_group}</span>
+              ${p.height_cm ? `<span class="role-pill">${fmtHeight(p.height_cm)}</span>` : ''}
+              <span class="role-pill">${covered} déf.</span>
+              ${tierGap >= 0.5 ? `<span class="role-pill" style="color:var(--warn);border-color:rgba(180,83,9,0.3)">↑ Salto cat.</span>` : ''}
+            </div>
+            <div class="fit-rec-subs">
+              <span>Déf <strong>${sub.deficit}</strong></span>
+              <span>Pos <strong>${sub.posUse}</strong></span>
+              <span>Zon <strong>${sub.zones}</strong></span>
+              <span>Imp <strong>${sub.impact}</strong></span>
+            </div>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-top:7px;padding-top:6px;border-top:1px solid var(--border)">
+              <span style="font-size:0.71rem;color:var(--text-secondary)">${p.ppg} pts · ${p.avg_ts_pct}% TS · ${p.mpg}m</span>
+              <div style="display:flex;gap:4px" onclick="event.stopPropagation()">
+                ${starBtnHtml(p)}
+                <button class="btn-outline-sm" style="padding:2px 6px;font-size:0.68rem" onclick="openPlayerDrawer(${p.player_id})">Ficha</button>
+              </div>
+            </div>
           </div>
-        `).join('')}
+        `).join('') : '<p class="card-desc">No hay candidatos con esos filtros de posición, liga y rol.</p>'}
       </div>
     </div>
   `;
+  bindTooltips(out);
 }
 
 /* ========== GLOBAL QUICK SEARCH (CTRL+K / /) ========== */
